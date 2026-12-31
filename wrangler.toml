@@ -1,0 +1,12 @@
+# Cloudflare Pages — projeto do entende-pinheiro.
+# Nenhuma chave/token deve ficar aqui.
+# Este arquivo é a fonte do binding D1: o que estiver só no painel é sobrescrito no deploy.
+name = "entende-pinheiro"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "public"
+
+# O mesmo D1 pinheiro-dados (conta Cloudflare do tecnocivismo), compartilhado com o entende-leis.
+[[d1_databases]]
+binding = "DB"
+database_name = "pinheiro-dados"
+database_id = "d1e35748-2524-447e-9c0d-090209d44f7d"

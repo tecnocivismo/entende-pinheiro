@@ -1,0 +1,15 @@
+baseURL = "https://pinheiro.tecnocivismo.com.br/"
+languageCode = "pt-br"
+defaultContentLanguage = "pt-br"
+title = "entende-pinheiro"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+description = "Leis, Câmara, Diário Oficial e problemas do povo de Pinheiro (MA), em linguagem simples. Site independente: não é órgão oficial."
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      hardWraps = true
+      unsafe = true
