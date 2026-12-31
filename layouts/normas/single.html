@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">{{ with .Params.tipo_label }}{{ . }} {{ end }}{{ .Params.numero }}</p>
+    <h1>{{ .Title }}</h1>
+    <div class="pmeta">
+      {{- with .Params.data }}<span>{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
+      {{- with .Params.situacao_label }}<span class="chip ok">{{ . }}</span>{{ end }}
+    </div>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  <p class="ed-voltar"><a href="/normas/">← Todas as normas</a></p>
+</article>
+{{ end }}

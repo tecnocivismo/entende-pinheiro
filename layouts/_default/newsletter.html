@@ -1,0 +1,80 @@
+{{ define "main" }}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Newsletter</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">O que a Câmara de Pinheiro decidiu na semana e um artigo a cada duas semanas — direto no seu e-mail, de graça.</p>
+  </header>
+
+  <div class="ncards">
+    <article class="card">
+      <span class="date">Toda sexta-feira</span>
+      <h3>Câmara de Pinheiro — resumo da semana</h3>
+      <p>O que os vereadores decidiram, como cada um votou e o que muda na prática para quem mora em Pinheiro. Texto direto, com link para a lei e para a sessão.</p>
+    </article>
+    <article class="card">
+      <span class="date">A cada duas semanas, na segunda</span>
+      <h3>Artigo</h3>
+      <p>Um artigo para ler com calma, sobre direito, política e cultura digital, em linguagem clara.</p>
+    </article>
+  </div>
+
+  <div class="searchbox" style="max-width:780px">
+    <h2 style="font-size:22px">Assine</h2>
+    <p class="hint" style="margin-bottom:16px">Coloque seu e-mail. É grátis e pode sair quando quiser, pelo link que vem no fim de cada e-mail.</p>
+    <form id="newsletter-form" class="nform">
+      <label for="newsletter-email">Seu e-mail</label>
+      <input id="newsletter-email" name="email" type="email" required maxlength="320" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com">
+      <div class="hp" aria-hidden="true">
+        <label for="newsletter-website">Não preencha este campo</label>
+        <input id="newsletter-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" class="btn">Quero receber</button>
+    </form>
+    <p id="newsletter-status" class="nstatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <p style="margin:22px 0 0;font-size:14px;color:var(--muted)">Para conferir o que já foi decidido, veja as <a href="/sessoes/" style="color:var(--green-l)">sessões</a> e as <a href="/normas/" style="color:var(--green-l)">leis</a> no site.</p>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('newsletter-form');
+  if (!form) return;
+  var status = document.getElementById('newsletter-status');
+  var button = form.querySelector('button[type="submit"]');
+  function show(text, ok) {
+    status.textContent = text;
+    status.style.color = ok ? '#EDEAE2' : '#F08B8E';
+  }
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var email = form.email.value.trim();
+    var website = form.website ? form.website.value : '';
+    if (!email) { show('Digite seu e-mail.', false); return; }
+    button.disabled = true;
+    show('Enviando...', true);
+    fetch('/api/newsletter', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, website: website })
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        return { ok: response.ok && data && data.ok, error: data && data.error };
+      });
+    }).then(function (result) {
+      if (result.ok) {
+        form.reset();
+        show('Pronto. Seu e-mail entrou na lista.', true);
+      } else {
+        show(typeof result.error === 'string' && result.error ? result.error : 'Não deu para inscrever agora. Tente de novo daqui a pouco.', false);
+      }
+    }).catch(function () {
+      show('Não deu para inscrever agora. Confira a conexão e tente de novo.', false);
+    }).then(function () {
+      button.disabled = false;
+    });
+  });
+})();
+</script>
+{{ end }}

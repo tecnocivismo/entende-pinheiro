@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- $ed := sort .Pages "Date" "desc" }}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Diário Oficial</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- if $ed }}
+  {{- $exec := where $ed "Params.categoria" "EXECUTIVO" }}
+  {{- $leg := where $ed "Params.categoria" "LEGISLATIVO" }}
+  <div class="pmeta">
+    {{- if $exec }}<span>{{ len $exec }} {{ if eq (len $exec) 1 }}edição do Executivo{{ else }}edições do Executivo{{ end }}</span>{{ end }}
+    {{- if $leg }}<span>{{ len $leg }} {{ if eq (len $leg) 1 }}edição do Legislativo{{ else }}edições do Legislativo{{ end }}</span>{{ end }}
+  </div>
+  <div class="stack" style="max-width:860px">
+    {{- range $ed }}
+    <article class="card ed">
+      <div class="edtop">
+        <span class="num">Edição nº {{ .Params.numero }}</span>
+        <span class="edmeta">{{ .Date.Format "02/01/2006" }} · {{ .Params.categoria_label }} · {{ .Params.n_atos }} {{ if eq .Params.n_atos 1 }}ato{{ else }}atos{{ end }}</span>
+      </div>
+      <a class="edlink" href="{{ .RelPermalink }}">Ver edição e PDF oficial →</a>
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
+  {{- end }}
+</div>
+{{ end }}

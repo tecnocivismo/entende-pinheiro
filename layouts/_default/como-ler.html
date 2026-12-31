@@ -1,0 +1,39 @@
+{{ define "main" }}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Como ler</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">O verbo principal de uma norma diz o que ela faz. “Criar” não é o mesmo que “instituir”; “revogar” não é o mesmo que “alterar”. Use este guia para saber o que esperar antes de abrir o texto.</p>
+  </header>
+
+  <div class="howto">
+    <div class="h-item"><b>1. Verbo</b><span>O que a norma cria, muda ou interrompe.</span></div>
+    <div class="h-item"><b>2. Sujeito</b><span>Quem pratica a ação: Câmara, Prefeitura, Mesa ou servidor.</span></div>
+    <div class="h-item"><b>3. Efeito</b><span>Se vale para todos, para um órgão ou só para uma pessoa.</span></div>
+  </div>
+
+  <h2 class="gloss" id="glossario">Glossário de termos legislativos</h2>
+  <p style="max-width:720px;color:var(--text-2);font-size:15.5px;line-height:1.6">Termos usados nas leis e atos de Pinheiro. Cada card traz a definição do verbo e um exemplo de aplicação.</p>
+  {{- with .Site.Data.glossario }}
+  <div class="verb-grid">
+    {{- range . }}
+    <article class="verbcard">
+      <p class="t">{{ .verbo }}</p>
+      <p class="d">{{ .definicao }}</p>
+      {{- with .exemplo }}<p class="e"><strong>No dia a dia:</strong> {{ . }}</p>{{ end }}
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="vazio">O glossário ainda não foi carregado.</div>
+  {{- end }}
+
+  <div class="searchbox" style="margin-top:28px;max-width:780px">
+    <h2 style="font-size:20px">O verbo não decide sozinho</h2>
+    <p class="hint" style="margin-bottom:10px">Uma indicação pode pedir a mesma coisa que um projeto de lei, mas não tem o mesmo efeito. Um requerimento cobra informação; uma moção manifesta posição; um projeto de lei propõe uma regra nova. Por isso o tipo da norma e o verbo aparecem juntos no site.</p>
+    <p style="font-size:14px;color:var(--text-2)">Dica: comece pela ementa, confira o tipo e depois leia o artigo que começa com o verbo principal.</p>
+  </div>
+
+  <p class="ed-voltar"><a href="/normas/">← Ver as normas</a></p>
+</div>
+{{ end }}

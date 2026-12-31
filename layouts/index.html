@@ -1,0 +1,105 @@
+{{ define "main" }}
+{{- $normas := where .Site.RegularPages "Section" "normas" -}}
+{{- $sessoes := where .Site.RegularPages "Section" "sessoes" -}}
+{{- $edicoes := where .Site.RegularPages "Section" "diario" -}}
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Câmara Municipal · Diário Oficial · Povo</p>
+    <h1>O que <em>Pinheiro</em> decide, explicado.</h1>
+    <p class="lead">Leis e normas, sessões e votações da Câmara, o Diário Oficial do Executivo e os problemas que o povo aponta. Tudo num lugar só, com a fonte.</p>
+    {{- if or $normas $sessoes $edicoes }}
+    <div class="updated">
+      <span class="dot" aria-hidden="true"></span>
+      <span><b>{{ len $normas }}</b> normas</span>
+      {{- if $sessoes }}<span class="sep">·</span><span><b>{{ len $sessoes }}</b> sessões</span>{{ end }}
+      {{- if $edicoes }}<span class="sep">·</span><span><b>{{ len $edicoes }}</b> edições do Diário</span>{{ end }}
+    </div>
+    {{- end }}
+  </section>
+
+  <section class="section" id="leis">
+    <div class="sec-head">
+      <h2>Leis e normas</h2>
+      <a class="see" href="/normas/">Ver todas →</a>
+    </div>
+    {{- if $normas }}
+    <div class="cards">
+      {{- range first 3 $normas }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <span class="date">{{ with .Params.tipo_label }}{{ . }} {{ end }}{{ .Params.numero }}</span>
+        <h3>{{ .Params.ementa | default .Title | truncate 120 }}</h3>
+        <span class="more">Ler a norma →</span>
+      </a>
+      {{- end }}
+    </div>
+    {{- else }}
+    <p class="vazio">Leis, decretos, resoluções e portarias de Pinheiro, com ementa, situação, texto e link para o PDF oficial. Ainda sem dados carregados.</p>
+    {{- end }}
+  </section>
+
+  <section class="section" id="camara">
+    <div class="sec-head">
+      <h2>Câmara Municipal</h2>
+      <a class="see" href="/camara/">Abrir a Câmara →</a>
+    </div>
+    {{- if $sessoes }}
+    <div class="cards">
+      {{- range first 3 $sessoes }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <span class="date">{{ with .Params.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Params.n_presentes }} presentes · {{ .Params.n_pauta }} matérias na pauta · {{ .Params.n_votacoes }} votações</p>
+        <span class="more">Ver sessão →</span>
+      </a>
+      {{- end }}
+    </div>
+    {{- else }}
+    <p class="vazio">Sessões, votações e vereadores da Câmara Municipal: o que foi discutido, como cada um votou e quem propôs cada coisa. Ainda sem dados carregados.</p>
+    {{- end }}
+  </section>
+
+  <section class="section" id="diario">
+    <div class="sec-head">
+      <h2>Diário Oficial</h2>
+      <a class="see" href="/diario/">Ver todas as edições →</a>
+    </div>
+    {{- if $edicoes }}
+    <div class="cards">
+      {{- range first 3 $edicoes }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <span class="date">{{ .Date.Format "02/01/2006" }} · {{ .Params.categoria_label }}</span>
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Params.n_atos }} {{ if eq .Params.n_atos 1 }}ato{{ else }}atos{{ end }}</p>
+        <span class="more">Ver edição e PDF →</span>
+      </a>
+      {{- end }}
+    </div>
+    {{- else }}
+    <p class="vazio">Edições do Diário Oficial do Executivo e do Legislativo de Pinheiro, com os atos de cada uma (leis, decretos, portarias, contratos, avisos) e o link do PDF oficial. Ainda sem dados carregados.</p>
+    {{- end }}
+  </section>
+
+  <section class="section" id="problemas">
+    <div class="sec-head">
+      <h2>Problemas do povo</h2>
+      <a class="see" href="/problemas/">Abrir a página →</a>
+    </div>
+    <p class="vazio">Buraco, lixo, iluminação, água: o que os moradores apontaram, por bairro e por situação. Ainda sem dados carregados.</p>
+  </section>
+
+  <section class="section" id="como-ler">
+    <div class="sec-head">
+      <h2>Como ler</h2>
+      <a class="see" href="/como-ler/">Guia e glossário →</a>
+    </div>
+    <div class="howto">
+      <div class="h-item"><b>Normas</b><span>O que está em vigor no município, com o texto e o link do PDF oficial.</span></div>
+      <div class="h-item"><b>Sessões e votações</b><span>O que foi discutido e quem votou o quê em cada sessão da Câmara.</span></div>
+      <div class="h-item"><b>Diário Oficial</b><span>O que a prefeitura publicou: contratos, licitações, decretos e nomeações.</span></div>
+    </div>
+    <p class="howto-note">Linguagem simples. Cada página aponta a fonte: a lei, a sessão ou a edição do Diário.</p>
+  </section>
+
+</div>
+{{ end }}

@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Leis e normas</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- $pages := .Pages }}
+  {{- if $pages }}
+  <div class="cards">
+    {{- range sort $pages "Params.data" "desc" }}
+    <a class="card norm" href="{{ .RelPermalink }}">
+      <div class="top">
+        <span class="tipo">{{ with .Params.tipo_label }}{{ . }} {{ end }}{{ .Params.numero }}</span>
+        {{- with .Params.situacao_label }}<span class="chip ok">{{ . }}</span>{{ end }}
+        {{- with .Params.data }}<span class="when">{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
+      </div>
+      <p class="ementa">{{ .Params.ementa | default .Title }}</p>
+      <span class="more">Ler a norma →</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
+  {{- end }}
+</div>
+{{ end }}
