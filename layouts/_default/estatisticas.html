@@ -1,0 +1,141 @@
+{{ define "main" }}
+<style>
+.est-status{font-size:13px;color:var(--muted);margin-top:12px}
+.est-block{margin-top:20px}
+.est-block h3{font-family:var(--serif);font-size:18px;font-weight:700;margin:0 0 8px}
+.est-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 10px;max-width:80ch}
+.est-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+.est-split .est-block{margin-top:0}
+@media (max-width:820px){.est-split{grid-template-columns:1fr}}
+.est-tw{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);margin-top:8px}
+.est-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.est-t th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+.est-t td{padding:8px 12px;border-top:1px solid var(--line-soft);vertical-align:top;color:var(--text-2);white-space:nowrap}
+.est-t td strong{color:var(--text);font-weight:600}
+.est-t th.num,.est-t td.num{text-align:right}
+.est-t tfoot td{border-top:1px solid var(--line);font-weight:700;color:var(--text)}
+.est-zero{color:var(--line)}
+.est-pct{display:block;font-weight:700;color:var(--text)}
+.est-frac{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.est-bars{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.est-bar{display:grid;grid-template-columns:minmax(120px,34%) minmax(60px,1fr) auto;align-items:center;gap:10px;font-size:13.5px}
+.est-bar-l{color:var(--text-2);line-height:1.35}
+.est-bar-t{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line-soft)}
+.est-bar-f{display:block;height:100%;background:var(--accent);border-radius:999px}
+.est-bar-v{color:var(--text);font-weight:700;white-space:nowrap;min-width:52px;text-align:right}
+.est-bar-v em{font-style:normal;color:var(--muted);font-weight:600;font-size:12px;margin-left:4px}
+@media (max-width:560px){
+  .est-bar{grid-template-columns:minmax(90px,42%) 1fr auto;font-size:12.5px;gap:8px}
+}
+</style>
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Câmara Municipal · Estatísticas</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+    <p class="est-status" id="est-status" role="status" aria-live="polite">Carregando estatísticas…</p>
+  </header>
+
+  <section class="section" id="panorama" style="padding-top:10px">
+    <div class="sec-head"><h2>Panorama</h2><span class="small">o que está registrado no banco da Câmara</span></div>
+    <div class="stats-strip" id="est-panorama"></div>
+    <p class="small" id="est-panorama-sub"></p>
+  </section>
+
+  <section class="section" id="proposicoes">
+    <div class="sec-head"><h2>Proposições</h2><span class="small">indicações, moções, requerimentos e projetos</span></div>
+    <p class="est-note">"Aprovada" é a situação que consta no sistema da Câmara; a maioria das indicações fica como "não informada" porque o andamento delas não é registrado.</p>
+    <div class="est-block">
+      <h3>Por tipo e aprovação</h3>
+      <div id="est-proposicoes-tipo"></div>
+    </div>
+    <div class="est-split">
+      <div class="est-block"><h3>Por situação</h3><div id="est-proposicoes-situacao"></div></div>
+      <div class="est-block"><h3>Por ano</h3><div id="est-proposicoes-ano"></div></div>
+    </div>
+    <div class="est-block">
+      <h3>Por tema</h3>
+      <p class="est-note">Tema classificado a partir da ementa. "Sem tema" reúne as proposições sem classificação (moções, requerimentos e outras).</p>
+      <div id="est-proposicoes-tema"></div>
+    </div>
+    <div class="est-block">
+      <h3>Por local citado</h3>
+      <p class="est-note">Os 12 bairros, povoados, vias e escolas mais citados nas proposições.</p>
+      <div id="est-proposicoes-local"></div>
+    </div>
+  </section>
+
+  <section class="section" id="cruzamentos">
+    <div class="sec-head"><h2>Cruzamentos</h2><span class="small">quem propõe o quê, onde e quando</span></div>
+
+    <div class="est-block">
+      <h3>Local x vereador autor</h3>
+      <p class="est-note">Proposições que citam cada lugar, por vereador que assina. Grafias parecidas do mesmo lugar foram juntadas. "Outros" são os demais autores; "Total" é tudo o que cita aquele lugar, com qualquer autoria de vereador. <span id="est-local-escopo"></span></p>
+      <div id="est-local-autor"></div>
+    </div>
+
+    <div class="est-block">
+      <h3>Tema x ano</h3>
+      <p class="est-note">Proposições com tema classificado, pelo ano registrado na proposição.</p>
+      <div id="est-tema-ano"></div>
+    </div>
+
+    <div class="est-block">
+      <h3>Presença x proposições</h3>
+      <p class="est-note">Por vereador: sessões em que compareceu, percentual sobre todas as sessões registradas e proposições de que é autor. Quem assumiu no meio do período não podia estar nas sessões anteriores, então o percentual é um retrato geral, não uma medida de falta.</p>
+      <div id="est-presenca-prop"></div>
+    </div>
+
+    <div class="est-block">
+      <h3>Votos por partido x tipo de proposição</h3>
+      <p class="est-note">Em cada célula: o percentual de votos "A Favor" do partido naquele tipo e, abaixo, a fração a favor / total de votos do partido naquele tipo. Usa o partido mais recente de cada vereador no registro, não a filiação na data do voto. Tipos com menos de 50 votos ficam de fora.</p>
+      <div id="est-votos-partido-tipo"></div>
+    </div>
+  </section>
+
+  <section class="section" id="vereadores">
+    <div class="sec-head"><h2>Vereadores e partidos</h2><span class="small">autoria e comparecimento</span></div>
+    <div class="est-block">
+      <h3>Quem mais propõe</h3>
+      <p class="est-note">Proposições por autor (os 15 maiores), contando cada proposição em cada autor que a assina.</p>
+      <div id="est-ranking-autores"></div>
+    </div>
+    <div class="est-block">
+      <h3>Por partido</h3>
+      <p class="est-note">Autores vinculados ao partido no registro, proposições e presença média nas sessões.</p>
+      <div id="est-partidos"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sessoes">
+    <div class="sec-head"><h2>Sessões e votações</h2><span class="small">quando a Câmara se reúne e para quem aponta</span></div>
+    <div class="est-split">
+      <div class="est-block"><h3>Sessões por ano</h3><div id="est-sessoes-ano"></div></div>
+      <div class="est-block"><h3>Sessões por tipo</h3><div id="est-sessoes-tipo"></div></div>
+    </div>
+    <div class="est-block">
+      <h3>Quem mais recebe indicações</h3>
+      <p class="est-note">Destinatários citados nas matérias da Câmara (prefeito, secretários, órgãos, deputados).</p>
+      <div id="est-destinatarios"></div>
+    </div>
+  </section>
+
+  <section class="section" id="normas">
+    <div class="sec-head"><h2>Normas</h2><span class="small">leis, decretos, portarias e resoluções no acervo</span></div>
+    <div class="est-block">
+      <h3>Tipo x situação</h3>
+      <div id="est-normas-tipo"></div>
+    </div>
+    <div class="est-block">
+      <h3>Normas por ano</h3>
+      <div id="est-normas-ano"></div>
+    </div>
+  </section>
+
+  <section class="section" id="fontes">
+    <div class="sec-head"><h2>Fontes e limites</h2></div>
+    <div class="prose">{{ .Content }}</div>
+  </section>
+</div>
+<script src="/js/estatisticas.js" defer></script>
+{{ end }}
