@@ -12,9 +12,11 @@ a.gcard:focus-visible,a.tile:focus-visible,a.edcard:focus-visible,a.pcard:focus-
 .gcard .gsub{padding-bottom:14px}
 .gcard .gcal-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
 .gcard .gmon{font-size:11px;font-weight:600;letter-spacing:.02em;opacity:.82;margin-top:2px}
+.gcard .gnum{white-space:nowrap}
 .gcard.rep .gcapa{background:#3B3F4A}
 .gcard.rep .gnum{font-size:32px}
 .gcard.rep .gnum-s{font-size:32px}
+@media (min-width:961px) and (max-width:1122px){.gcard.rep .gnum-s{font-size:30px}}
 
 /* Diário Oficial: cartões de edição com faixa da categoria e só o número em destaque */
 .edcard .ecapa{display:flex;align-items:center;background:#2E5F6B;color:#F7F4EC;border-bottom:0;padding:9px 12px}
@@ -37,6 +39,6 @@ a.gcard:focus-visible,a.tile:focus-visible,a.edcard:focus-visible,a.pcard:focus-
 
 @media (max-width:640px){
   .gcard.rep .gnum{font-size:24px}
-  .gcard.rep .gnum-s{font-size:20px}
+  .gcard.rep .gnum-s{font-size:clamp(16px, calc(10.5vw - 19px), 24px)}
   .edcard .ecapa .enum{font-size:24px}
 }
