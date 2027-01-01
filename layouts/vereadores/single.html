@@ -60,7 +60,7 @@
   <section class="vexec" aria-labelledby="vexec-titulo">
     <h2 class="blk" id="vexec-titulo">Projetos do Executivo <span class="cnt">{{ $total }} {{ if eq $total 1 }}votação{{ else }}votações{{ end }}</span></h2>
     {{- if gt $total 0 }}
-    <p class="vexec-frase">Votou com o Executivo em <b>{{ $favor }}</b> de <b>{{ $total }}</b> {{ if eq $total 1 }}votação nominal{{ else }}votações nominais{{ end }} de projetos de autoria do Executivo{{ with .exec_leg_label }} na {{ . }}{{ end }} ({{ .exec_pct | int }}%).</p>
+    <p class="vexec-frase">Votou com o Executivo em <b>{{ $favor }}</b> de <b>{{ $total }}</b> {{ if eq $total 1 }}votação nominal{{ else }}votações nominais{{ end }} ({{ .exec_pct | int }}%) de projetos de autoria do Executivo{{ with .exec_leg_label }} na {{ . }}{{ end }}.</p>
     <div class="vexec-barra" role="img" aria-label="A favor: {{ $favor }}. Contra: {{ $contra }}. Abstenções: {{ $abst }}.">
       {{- if gt (.exec_w_favor | default 0 | int) 0 }}<span class="vf-favor" style="width:{{ .exec_w_favor | int }}%"></span>{{ end -}}
       {{- if gt (.exec_w_contra | default 0 | int) 0 }}<span class="vf-contra" style="width:{{ .exec_w_contra | int }}%"></span>{{ end -}}
