@@ -3,7 +3,7 @@
 {{- $pr := .Params.presencas | default 0 | int -}}
 <article class="wrap page">
   <div class="vhero">
-    <span class="mono lg" aria-hidden="true">{{ partial "mono.html" .Title }}</span>
+    {{ partial "retrato.html" (dict "page" . "class" "lg") }}
     <div>
       <p class="eyebrow">Vereador(a) · Câmara Municipal de Pinheiro</p>
       <h1 style="margin:6px 0 8px">{{ .Title }}</h1>

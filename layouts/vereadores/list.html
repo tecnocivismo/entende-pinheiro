@@ -11,7 +11,7 @@
   <div class="vcards">
     {{- range $pages }}
     <a class="vcard" href="{{ .RelPermalink }}">
-      <span class="mono" aria-hidden="true">{{ partial "mono.html" .Title }}</span>
+      {{ partial "retrato.html" (dict "page" .) }}
       <span class="vinfo">
         <span class="vname">{{ .Title }}</span>
         <span class="vsub">{{ with .Params.partido }}{{ . }} · {{ end }}{{ .Params.n_proposicoes | default 0 }} {{ if eq (.Params.n_proposicoes | default 0 | int) 1 }}proposição{{ else }}proposições{{ end }} · {{ .Params.presencas | default 0 }} {{ if eq (.Params.presencas | default 0 | int) 1 }}presença{{ else }}presenças{{ end }}</span>
@@ -22,6 +22,5 @@
   {{- else }}
   <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
   {{- end }}
-  <p class="small" style="margin-top:18px">As fotos oficiais de cada vereador entram depois; por ora, as iniciais fazem o papel de retrato.</p>
 </div>
 {{ end }}
