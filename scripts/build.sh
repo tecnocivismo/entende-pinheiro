@@ -21,4 +21,6 @@ python3 scripts/vincular_atos_normas.py \
 
 python3 scripts/gerar_paginas_d1.py --data tmp/d1 --repo .
 
+python3 scripts/gerar_paginas_emendas.py --data tmp/d1 --repo .
+
 hugo --gc --minify
