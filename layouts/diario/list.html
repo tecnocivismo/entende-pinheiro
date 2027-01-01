@@ -29,7 +29,7 @@
       <div class="edgrid">
       {{- range $ex }}
       <a class="edcard ed-executivo" href="{{ .RelPermalink }}">
-        <span class="ecapa">{{ partial "icone.html" "executivo" }}<b class="enum">nº {{ .Params.numero }}</b></span>
+        <span class="ecapa"><b class="enum">nº {{ .Params.numero }}</b></span>
         <span class="einfo">
           <b class="edia">{{ .Date.Format "02/01/2006" }}</b>
           <span>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</span>
@@ -45,7 +45,7 @@
       <div class="edgrid">
       {{- range $lg }}
       <a class="edcard ed-legislativo" href="{{ .RelPermalink }}">
-        <span class="ecapa">{{ partial "icone.html" "legislativo" }}<b class="enum">nº {{ .Params.numero }}</b></span>
+        <span class="ecapa"><b class="enum">nº {{ .Params.numero }}</b></span>
         <span class="einfo">
           <b class="edia">{{ .Date.Format "02/01/2006" }}</b>
           <span>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</span>
