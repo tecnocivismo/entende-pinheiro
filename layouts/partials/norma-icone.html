@@ -1,0 +1,12 @@
+{{- $t := lower (.Params.tipo | default "") -}}
+{{- $ic := "lei" -}}
+{{- if in $t "organica" -}}{{- $ic = "lei-organica" -}}
+{{- else if in $t "regimento" -}}{{- $ic = "regimento" -}}
+{{- else if in $t "decreto" -}}{{- $ic = "decreto-legislativo" -}}
+{{- else if in $t "resolucao" -}}{{- $ic = "resolucao" -}}
+{{- else if in $t "portaria" -}}{{- $ic = "portaria" -}}
+{{- else if in $t "postura" -}}{{- $ic = "codigo-posturas" -}}
+{{- else if in $t "ordinaria" -}}{{- $ic = "lei" -}}
+{{- else if in $t "lei" -}}{{- $ic = "lei" -}}
+{{- end -}}
+{{- return $ic -}}

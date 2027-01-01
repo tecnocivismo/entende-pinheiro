@@ -1,0 +1,19 @@
+{{- $p := . -}}
+{{- $d := printf "%v" ($p.Params.data | default "") -}}
+{{- if eq (len $d) 4 -}}{{- $d = printf "%s-01-01" $d -}}{{- end -}}
+{{- $dd := $d -}}
+{{- if ge (len $d) 10 -}}{{- $dd = printf "%s/%s/%s" (substr $d 8 2) (substr $d 5 2) (substr $d 0 4) -}}{{- end -}}
+{{- $s := $p.Params.situacao_label | default "" -}}
+{{- $sc := "an" -}}
+{{- if eq $s "Em vigor" -}}{{- $sc = "ok" -}}{{- else if eq $s "Prazo expirado" -}}{{- $sc = "ex" -}}{{- end -}}
+{{- $numero := printf "%v" ($p.Params.numero | default "") -}}
+{{- $partes := split $numero "/" -}}
+{{- $num := index $partes 0 -}}
+{{- $suf := "" -}}
+{{- if gt (len $partes) 1 -}}{{- $suf = index $partes 1 -}}{{- end -}}
+<a class="gcard ncard" href="{{ $p.RelPermalink }}" data-tipo="{{ $p.Params.tipo }}">
+  <span class="gcapa">{{ partial "icone.html" (partial "norma-icone.html" $p) }}<b class="gnum">{{ $num }}{{ with $suf }}<small>/{{ . }}</small>{{ end }}</b></span>
+  <b class="gtit">{{ $p.Params.tipo_label | default "Norma" }}</b>
+  <span class="ementa">{{ partial "ementa-norma.html" $p | truncate 150 }}</span>
+  <span class="nmeta">{{ $dd }}{{ with $s }} <span class="chip {{ $sc }}">{{ . }}</span>{{ end }}</span>
+</a>
