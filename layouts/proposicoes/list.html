@@ -2,6 +2,13 @@
 {{- $all := where .Site.RegularPages "Section" "proposicoes" -}}
 {{- $props := slice -}}
 {{- range $all -}}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end -}}
+{{- $tipos := slice "indicacao" "mocao" "requerimento" "projeto-lei-ordinaria" "projeto-lei-legislativo" "projeto-decreto-legislativo" "projeto-resolucao" "emenda-lei-organica" "emenda-projeto-lei-legislativo" "emenda-projeto-lei-ordinaria" "prestacao-contas-executivo" -}}
+{{- $aprovadas := where $props "Params.situacao_classe" "ok" -}}
+{{- $semregistro := where $props "Params.situacao_label" "Sem registro" -}}
+{{- $itens := slice -}}
+{{- range $props -}}
+  {{- $itens = $itens | append (dict "i" (.Params.identificacao | default "") "u" .RelPermalink "t" (.Params.tipo_prop | default "") "tl" (.Params.tipo_label | default "") "a" (printf "%v" (.Params.ano | default "")) "s" (.Params.situacao_label | default "") "c" (.Params.situacao_classe | default "neutro") "e" (.Params.ementa | default "" | truncate 170) "au" (partial "autoria-proposicao.html" .) "o" (.Params.ordem | default 0)) -}}
+{{- end -}}
 <div class="wrap page">
   <header class="pagehead">
     <p class="eyebrow">Câmara Municipal</p>
@@ -10,46 +17,73 @@
   </header>
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{- if $props }}
-  <div class="sec-head">
-    <h2>Por tipo</h2>
-    <span class="small">{{ len $props }} proposições no acervo</span>
+  <div class="stats-strip">
+    <div class="stat"><span class="n">{{ len $props }}</span><span class="l">proposições no acervo</span></div>
+    <div class="stat"><span class="n">{{ len $aprovadas }}</span><span class="l">constam como aprovadas</span></div>
+    <div class="stat"><span class="n">{{ len $semregistro }}</span><span class="l">sem registro de situação</span></div>
+    <div class="stat"><span class="n">{{ len ($props.GroupByParam "tipo_prop") }}</span><span class="l">tipos de proposição</span></div>
   </div>
-  <div class="galeria">
-    {{- range slice "indicacao" "mocao" "requerimento" "projeto_lei_ordinaria" "projeto_lei_legislativo" "projeto_decreto_legislativo" "projeto_resolucao" "emenda_lei_organica" "emenda_projeto_lei_legislativo" "emenda_projeto_lei_ordinaria" "prestacao_contas_executivo" }}
-      {{- $t := . -}}
-      {{- $slug := replace $t "_" "-" -}}
-      {{- $itens := where $props "Params.tipo_prop" $slug -}}
-      {{- if $itens }}
-        {{- $label := (index $itens 0).Params.tipo_label -}}
-  <a class="gcard" href="/proposicoes/por-tipo/{{ $slug }}/">
-    <span class="gcapa">{{ partial "icone.html" $slug }}<b class="gnum">{{ len $itens }}</b></span>
-    <b class="gtit">{{ $label }}</b>
-    <span class="gsub">por ano</span>
-  </a>
+
+  <div class="galeria" id="p-tipos" aria-label="Filtrar por tipo de proposição">
+    {{- range $t := $tipos }}
+      {{- $itensT := where $props "Params.tipo_prop" $t }}
+      {{- if $itensT }}
+        {{- $label := (index $itensT 0).Params.tipo_label }}
+    <a class="gcard" href="/proposicoes/?tipo={{ $t }}" data-tipo="{{ $t }}">
+      <span class="gcapa">{{ partial "icone.html" $t }}<b class="gnum">{{ len $itensT }}</b></span>
+      <b class="gtit">{{ $label }}</b>
+      <span class="gsub">ver só este tipo</span>
+    </a>
       {{- end }}
     {{- end }}
   </div>
 
-  <section class="section">
-    <div class="sec-head">
-      <h2>Últimas registradas</h2>
-      <span class="small">as mais recentes do acervo</span>
-    </div>
-    <div class="pgrid">
-      {{- range first 24 (sort $props "Params.ordem" "desc") }}
-      <a class="pcard" href="{{ .RelPermalink }}">
-        <span class="pcapa">
-          <span class="ptipo">{{ partial "icone.html" .Params.tipo_prop }} {{ .Params.tipo_label }}</span>
-          <b class="pid">{{ .Params.identificacao }}</b>
-        </span>
-        <p>{{ .Params.ementa | truncate 150 }}</p>
-        <span class="pautoria">{{ partial "autoria-proposicao.html" . }}</span>
-        <span class="chip {{ .Params.situacao_classe }}">{{ .Params.situacao_label }}</span>
-      </a>
-      {{- end }}
-    </div>
-    <p class="small" style="margin-top:14px">Para o histórico completo, escolha um tipo acima (por ano) ou use a <a href="/busca/">busca</a>.</p>
-  </section>
+  <form class="pfiltros" id="p-filtros" role="search" aria-label="Filtrar proposições">
+    <label for="p-q">Buscar (tema, ementa, número, lugar)
+      <input type="search" id="p-q" name="q" placeholder="Ex.: pavimentação, Bairro Pacas, IND-300" autocomplete="off" maxlength="100">
+    </label>
+    <label for="p-tipo">Tipo
+      <select id="p-tipo" name="tipo">
+        <option value="">Todos os tipos</option>
+        {{- range $t := $tipos }}
+          {{- $itensT := where $props "Params.tipo_prop" $t }}
+          {{- if $itensT }}<option value="{{ $t }}">{{ (index $itensT 0).Params.tipo_label }} ({{ len $itensT }})</option>{{ end }}
+        {{- end }}
+      </select>
+    </label>
+    <label for="p-ano">Ano
+      <select id="p-ano" name="ano"><option value="">Todos os anos</option></select>
+    </label>
+    <label for="p-situacao">Situação
+      <select id="p-situacao" name="situacao"><option value="">Todas</option></select>
+    </label>
+    <label for="p-autor">Autor
+      <select id="p-autor" name="autor"><option value="">Todos os autores</option></select>
+    </label>
+    <a class="btn ghost" id="p-limpar" href="/proposicoes/">Limpar</a>
+  </form>
+  <div class="pchips" id="p-chips"></div>
+  <p class="pstatus" id="p-status" role="status" aria-live="polite">Carregando proposições…</p>
+
+  <div class="pgrid" id="p-lista">
+    {{- range first 24 (sort $props "Params.ordem" "desc") }}
+    <a class="pcard" href="{{ .RelPermalink }}">
+      <span class="pcapa">
+        <span class="ptipo">{{ partial "icone.html" .Params.tipo_prop }} {{ .Params.tipo_label }}</span>
+        <b class="pid">{{ .Params.identificacao }}</b>
+      </span>
+      <p>{{ .Params.ementa | truncate 150 }}</p>
+      <span class="pautoria">{{ partial "autoria-proposicao.html" . }}</span>
+      <span class="chip {{ .Params.situacao_classe }}">{{ .Params.situacao_label }}</span>
+    </a>
+    {{- end }}
+  </div>
+  <div style="display:flex;justify-content:center;margin:18px 0 0">
+    <button class="btn ghost" type="button" id="p-mais" hidden>Carregar mais proposições</button>
+  </div>
+  <p class="small" style="margin-top:14px">A lista filtra na hora, sem abrir outras páginas; cada cartão abre a ficha da proposição. <a href="/estatisticas/">Ver estatísticas da Câmara</a> · <a href="/busca/">Buscar no texto</a></p>
+  <script type="application/json" id="proposicoes-dados">{{ $itens | jsonify | safeJS }}</script>
+  <script src="/js/proposicoes.js" defer></script>
   {{- else }}
   <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
   {{- end }}
