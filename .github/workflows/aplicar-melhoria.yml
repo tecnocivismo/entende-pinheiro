@@ -21,7 +21,7 @@ jobs:
         run: tar xzf /tmp/pacote.tar.gz -C .
       - name: Instalar Hugo
         run: |
-          curl -fsSL -o /tmp/hugo.tar.gz https://github.com/gohugoio/hugo/releases/download/v0.174.0/hugo_extended_0.174.0_linux-amd64.tar.gz
+          curl -fsSL -o /tmp/hugo.tar.gz https://github.com/gohugoio/hugo/releases/download/v0.154.5/hugo_extended_0.154.5_linux-amd64.tar.gz
           tar xzf /tmp/hugo.tar.gz -C /tmp hugo
           /tmp/hugo version
       - name: Validar build
