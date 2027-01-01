@@ -1,7 +1,11 @@
 {{ define "main" }}
+<style>
+  /* celular: cartões do hub empilhados em uma coluna (evita colunas de ~160px) */
+  @media (max-width:640px){.contas-hub .galeria{grid-template-columns:1fr}}
+</style>
 {{- $nsec := 0 -}}
 {{- with site.Data.transparencia -}}{{- $nsec = len .secoes -}}{{- end -}}
-<div class="wrap page">
+<div class="wrap page contas-hub">
   <header class="pagehead">
     <p class="eyebrow">Contas públicas</p>
     <h1>{{ .Title }}</h1>
