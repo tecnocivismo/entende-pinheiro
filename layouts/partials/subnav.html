@@ -9,17 +9,12 @@
   <a href="/proposicoes/"{{ if hasPrefix $p "/proposicoes/" }} class="on"{{ end }}>Proposições<span class="cnt">{{ $np }}</span></a>
   <a href="/vereadores/"{{ if hasPrefix $p "/vereadores/" }} class="on"{{ end }}>Vereadores<span class="cnt">{{ $nv }}</span></a>
 </div></div>
-{{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") -}}
+{{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") -}}
 <div class="subnav"><div class="wrap">
   <span class="snav-label">Contas</span>
   <a href="/orcamento-2027/"{{ if hasPrefix $p "/orcamento-2027/" }} class="on"{{ end }}>Orçamento 2027</a>
   <a href="/quanto-eu-pago/"{{ if hasPrefix $p "/quanto-eu-pago/" }} class="on"{{ end }}>Quanto eu pago</a>
-</div></div>
-{{- else if hasPrefix $p "/diario/" -}}
-<div class="subnav"><div class="wrap">
-  <span class="snav-label">Diário Oficial</span>
-  <a href="/diario/"{{ if eq $p "/diario/" }} class="on"{{ end }}>Executivo e Legislativo</a>
-  <a href="/diario/camara/"{{ if hasPrefix $p "/diario/camara/" }} class="on"{{ end }}>Câmara</a>
+  <a href="/emendas/"{{ if hasPrefix $p "/emendas/" }} class="on"{{ end }}>Emendas</a>
 </div></div>
 {{- else if hasPrefix $p "/normas/" -}}
 <div class="subnav"><div class="wrap">
