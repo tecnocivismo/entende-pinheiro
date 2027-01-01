@@ -10,7 +10,7 @@
     </a>
     {{- $p := .RelPermalink -}}
     <nav class="main" aria-label="Menu principal">
-      <a href="/camara/"{{ if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") }} class="on"{{ end }}>Câmara</a>
+      <a href="/camara/"{{ if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/estatisticas/") }} class="on"{{ end }}>Câmara</a>
       <a href="/prefeitos/"{{ if hasPrefix $p "/prefeitos/" }} class="on"{{ end }}>Prefeitura</a>
       <a href="/normas/"{{ if or (hasPrefix $p "/normas/") (hasPrefix $p "/busca/") }} class="on"{{ end }}>Leis</a>
       <a href="/diario/"{{ if hasPrefix $p "/diario/" }} class="on"{{ end }}>Diário Oficial</a>
