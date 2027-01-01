@@ -13,6 +13,7 @@ Saída em --out (padrão tmp/d1):
   normas.json       {normas, dispositivos, partes, relacoes, alteracoes, fontes, glossario}
   camara.json       {sessao, presenca, cargo_mesa, pauta, votacao, voto, materia, ...}
   diario.json       {edicoes, atos}
+  emendas.json      {emendas}  (tabela emendas_parlamentares)
   normas_meta.json  lista de normas (id, tipo, numero, data) para o vínculo ato↔norma
 """
 
@@ -81,10 +82,15 @@ def main() -> int:
             "edicoes": consultar("SELECT * FROM diario_edicao ORDER BY id"),
             "atos": consultar("SELECT * FROM diario_ato ORDER BY id"),
         }
+        emendas = {"emendas": consultar("SELECT * FROM emendas_parlamentares ORDER BY id")}
     else:
         normas = baixar("normas")
         camara = baixar("camara")
         diario = baixar("diario")
+        try:
+            emendas = baixar("emendas")
+        except SystemExit:
+            emendas = {"emendas": []}
 
     def gravar(nome, obj):
         with open(os.path.join(args.out, nome), "w", encoding="utf-8") as fh:
@@ -93,6 +99,7 @@ def main() -> int:
     gravar("normas.json", normas)
     gravar("camara.json", camara)
     gravar("diario.json", diario)
+    gravar("emendas.json", emendas)
     gravar("normas_meta.json", normas.get("normas", []))
     print(json.dumps({
         "modo": "ao vivo (D1)" if ao_vivo else "copia publicada (R2)",
@@ -100,6 +107,7 @@ def main() -> int:
         "sessoes": len(camara.get("sessao", [])),
         "edicoes": len(diario.get("edicoes", [])),
         "atos": len(diario.get("atos", [])),
+        "emendas": len(emendas.get("emendas", [])),
     }, ensure_ascii=False))
     return 0
 
