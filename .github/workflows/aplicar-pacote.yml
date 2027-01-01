@@ -27,7 +27,7 @@ jobs:
         run: |
           if [ -f apagar.txt ]; then
             while IFS= read -r f; do
-              [ -n "$f" ] && git rm -q --ignore-unmatch "$f"
+              if [ -n "$f" ]; then git rm -q --ignore-unmatch "$f" || true; fi
             done < apagar.txt
             rm -f apagar.txt
           fi
@@ -36,7 +36,12 @@ jobs:
           git add -A
           if git diff --cached --quiet; then
             echo "nada a commitar"
-          else
-            git commit -m "Seções Legislativo e Executivo, banners coloridos por seção, links de PDF como ícone e descrições sem ano"
-            git push
+            exit 0
           fi
+          git commit -m "Seções Legislativo e Executivo, banners coloridos por seção, links de PDF como ícone e descrições sem ano"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 4
+          done
+          echo "push falhou depois de 5 tentativas"
+          exit 1
