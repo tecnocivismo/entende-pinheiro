@@ -3,26 +3,26 @@
 {{- $sessoes := sort (where .Site.RegularPages "Section" "sessoes") "Params.data" "desc" -}}
 {{- $edicoes := where .Site.RegularPages "Section" "diario" -}}
 {{- $veread := where .Site.RegularPages "Section" "vereadores" -}}
+{{- $prefeitos := where .Site.RegularPages "Section" "prefeitos" -}}
 {{- $all := where .Site.RegularPages "Section" "proposicoes" -}}
 {{- $props := slice -}}
 {{- range $all -}}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end -}}
-{{- $acoes := .Params.n_acoes | default 0 -}}
+{{- $acoes := len .Site.Data.mapa_acoes -}}
 <div class="wrap">
 
   <section class="hero">
-    <p class="eyebrow">Câmara Municipal · Diário Oficial · Povo</p>
+    <p class="eyebrow">Pinheiro (MA) · Câmara, Prefeitura e leis</p>
     <h1>O que <em>Pinheiro</em> decide, explicado.</h1>
-    <p class="lead">Leis e normas, sessões e votações da Câmara, o Diário Oficial do Executivo e os problemas que o povo aponta. Tudo num lugar só, com a fonte.</p>
+    <p class="lead">Leis e normas, sessões e votações da Câmara, o Diário Oficial e as contas da Prefeitura. Tudo num lugar só, com a fonte.</p>
     <form class="busca-form" action="/busca/" method="get" role="search" style="margin-top:22px;max-width:620px">
       <input type="search" name="q" placeholder="Buscar lei, ato do Diário, assunto..." aria-label="Buscar no site">
       <button class="btn" type="submit">Buscar</button>
     </form>
-    <div class="updated">
-      <span class="dot" aria-hidden="true"></span>
-      <span><b>{{ len $normas }}</b> normas</span>
-      <span class="sep">·</span><span><b>{{ len $sessoes }}</b> sessões</span>
-      <span class="sep">·</span><span><b>{{ len $props }}</b> proposições</span>
-      <span class="sep">·</span><span><b>{{ len $edicoes }}</b> edições do Diário</span>
+    <div class="hero-stats">
+      <a class="hero-stat" href="/normas/"><b>{{ len $normas }}</b><span>normas</span></a>
+      <a class="hero-stat" href="/sessoes/"><b>{{ len $sessoes }}</b><span>sessões</span></a>
+      <a class="hero-stat" href="/proposicoes/"><b>{{ len $props }}</b><span>proposições</span></a>
+      <a class="hero-stat" href="/diario/"><b>{{ len $edicoes }}</b><span>edições do Diário</span></a>
     </div>
   </section>
 
@@ -51,15 +51,7 @@
     {{- if $sessoes }}
     <div class="cards" style="margin-top:16px">
       {{- range first 3 $sessoes }}
-      {{- $np := .Params.n_presentes | default 0 | int -}}
-      {{- $npa := .Params.n_pauta | default 0 | int -}}
-      {{- $nv := .Params.n_votacoes | default 0 | int -}}
-      <a class="card" href="{{ .RelPermalink }}">
-        <span class="date">{{ with .Params.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}{{ with .Params.resultados }} · {{ . }}{{ end }}</span>
-        <h3>{{ .Title }}</h3>
-        <p>{{ $np }} {{ if eq $np 1 }}presente{{ else }}presentes{{ end }} · {{ $npa }} {{ if eq $npa 1 }}matéria na pauta{{ else }}matérias na pauta{{ end }} · {{ $nv }} {{ if eq $nv 1 }}votação{{ else }}votações{{ end }}</p>
-        <span class="more">Ver sessão →</span>
-      </a>
+      {{ partial "sessao-card.html" . }}
       {{- end }}
     </div>
     {{- end }}
@@ -73,12 +65,7 @@
     {{- if $normas }}
     <div class="cards">
       {{- range first 3 $normas }}
-      {{- $n := .p }}
-      <a class="card norm" href="{{ $n.RelPermalink }}">
-        <span class="date">{{ partial "nome-norma.html" $n }}</span>
-        <h3>{{ partial "ementa-norma.html" $n | truncate 110 }}</h3>
-        <span class="more">Ler a norma →</span>
-      </a>
+      {{ partial "norma-card.html" .p }}
       {{- end }}
     </div>
     {{- end }}
@@ -94,14 +81,39 @@
       {{- range first 3 (sort $edicoes "Date" "desc") }}
       {{- $na := .Params.n_atos | default 0 | int -}}
       <a class="card" href="{{ .RelPermalink }}">
-        <span class="date">{{ .Date.Format "02/01/2006" }} · {{ .Params.categoria_label }}</span>
+        <div class="card-top">
+          <span class="date-badge"><b>{{ .Date.Format "02" }}</b><span>{{ .Date.Format "01/2006" }}</span></span>
+          <span class="chip neutro">{{ .Params.categoria_label }}</span>
+        </div>
         <h3>{{ .Title }}</h3>
-        <p>{{ $na }} {{ if eq $na 1 }}ato{{ else }}atos{{ end }}</p>
+        <div class="mini-stats"><span><b>{{ $na }}</b> {{ if eq $na 1 }}ato{{ else }}atos{{ end }}</span></div>
         <span class="more">Ver edição e PDF →</span>
       </a>
       {{- end }}
     </div>
     {{- end }}
+  </section>
+
+  <section class="section" id="prefeitura">
+    <div class="sec-head">
+      <h2>Prefeitura</h2>
+      <a class="see" href="/prefeitos/">Ver os prefeitos →</a>
+    </div>
+    <div class="toolgrid">
+      <a class="tool" href="/prefeitos/acoes/">
+        <span class="tlabel">Ações e anúncios</span>
+        <h2>O que a Prefeitura anunciou</h2>
+        <p>{{ $acoes }} ações e anúncios da prefeitura, com data e link da fonte. Cada cartão diz o que a publicação afirma — não é confirmação de que a obra foi feita.</p>
+        <span class="go">Abrir as ações e anúncios →</span>
+      </a>
+      <a class="tool" href="/prefeitos/">
+        <span class="tlabel">Prefeitos</span>
+        <h2>Quem governou Pinheiro</h2>
+        <p>{{ len $prefeitos }} perfis dos prefeitos de Pinheiro, com eleição, contas julgadas, leis e decretos do acervo.</p>
+        <span class="go">Ver os prefeitos →</span>
+      </a>
+    </div>
+    <p class="small" style="margin:14px 0 0">Também da Prefeitura: <a href="/contratos/">Contratos</a> · <a href="/obras/">Obras</a> · <a href="/tce/">TCE</a> · <a href="/transparencia/">Portal da Transparência</a>.</p>
   </section>
 
   <section class="section" id="contas">
@@ -123,14 +135,7 @@
         <span class="go">Consultar o Quanto eu pago →</span>
       </a>
     </div>
-  </section>
-
-  <section class="section" id="problemas">
-    <div class="sec-head">
-      <h2>Problemas do povo</h2>
-      <a class="see" href="/problemas/">Abrir a página →</a>
-    </div>
-    <p class="vazio">Buraco, lixo, iluminação, água: o que os moradores apontam, por bairro e por situação. {{ if $acoes }}Hoje a página reúne {{ $acoes }} ações e anúncios da prefeitura com fonte.{{ else }}Ainda sem relatos publicados neste acervo.{{ end }}</p>
+    <p class="small" style="margin:14px 0 0">Ver também: <a href="/indicadores/">Indicadores de Pinheiro</a> · <a href="/emendas/">Emendas 2026</a> · <a href="/fazenda/">Como usar o site da Fazenda</a>.</p>
   </section>
 
   <section class="section" id="newsletter">

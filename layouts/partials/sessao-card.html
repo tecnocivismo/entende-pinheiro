@@ -1,0 +1,17 @@
+{{- $d := printf "%v" (.Params.data | default "") -}}
+{{- $np := .Params.n_presentes | default 0 | int -}}
+{{- $npa := .Params.n_pauta | default 0 | int -}}
+{{- $nv := .Params.n_votacoes | default 0 | int -}}
+<a class="card sessao" href="{{ .RelPermalink }}">
+  <div class="card-top">
+    <span class="date-badge">{{ if ge (len $d) 10 }}<b>{{ substr $d 8 2 }}</b><span>{{ substr $d 5 2 }}/{{ substr $d 0 4 }}</span>{{ else }}<span>{{ $d }}</span>{{ end }}</span>
+    {{- with .Params.resultados }}<span class="chip ok">{{ . }}</span>{{ end }}
+  </div>
+  <h3>{{ .Title }}</h3>
+  <div class="mini-stats">
+    <span><b>{{ $np }}</b> {{ if eq $np 1 }}presente{{ else }}presentes{{ end }}</span>
+    <span><b>{{ $npa }}</b> {{ if eq $npa 1 }}matéria{{ else }}matérias{{ end }}</span>
+    <span><b>{{ $nv }}</b> {{ if eq $nv 1 }}votação{{ else }}votações{{ end }}</span>
+  </div>
+  <span class="more">Ver sessão →</span>
+</a>

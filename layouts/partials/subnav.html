@@ -11,11 +11,18 @@
   <a href="/vereadores/"{{ if hasPrefix $p "/vereadores/" }} class="on"{{ end }}>Vereadores<span class="cnt">{{ $nv }}</span></a>
   <a href="/estatisticas/"{{ if hasPrefix $p "/estatisticas/" }} class="on"{{ end }}>Estatísticas</a>
 </div></div>
+{{- else if hasPrefix $p "/prefeitos/" -}}
+<div class="subnav"><div class="wrap">
+  <span class="snav-label">Prefeitura</span>
+  <a href="/prefeitos/"{{ if eq $p "/prefeitos/" }} class="on"{{ end }}>Prefeitos</a>
+  <a href="/prefeitos/acoes/"{{ if hasPrefix $p "/prefeitos/acoes/" }} class="on"{{ end }}>Ações e anúncios</a>
+</div></div>
 {{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") (hasPrefix $p "/fazenda/") (hasPrefix $p "/contratos/") (hasPrefix $p "/obras/") (hasPrefix $p "/tce/") (hasPrefix $p "/transparencia/") -}}
 <div class="subnav"><div class="wrap">
   <span class="snav-label">Contas</span>
   <a href="/orcamento-2027/"{{ if hasPrefix $p "/orcamento-2027/" }} class="on"{{ end }}>Orçamento 2027</a>
   <a href="/quanto-eu-pago/"{{ if hasPrefix $p "/quanto-eu-pago/" }} class="on"{{ end }}>Quanto eu pago</a>
+  <a href="/indicadores/"{{ if hasPrefix $p "/indicadores/" }} class="on"{{ end }}>Indicadores</a>
   <a href="/emendas/"{{ if hasPrefix $p "/emendas/" }} class="on"{{ end }}>Emendas</a>
   <a href="/contratos/"{{ if hasPrefix $p "/contratos/" }} class="on"{{ end }}>Contratos</a>
   <a href="/obras/"{{ if hasPrefix $p "/obras/" }} class="on"{{ end }}>Obras</a>
