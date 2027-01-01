@@ -1,57 +1,44 @@
 {{ define "main" }}
 {{- $pages := where .Site.RegularPages "Section" "normas" -}}
 {{- $modo := .Params.agrupamento | default "ano" -}}
+{{- $tipos := slice (dict "slug" "lei_ordinaria" "label" "Lei Ordinária" "ic" "lei") (dict "slug" "lei_organica" "label" "Lei Orgânica" "ic" "lei-organica") (dict "slug" "decreto_legislativo" "label" "Decreto Legislativo" "ic" "decreto-legislativo") (dict "slug" "resolucao" "label" "Resolução" "ic" "resolucao") (dict "slug" "portaria" "label" "Portaria" "ic" "portaria") (dict "slug" "codigo_posturas" "label" "Código de Posturas" "ic" "codigo-posturas") (dict "slug" "regimento_interno" "label" "Regimento Interno" "ic" "regimento") -}}
 <div class="wrap page">
   <header class="pagehead">
     <p class="eyebrow">Leis e normas</p>
     <h1>{{ .Title }}</h1>
-    {{- with .Params.description }}<p class="lead">{{ . }}</p>{{ end }}
-    <p class="ed-voltar" style="margin-top:12px">
-      <a href="/normas/">← Índice geral de normas</a>
-      {{- if eq $modo "ano" }} · <a href="/normas/tipo/">Ver por tipo</a>
-      {{- else }} · <a href="/normas/ano/">Ver por ano</a>{{ end }}
+    <p class="lead">Cada cartão abre a lista de normas já filtrada, na mesma página, com busca e os outros filtros ao lado.</p>
+    <p class="ed-voltar" style="margin-top:10px">
+      <a href="/normas/">← Todas as normas</a>
+      {{- if eq $modo "ano" }} · <a href="/normas/tipo/">Por tipo</a>
+      {{- else }} · <a href="/normas/ano/">Por ano</a>{{ end }}
     </p>
   </header>
 
   {{- if eq $modo "ano" }}
     {{- $groups := $pages.GroupByParam "ano" }}
-    {{- range $i, $_ := $groups }}
-      {{- $g := index $groups (sub (len $groups) 1 $i) }}
-      <div class="sec-head">
-        <h2>{{ $g.Key }}</h2>
-        <span class="small">{{ len $g.Pages }} norma{{ if ne (len $g.Pages) 1 }}s{{ end }}</span>
-      </div>
-      <div class="plist" style="--cols:220px minmax(0,1fr) 130px">
-        <div class="plist-head"><span>Ato</span><span>Ementa</span><span>Situação</span></div>
-        {{- range partial "normas-ordenadas-grupo.html" $g.Pages }}
-        {{- $n := .p }}
-        <div class="plist-row">
-          <div><a class="plist-id" href="{{ $n.RelPermalink }}">{{ partial "nome-norma.html" $n }}</a></div>
-          <div><span>{{ partial "ementa-norma.html" $n | truncate 150 }}</span></div>
-          <div><span class="chip ok">{{ $n.Params.situacao_label }}</span></div>
-        </div>
-        {{- end }}
-      </div>
-    {{- end }}
+    <div class="galeria">
+      {{- range $i, $_ := $groups }}
+        {{- $g := index $groups (sub (len $groups) 1 $i) }}
+      <a class="gcard" href="/normas/?ano={{ $g.Key }}">
+        <span class="gcapa">{{ partial "icone.html" "lei" }}<b class="gnum">{{ $g.Key }}</b></span>
+        <b class="gtit">{{ len $g.Pages }} norma{{ if ne (len $g.Pages) 1 }}s{{ end }}</b>
+        <span class="gsub">ver as normas de {{ $g.Key }}</span>
+      </a>
+      {{- end }}
+    </div>
   {{- else }}
-    {{- range $pages.GroupByParam "tipo" }}
-      <div class="sec-head">
-        <h2>{{ (index .Pages 0).Params.tipo_label | default .Key }}</h2>
-        <span class="small">{{ len .Pages }} norma{{ if ne (len .Pages) 1 }}s{{ end }}</span>
-      </div>
-      <div class="plist" style="--cols:220px minmax(0,1fr) 90px 130px">
-        <div class="plist-head"><span>Ato</span><span>Ementa</span><span>Ano</span><span>Situação</span></div>
-        {{- range partial "normas-ordenadas-grupo.html" .Pages }}
-        {{- $n := .p }}
-        <div class="plist-row">
-          <div><a class="plist-id" href="{{ $n.RelPermalink }}">{{ partial "nome-norma.html" $n }}</a></div>
-          <div><span>{{ partial "ementa-norma.html" $n | truncate 150 }}</span></div>
-          <div class="small">{{ $n.Params.ano }}</div>
-          <div><span class="chip ok">{{ $n.Params.situacao_label }}</span></div>
-        </div>
+    <div class="galeria">
+      {{- range $t := $tipos }}
+        {{- $n := len (where $pages "Params.tipo" $t.slug) }}
+        {{- if gt $n 0 }}
+      <a class="gcard" href="/normas/?tipo={{ $t.slug }}">
+        <span class="gcapa">{{ partial "icone.html" $t.ic }}<b class="gnum">{{ $n }}</b></span>
+        <b class="gtit">{{ $t.label }}</b>
+        <span class="gsub">ver só este tipo</span>
+      </a>
         {{- end }}
-      </div>
-    {{- end }}
+      {{- end }}
+    </div>
   {{- end }}
 </div>
 {{ end }}

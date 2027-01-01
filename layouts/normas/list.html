@@ -1,23 +1,80 @@
 {{ define "main" }}
+{{- $all := where .Site.RegularPages "Section" "normas" -}}
+{{- $ordenadas := partial "normas-ordenadas.html" . -}}
+{{- $tipos := slice (dict "slug" "lei_ordinaria" "label" "Lei Ordinária" "ic" "lei") (dict "slug" "lei_organica" "label" "Lei Orgânica" "ic" "lei-organica") (dict "slug" "decreto_legislativo" "label" "Decreto Legislativo" "ic" "decreto-legislativo") (dict "slug" "resolucao" "label" "Resolução" "ic" "resolucao") (dict "slug" "portaria" "label" "Portaria" "ic" "portaria") (dict "slug" "codigo_posturas" "label" "Código de Posturas" "ic" "codigo-posturas") (dict "slug" "regimento_interno" "label" "Regimento Interno" "ic" "regimento") -}}
+{{- $itens := slice -}}
+{{- range $ordenadas -}}
+  {{- $p := .p -}}
+  {{- $d := printf "%v" $p.Params.data -}}
+  {{- if eq (len $d) 4 -}}{{- $d = printf "%s-01-01" $d -}}{{- end -}}
+  {{- $dd := $d -}}
+  {{- if ge (len $d) 10 -}}{{- $dd = printf "%s/%s/%s" (substr $d 8 2) (substr $d 5 2) (substr $d 0 4) -}}{{- end -}}
+  {{- $s := $p.Params.situacao_label | default "" -}}
+  {{- $sc := "an" -}}
+  {{- if eq $s "Em vigor" -}}{{- $sc = "ok" -}}{{- else if eq $s "Prazo expirado" -}}{{- $sc = "ex" -}}{{- end -}}
+  {{- $itens = $itens | append (dict  "nome" (partial "nome-norma.html" $p) "tipo" ($p.Params.tipo | default "") "tipo_label" ($p.Params.tipo_label | default "Norma") "numero" (printf "%v" ($p.Params.numero | default "")) "ano" (printf "%v" ($p.Params.ano | default "")) "d" $d "dd" $dd "s" $s "sc" $sc "e" (partial "ementa-norma.html" $p) "u" $p.RelPermalink "ic" (partial "norma-icone.html" $p) ) -}}
+{{- end -}}
 <div class="wrap page">
   <header class="pagehead">
     <p class="eyebrow">Leis e normas</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </header>
-  {{- $pages := .Pages }}
-  {{- if $pages }}
-  <p class="small" style="margin:0 0 16px">
-    {{ len $pages }} normas · <a href="/normas/ano/">Por ano</a> · <a href="/normas/tipo/">Por tipo</a> · <a href="/busca/">Buscar no texto</a>
-  </p>
-  {{- end }}
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  {{- if $pages }}
-  <div class="cards">
-    {{- range partial "normas-ordenadas.html" . }}
-      {{ partial "norma-card.html" .p }}
+  {{- if $all }}
+  <div class="galeria" id="n-tipos" aria-label="Filtrar por tipo de norma">
+    {{- range $t := $tipos }}
+      {{- $n := len (where $all "Params.tipo" $t.slug) }}
+      {{- if gt $n 0 }}
+    <a class="gcard" href="/normas/?tipo={{ $t.slug }}" data-tipo="{{ $t.jslug }}">
+      <span class="gcapa">{{ partial "icone.html" $t.ic }}<b class="gnum">{{ $n }}</b></span>
+      <b class="gtit">{{ $t.label }}</b>
+      <span class="gsub">ver só este tipo</span>
+    </a>
       {{- end }}
+    {{- end }}
   </div>
+
+  <form class="nfiltros" id="n-filtros" role="search" aria-label="Filtrar normas">
+    <label for="n-q">Buscar
+      <input type="search" id="n-q" name="q" placeholder="Ex.: orçamento, servidor, IPTU, 2.920" autocomplete="off" maxlength="100">
+    </label>
+    <label for="n-tipo">Tipo
+      <select id="n-tipo" name="tipo">
+        <option value="">Todos os tipos</option>
+        {{- range $t := $tipos }}{{- $n := len (where $all "Params.tipo" $t.slug) }}{{- if gt $n 0 }}<option value="{{ $t.jslug }}">{{ $t.label }} ({{ $n }})</option>{{ end }}{{- end }}
+      </select>
+    </label>
+    <label for="n-ano">Ano
+      <select id="n-ano" name="ano"><option value="">Todos os anos</option></select>
+    </label>
+    <label for="n-situacao">Situação
+      <select id="n-situacao" name="situacao"><option value="">Todas</option></select>
+    </label>
+    <a class="btn ghost" id="n-limpar" href="/normas/">Limpar</a>
+  </form>
+  <div class="nchips" id="n-chips"></div>
+  <p class="nstatus" id="n-status" role="status" aria-live="polite">{{ len $all }} normas no acervo</p>
+
+  <div id="n-lista">
+  {{- $groups := $all.GroupByParam "ano" -}}
+  {{- range $i, $_ := $groups }}
+    {{- $g := index $groups (sub (len $groups) 1 $i) -}}
+    <section class="nano" data-ano="{{ $g.Key }}">
+      <div class="sec-head">
+        <h2>{{ $g.Key }}</h2>
+        <span class="small">{{ len $g.Pages }} norma{{ if ne (len $g.Pages) 1 }}s{{ end }}</span>
+      </div>
+      <div class="ngrid">
+        {{- range partial "normas-ordenadas-grupo.html" $g.Pages }}
+        {{- partial "norma-gcard.html" .p }}
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+  </div>
+  <script type="application/json" id="normas-dados">{{ $itens | jsonify | safeJS }}</script>
+  <script src="/js/normas.js" defer></script>
   {{- else }}
   <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
   {{- end }}
