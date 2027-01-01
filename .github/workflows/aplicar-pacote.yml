@@ -1,0 +1,42 @@
+name: Aplicar pacote
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: URL do .tar.gz no release
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar e extrair o pacote
+        env:
+          ASSET: ${{ inputs.asset }}
+        run: |
+          curl -fsSL -o /tmp/pacote.tar.gz "$ASSET"
+          tar xzf /tmp/pacote.tar.gz -C .
+      - name: Apagar antigos, commitar e empurrar
+        run: |
+          if [ -f apagar.txt ]; then
+            while IFS= read -r f; do
+              [ -n "$f" ] && git rm -q --ignore-unmatch "$f"
+            done < apagar.txt
+            rm -f apagar.txt
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nada a commitar"
+          else
+            git commit -m "Seções Legislativo e Executivo, banners coloridos por seção, links de PDF como ícone e descrições sem ano"
+            git push
+          fi
