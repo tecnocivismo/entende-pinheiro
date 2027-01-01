@@ -1,7 +1,12 @@
 {{ define "main" }}
-{{- $normas := where .Site.RegularPages "Section" "normas" -}}
-{{- $sessoes := where .Site.RegularPages "Section" "sessoes" -}}
-{{- $edicoes := where .Site.RegularPages "Section" "diario" -}}
+{{- $normas := sort (where .Site.RegularPages "Section" "normas") "Params.data" "desc" -}}
+{{- $sessoes := sort (where .Site.RegularPages "Section" "sessoes") "Params.data" "desc" -}}
+{{- $edicoes := sort (where .Site.RegularPages "Section" "diario") "Date" "desc" -}}
+{{- $veread := where .Site.RegularPages "Section" "vereadores" -}}
+{{- $all := where .Site.RegularPages "Section" "proposicoes" -}}
+{{- $props := slice -}}
+{{- range $all -}}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end -}}
+{{- $acoes := .Params.n_acoes | default 0 -}}
 <div class="wrap">
 
   <section class="hero">
@@ -12,12 +17,47 @@
       <input type="search" name="q" placeholder="Buscar lei, ato do Diário, assunto..." aria-label="Buscar no site">
       <button class="btn" type="submit">Buscar</button>
     </form>
-    {{- if or $normas $sessoes $edicoes }}
     <div class="updated">
       <span class="dot" aria-hidden="true"></span>
       <span><b>{{ len $normas }}</b> normas</span>
-      {{- if $sessoes }}<span class="sep">·</span><span><b>{{ len $sessoes }}</b> sessões</span>{{ end }}
-      {{- if $edicoes }}<span class="sep">·</span><span><b>{{ len $edicoes }}</b> edições do Diário</span>{{ end }}
+      <span class="sep">·</span><span><b>{{ len $sessoes }}</b> sessões</span>
+      <span class="sep">·</span><span><b>{{ len $props }}</b> proposições</span>
+      <span class="sep">·</span><span><b>{{ len $edicoes }}</b> edições do Diário</span>
+    </div>
+  </section>
+
+  <section class="section" id="camara">
+    <div class="sec-head">
+      <h2>Câmara Municipal</h2>
+      <a class="see" href="/camara/">Visão geral →</a>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="/sessoes/">
+        <b>Sessões</b>
+        <span>{{ len $sessoes }} sessões · pauta, presença e votações</span>
+        <span class="go">Ver sessões →</span>
+      </a>
+      <a class="tile" href="/proposicoes/">
+        <b>Proposições</b>
+        <span>{{ len $props }} proposições · indicações, moções, projetos</span>
+        <span class="go">Ver proposições →</span>
+      </a>
+      <a class="tile" href="/vereadores/">
+        <b>Vereadores</b>
+        <span>{{ len $veread }} perfis · mandato, presença e votos</span>
+        <span class="go">Ver vereadores →</span>
+      </a>
+    </div>
+    {{- if $sessoes }}
+    <div class="cards" style="margin-top:16px">
+      {{- range first 3 $sessoes }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <span class="date">{{ with .Params.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Params.n_presentes }} presentes · {{ .Params.n_pauta }} matérias na pauta · {{ .Params.n_votacoes }} votações</p>
+        <span class="more">Ver sessão →</span>
+      </a>
+      {{- end }}
     </div>
     {{- end }}
   </section>
@@ -37,29 +77,6 @@
       </a>
       {{- end }}
     </div>
-    {{- else }}
-    <p class="vazio">Leis, decretos, resoluções e portarias de Pinheiro, com ementa, situação, texto e link para o PDF oficial. Ainda sem dados carregados.</p>
-    {{- end }}
-  </section>
-
-  <section class="section" id="camara">
-    <div class="sec-head">
-      <h2>Câmara Municipal</h2>
-      <a class="see" href="/camara/">Abrir a Câmara →</a>
-    </div>
-    {{- if $sessoes }}
-    <div class="cards">
-      {{- range first 3 $sessoes }}
-      <a class="card" href="{{ .RelPermalink }}">
-        <span class="date">{{ with .Params.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
-        <h3>{{ .Title }}</h3>
-        <p>{{ .Params.n_presentes }} presentes · {{ .Params.n_pauta }} matérias na pauta · {{ .Params.n_votacoes }} votações</p>
-        <span class="more">Ver sessão →</span>
-      </a>
-      {{- end }}
-    </div>
-    {{- else }}
-    <p class="vazio">Sessões, votações e vereadores da Câmara Municipal: o que foi discutido, como cada um votou e quem propôs cada coisa. Ainda sem dados carregados.</p>
     {{- end }}
   </section>
 
@@ -74,14 +91,33 @@
       <a class="card" href="{{ .RelPermalink }}">
         <span class="date">{{ .Date.Format "02/01/2006" }} · {{ .Params.categoria_label }}</span>
         <h3>{{ .Title }}</h3>
-        <p>{{ .Params.n_atos }} {{ if eq .Params.n_atos 1 }}ato{{ else }}atos{{ end }}</p>
+        <p>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</p>
         <span class="more">Ver edição e PDF →</span>
       </a>
       {{- end }}
     </div>
-    {{- else }}
-    <p class="vazio">Edições do Diário Oficial do Executivo e do Legislativo de Pinheiro, com os atos de cada uma (leis, decretos, portarias, contratos, avisos) e o link do PDF oficial. Ainda sem dados carregados.</p>
     {{- end }}
+  </section>
+
+  <section class="section" id="contas">
+    <div class="sec-head">
+      <h2>Contas públicas</h2>
+      <a class="see" href="/contas/">Ver as contas →</a>
+    </div>
+    <div class="toolgrid">
+      <a class="tool" href="/orcamento-2027/">
+        <span class="tlabel">Orçamento 2027</span>
+        <h2>Quanto está previsto arrecadar e gastar</h2>
+        <p>A LDO 2027 por função, os maiores gastos e programas, e os limites que ela manda cumprir — com a fonte de cada número.</p>
+        <span class="go">Abrir o Orçamento 2027 →</span>
+      </a>
+      <a class="tool" href="/quanto-eu-pago/">
+        <span class="tlabel">Tributos municipais</span>
+        <h2>Quanto eu pago</h2>
+        <p>Procure sua atividade e veja o ISS, o alvará e as taxas de Pinheiro no novo Código Tributário.</p>
+        <span class="go">Consultar o Quanto eu pago →</span>
+      </a>
+    </div>
   </section>
 
   <section class="section" id="problemas">
@@ -89,7 +125,7 @@
       <h2>Problemas do povo</h2>
       <a class="see" href="/problemas/">Abrir a página →</a>
     </div>
-    <p class="vazio">Buraco, lixo, iluminação, água: o que os moradores apontaram, por bairro e por situação. Ainda sem dados carregados.</p>
+    <p class="vazio">Buraco, lixo, iluminação, água: o que os moradores apontam, por bairro e por situação. {{ if $acoes }}Hoje a página reúne {{ $acoes }} ações e anúncios da prefeitura com fonte.{{ else }}Ainda sem relatos publicados neste acervo.{{ end }}</p>
   </section>
 
   <section class="section" id="como-ler">
@@ -98,8 +134,8 @@
       <a class="see" href="/como-ler/">Guia e glossário →</a>
     </div>
     <div class="howto">
-      <div class="h-item"><b>Normas</b><span>O que está em vigor no município, com o texto e o link do PDF oficial.</span></div>
       <div class="h-item"><b>Sessões e votações</b><span>O que foi discutido e quem votou o quê em cada sessão da Câmara.</span></div>
+      <div class="h-item"><b>Proposições</b><span>Quem propôs cada indicação, moção ou projeto e em que pé está.</span></div>
       <div class="h-item"><b>Diário Oficial</b><span>O que a prefeitura publicou: contratos, licitações, decretos e nomeações.</span></div>
     </div>
     <p class="howto-note">Linguagem simples. Cada página aponta a fonte: a lei, a sessão ou a edição do Diário.</p>

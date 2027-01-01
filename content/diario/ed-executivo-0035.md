@@ -12,12 +12,21 @@ n_atos: 19
 description: "Diário Oficial nº 0035 de 26/02/2026 — Executivo: 19 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-leis">Leis e decretos legislativos <b>1</b></a>
+<a href="#g-contratos">Contratos, extratos e termos <b>18</b></a>
+</nav>
+<section class="ato-grupo" id="g-leis">
+<div class="grupo-head"><h2>Leis e decretos legislativos</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">LEI</span>
 <h3>LEI Nº. 2.987, DE 26 DE FEVEREIRO DE 2026</h3>
 <p class="org">Gabinete do Prefeito · 2.987 · p. 2</p>
 <p class="txt">LEI Nº. 2.987, DE 26 DE FEVEREIRO DE 2026. DISPÕE SOBRE O REAJUSTE DO VENCIMENTO-BASE DOS PROFISSIONAIS DO MAGISTÉRIO DA REDE PÚBLICA MUNICIPAL DE ENSINO DE PINHEIRO/MA, EM ADEQUAÇÃO AO PISO SALARIAL PROFISSIONAL NACIONAL PARA O EXERCÍCIO DE 2026, E DÁ OUTRAS PROVIDÊNCIAS. O PREFEITO MUNICIPAL DE PINHEIRO, CARLOS ANDRÉ COSTA SILVA, FAZ SABER QUE A CÂMARA MUNICIPAL APROVOU E EU SANCIONO A SEGUINTE LEI MUNICIPAL: Art. 1º Fica atualizado o vencimento-base dos Profissionais do Magistério da Educação Básica da Rede Pública Municipal de Ensino de Pinheiro/MA, em adequação ao Piso Salarial Profissional Nacional para o exercício de 2026, nos termos da Lei Federal nº 11.738, de 16 de julho de 2008. Art. 2° O reajuste de que trata o art. 1º corresponde ao percentual de 7,2% (sete vírgula dois por cento), incidente sobre o vencimento-base do magistério vigente em dezembro de 2025, aplicável a partir de 1º de janeiro de 2026, assegurado o pagamento de eventuais diferenças remuneratórias relativas ao período retroativo. Art. 3º As despesas decorrentes da execução desta Lei correrão à conta das dotações consignadas na Lei Orçamentária Anual de 2026, observados os limites da Lei Complementar nº 101, de 4 de maio de 2000, e a compatibilidade com o Plano Plurianual e com a Lei de Diretrizes Orçamentárias. Art. 4º. Esta Lei entra em vigor na data de sua publicação, produzindo efeitos financeiros a partir de 01 de janeiro de 2026. GABINETE DO PREFEITO MUNICIPAL, EM PINHEIRO, ESTADO DO MARANHÃO, EM 26 DE FEVEREIRO DE 2026, 203º DA INDEPENDÊNCIA, 169º DA FUNDAÇÃO E 136º DA REPÚBLICA. CARLOS ANDRÉ COSTA SILVA Prefeito Municipal de Pinheiro Registrada e Publicada na Secretaria Municipal de Governo, em 26 de fevereiro de 2026. CARLOS ANTÔNIO RAMALHO FERREIRA Secretário Municipal de Governo</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">18 atos</span></div>
 <div class="ato-bloco" id="ato-2">
 <span class="tag">TERMO DE HOMOLOGAÇÃO</span>
 <h3>TERMO DE HOMOLOGAÇÃO. CONCORRÊNCIA ELETRÔNICA Nº 09/2025</h3>
@@ -126,4 +135,5 @@ description: "Diário Oficial nº 0035 de 26/02/2026 — Executivo: 19 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 0113406/2026 · p. 17</p>
 <p class="txt">EXTRATO DE CONTRATO Nº 0113406/2026 PROCESSO ADMINISTRATIVO Nº 0134/2025. CONCORENCIA Nº 06/2025. PARTES: A Prefeitura Municipal de Pinheiro/MA, CNPJ n° 06.200.745/0001-80, com sede na Praça José Sarney, nº 560, Centro, Pinheiro/MA, CEP: 65.200,00, através de Secretaria Municipal de administração, Planejamento e Finanças e a empresa: ASTROS CONSTRUÇÃO TERRAPLANAGEM E COMÉRCIO LTDA - CNPJ: 02.445.026/0001-79, com sede na Avenida João Moreira, 557 – A - Fomento - Pinheiro – MA. CEP: 65.200-000. OBJETO: Contratação de empresa especializada na prestação de serviços de construção do Portal da Cidade e revitalização da Praça Náutica no Município de Pinheiro - MA. FUNDAMENTO LEGAL: Art. 28, inciso II, da Lei nº 14.133/2021. DOTAÇÃO ORÇAMENTÁRIA: 02 PODER EXECUTIVO; 02 04 SEC. MUN. DE ADMINIST.PLANEJAMENTO E FINANÇAS; 04 122 0355 2431 0000 MANUTENÇÃO DA SECRETARIA MUNICIPAL DE ADMINISTRAÇÃO, PLANEJAMENTO E FINANÇAS; 4.4.90.51.00 Obras e Instalações; 3.3.90.39.00 Outros Serviços de Terceiros - Pessoa Jurídica; 02 05 SECRETARIA MUNICIPAL DE INFRAESTRUTURA; 15 122 0305 2416 0000 MANUTENÇÃO E FUNCIONAMENTO DA SEC. DE INFRAESTRUTURA; 4.4.90.51.00 Obras e Instalações; 3.3.90.39.00 Outros Serviços de Terceiros -Pessoa Jurídica; 02 05 SECRETARIA MUNICIPAL DE INFRAESTRUTURA; 15 451 0348 1134 0000 CONST. DE PORTAIS DE ENTRADA DA CIDADE; 4.4.90.51.00 Obras e Instalações; 3.3.90.39.00 Outros Serviços de Terceiros -Pessoa Jurídica; 02 32 SECRETARIA MUNICIPAL DE URBANISMO E HABITAÇÃO; 04 122 0309 2757 0000 MANUTENÇÃO DA SECRETARIA MUNICIPAL DE URBANISMO E HABITAÇÃO; 4.4.90.51.00 Obras e Instalações; 3.3.90.39.00 Outros Serviços de Terceiros -Pessoa Jurídica; 02 32 SECRETARIA MUNICIPAL DE URBANISMO E HABITAÇÃO; 15 451 0348 1810 0000 CONSTRUÇÃO E REVITALIZAÇÃO DE PRAÇAS; 4.4.90.51.00 Obras e Instalações; 3.3.90.39.00 Outros Serviços de Terceiros - Pessoa Jurídica. VALOR DO CONTRATO: R$ 5.238.477,52 (cinco milhões, duzentos e trinta e oito mil, quatrocentos e setenta e sete reais e cinquenta e dois centavos). VIGÊNCIA: Terá início em 07/01/2026 e término em 31/12/2026. DATA DE ASSINATURA: Carlos Alberto Costa da Luz – Secretario Municipal de Administração, Planejamento e Finanças (Contratante) e Ernestino de Assunção de Moraes Neto -ASTROS CONSTRUÇÃO TERRAPLANAGEM E COMÉRCIO LTDA (Contratada).</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_f771f30d-8440-449e-ac81-d13c3ac8caef.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

@@ -12,12 +12,12 @@ n_atos: 5
 description: "Diário Oficial nº 0055 de 31/03/2026 — Executivo: 5 atos."
 ---
 
-<div class="ato-bloco" id="ato-1">
-<span class="tag">ERRATA</span>
-<h3>ERRATA AO EXTRATO DE CONTRATO Nº 0312319/2025</h3>
-<p class="org">Prefeitura Municipal de Pinheiro – MA · 0312319/2025 · p. 3</p>
-<p class="txt">ERRATA AO EXTRATO DE CONTRATO Nº 0312319/2025 ERRATA. A PREFEITURA MUNICIPAL DE PINHEIRO/MA, torna público a retificação na publicação do EXTRATO DE CONTRATO Nº 0312319/2025, que veiculou no Diário Oficial Municipal – VOL. 2 - Nº 040/2026, Publicada do Dia 05/03/2026, página 2. ONDE SE LÊ: “R$ 1.261.893,90 (um milhão, duzentos e sessenta e um mil, oitocentos e noventa e três reais e noventa centavos), LEIA-SE: “R$ 1.289,339,93 (um milhão, duzentos e oitenta e nove mil, trezentos e trinta e nove reais e noventa e três centavos”.</p>
-</div>
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>4</b></a>
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">4 atos</span></div>
 <div class="ato-bloco" id="ato-2">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 0214108/2026</h3>
@@ -42,4 +42,14 @@ description: "Diário Oficial nº 0055 de 31/03/2026 — Executivo: 5 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 0201034/2025 · p. 3</p>
 <p class="txt">EXTRATO PIRMEIRO TERMO ADITIVO AO CONTRATO Nº 0201034/2025 TERMO ADITIVO Nº 01/2026. CONTRATO Nº 0201034/2025. AMPARO LEGAL: Lei nº 14.133, de 1º de abril de 2021, e demais legislação aplicável. PARTES: A PREFEITURA MUNICIPAL DE PINHEIRO/MA, CNPJ: 06.200.745/0001-80, por intermédio da Secretaria Municipal de Administração, planejamento e finanças, e a EMPRESA: STARTGOV SOLUÇÕES EM TECNOLOGIA LTDA, CNPJ nº 37.933.858/0001-19. OBJETO: Prorrogação/renovação do prazo de vigência do Contrato nº 02.01.027/2025, por mais 12 (doze) meses. VIGÊNCIA: 31/02/2026 a 31/03/2027. DATA DA ASSINATURA:26/02/2026. SIGNATÁRIOS: Carlos Alberto Costa da Luz (Contratante) e Francisco Leonardo Franco de Carvalho (Contratada).</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
+<div class="ato-bloco" id="ato-1">
+<span class="tag">ERRATA</span>
+<h3>ERRATA AO EXTRATO DE CONTRATO Nº 0312319/2025</h3>
+<p class="org">Prefeitura Municipal de Pinheiro – MA · 0312319/2025 · p. 3</p>
+<p class="txt">ERRATA AO EXTRATO DE CONTRATO Nº 0312319/2025 ERRATA. A PREFEITURA MUNICIPAL DE PINHEIRO/MA, torna público a retificação na publicação do EXTRATO DE CONTRATO Nº 0312319/2025, que veiculou no Diário Oficial Municipal – VOL. 2 - Nº 040/2026, Publicada do Dia 05/03/2026, página 2. ONDE SE LÊ: “R$ 1.261.893,90 (um milhão, duzentos e sessenta e um mil, oitocentos e noventa e três reais e noventa centavos), LEIA-SE: “R$ 1.289,339,93 (um milhão, duzentos e oitenta e nove mil, trezentos e trinta e nove reais e noventa e três centavos”.</p>
+</div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_49f3e958-6076-4b95-b6d1-4f5e7dfece30.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

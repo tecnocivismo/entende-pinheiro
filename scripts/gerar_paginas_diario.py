@@ -143,9 +143,15 @@ def main() -> int:
         ]
         corpo = []
         if atos_ed:
+            blocos = []
             for a in atos_ed:
                 links = links_por_chave.get((e["categoria"], e["numero"], e["volume"], a["ordem"]), [])
-                corpo.append(bloco_ato(a, links))
+                blocos.append(bloco_ato(a, links))
+            try:
+                import agrupar_diario
+                corpo.extend(agrupar_diario.agrupar_blocos(blocos))
+            except Exception:  # noqa: BLE001
+                corpo.extend(blocos)
         else:
             corpo.append('<p class="vazio">Esta edição não tem atos registrados no acervo.</p>')
         if e["url_pdf"]:

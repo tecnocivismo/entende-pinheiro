@@ -12,6 +12,11 @@ n_atos: 7
 description: "Diário Oficial nº 0161 de 16/11/2026 — Executivo: 7 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>7</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">7 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 052/2026</h3>
@@ -54,4 +59,5 @@ description: "Diário Oficial nº 0161 de 16/11/2026 — Executivo: 7 atos."
 <p class="org">Secretaria Municipal de Educação · 050/2026 · p. 4</p>
 <p class="txt">EXTRATO DO CONTRATO Nº 050/2026 PROCESSO ADMINISTRATIVO Nº 126/2025. PREGÃO ELETRÔNICO Nº 022/2025. ATA DE REGISTRO DE PREÇO Nº 16/2025 CONTRATANTE: Secretaria Municipal de Educação de Pinheiro – MA, inscrita no CNPJ sob o nº 31.082.925/0001-52. CONTRATADA: MORIÁ TRANSPORTES E LOCAÇÃO LTDA, inscrita no CNPJ sob o nº 28.187.419/0001-13, com sede na Rua 41, s/n, Quadra 76, Jardim São Cristóvão II, CEP: 65055-358, São Luís - MA. OBJETO: Contratação de empresa para realização dos serviços de transporte escolar dos alunos da rede pública municipal de ensino junto à Secretaria Municipal de Educação no Município de Pinheiro/MA. VALOR: R$ 789.396,48 (setecentos e oitenta e nove mil, trezentos e noventa e seis reais e quarenta e oito centavos). VIGÊNCIA: O prazo de vigência deste contrato é de 12 (doze) meses, contados da data de assinatura. FUNDAMENTAÇÃO LEGAL: art.105 da Lei Federal nº 14.133, de 1º de abril de 2021. DATA DA ASSINATURA: 27 de outubro de 2026. FORO: Comarca de Pinheiro – MA. ASSINATURAS: José Arlindo Silva Sousa – Secretário Municipal de Educação – CONTRATANTE; Lúcio Fernandes da Silva – MORIÁ TRANSPORTES E LOCAÇÃO LTDA – CONTRATADA.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_5a0c15db-9c3b-4d05-bbab-8bda395a36c8.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

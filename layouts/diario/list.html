@@ -14,17 +14,47 @@
     {{- if $exec }}<span>{{ len $exec }} {{ if eq (len $exec) 1 }}edição do Executivo{{ else }}edições do Executivo{{ end }}</span>{{ end }}
     {{- if $leg }}<span>{{ len $leg }} {{ if eq (len $leg) 1 }}edição do Legislativo{{ else }}edições do Legislativo{{ end }}</span>{{ end }}
   </div>
-  <div class="stack" style="max-width:860px">
-    {{- range $ed }}
-    <article class="card ed">
-      <div class="edtop">
-        <span class="num">Edição nº {{ .Params.numero }}</span>
-        <span class="edmeta">{{ .Date.Format "02/01/2006" }} · {{ .Params.categoria_label }} · {{ .Params.n_atos }} {{ if eq .Params.n_atos 1 }}ato{{ else }}atos{{ end }}</span>
-      </div>
-      <a class="edlink" href="{{ .RelPermalink }}">Ver edição e PDF oficial →</a>
-    </article>
+  {{- range $ed.GroupByDate "2006-01" }}
+  {{- $mes := index .Pages 0 }}
+  <section class="mes">
+    <div class="mes-head">
+      <h2>{{ $mes.Date.Format "01/2006" }}</h2>
+      <span class="small">{{ len .Pages }} {{ if eq (len .Pages) 1 }}edição{{ else }}edições{{ end }}</span>
+    </div>
+    {{- $ex := where .Pages "Params.categoria" "EXECUTIVO" }}
+    {{- $lg := where .Pages "Params.categoria" "LEGISLATIVO" }}
+    {{- if $ex }}
+    <div class="ed-cat">
+      <h3>Executivo</h3>
+      {{- range $ex }}
+      <a class="ed" href="{{ .RelPermalink }}">
+        <span class="ednum">nº {{ .Params.numero }}</span>
+        <span class="edinfo">
+          <p>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</p>
+          <span class="edview">Ver edição e PDF →</span>
+        </span>
+        <span class="edday">{{ .Date.Format "02/01/2006" }}</span>
+      </a>
+      {{- end }}
+    </div>
     {{- end }}
-  </div>
+    {{- if $lg }}
+    <div class="ed-cat">
+      <h3>Legislativo (Câmara)</h3>
+      {{- range $lg }}
+      <a class="ed" href="{{ .RelPermalink }}">
+        <span class="ednum">nº {{ .Params.numero }}</span>
+        <span class="edinfo">
+          <p>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</p>
+          <span class="edview">Ver edição e PDF →</span>
+        </span>
+        <span class="edday">{{ .Date.Format "02/01/2006" }}</span>
+      </a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
   {{- else }}
   <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
   {{- end }}

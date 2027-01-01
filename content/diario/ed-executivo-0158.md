@@ -12,6 +12,12 @@ n_atos: 5
 description: "Diário Oficial nº 0158 de 09/11/2026 — Executivo: 5 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-portarias">Portarias <b>4</b></a>
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-portarias">
+<div class="grupo-head"><h2>Portarias</h2><span class="gnum">4 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">PORTARIA</span>
 <h3>PORTARIA Nº 006/2026</h3>
@@ -40,10 +46,14 @@ description: "Diário Oficial nº 0158 de 09/11/2026 — Executivo: 5 atos."
 <p class="txt">PORTARIA Nº 009/2026 DISPÕE SOBRE A INSTAURAÇÃO DE PROCESSO ADMINISTRATIVO DE REGULARIZAÇÃO FUNDIÁRIA DO NÚCLEO URBANO INFORMAL CONSOLIDADO DENOMINADO SETE E DÁ OUTRAS PROVIDENCIAS. O Prefeito de Pinheiro, Estado do Maranhão, André Leão Silva Costa, no uso de suas atribuições legais, em pleno exercício do mandato, na forma da lei, e com fundamento nos artigos 28, II, da Lei 13.465/2017, art. 3º do Decreto Federal 9.310/2018, art. 18, II da Lei Municipal nº 2.847/2021, bem como seu ato regulamentador, o Decreto Municipal nº 013/2022, e: CONSIDERANDO que constituem objetivos da REURB: identificar os núcleos urbanos informais, organizá-los e assegurar a prestação de serviços públicos aos seus ocupantes, de modo a melhorar qualidade de vida; promover a integração social e a geração de emprego e renda; CONSIDERANDO o interesse público em integrar o NUIC Sete ao ordenamento jurídico, garantindo o direito social a moradia digna através da Regularização Fundiária; CONSIDERANDO que o Município de Pinheiro, por meio do Decreto Municipal nº 013/2022, instituiu a comissão de Regularização Fundiária Urbana; RESOLVE: Art. 1º - Instaurar Processo Administrativo nº 009/2026, a fim de garantir a titulação por meio da Regularização Fundiária de Interesse Social e Específico (REURB MISTA) em favor de moradores do núcleo urbano informal consolidado denominado Sete, localizado no perímetro urbano do município de Pinheiro/MA, nos termos do art. 13, I e II da Lei 13.465/2017. Art. 2º - Designar a servidora Maria Zenilda Gonçalves, para coordenar o presente feito e, assim, adotar todas as providências necessárias para o bom andamento do processo. Art. 3° - Após a publicação da presente portaria, seja providenciada autuação do processo de Reurb, apregoando como promovente o município de Pinheiro e como beneficiários moradores do núcleo urbano informal consolidado Sete. Art. 4º - Esta Portaria entra em vigor na data de sua publicação no Diário Oficial do Município de Pinheiro/MA, revogadas quaisquer disposições em contrário. SECRETARIA MUNICIPAL DE URBANISMO E HABITAÇÃO DO MUNICIPIO DE PINHEIRO, ESTADO DO MARANHÃO, NO DIA 19 DO MÊS DE OUTUBRO DE 2026. ANDRE LEÃO COSTA SILVA SINVAL SOARES MARQUES PREFEITO MUNICIPAL DE PINHEIRO-MA SECRETÁRIO DE URBANISMO E HABITAÇÃO Publicada no Átrio da Prefeitura Municipal de Pinheiro, no Diário Oficial da Famem. Com fundamento no artigo 79, inciso IV, da Lei Orgânica do Município de Pinheiro, Estado do Maranhão. Registrado e publicado na Secretaria Municipal de Governo.</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-5">
 <span class="tag">AVISO</span>
 <h3>AVISO DE REPUBLICAÇÃO DE LICITAÇÃO</h3>
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 026/2026 · p. 5</p>
 <p class="txt">AVISO DE REPUBLICAÇÃO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 026/2026. PROCESSO ADMINISTRATIVO nº 060/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, primando pelo princípio da publicidade e transparência, torna público aos interessados que a realização da sessão pública do PREGÃO ELETRÔNICO Nº 026/2026, prevista anteriormente para o 05 de outubro de 2026, às 09h00min (Nove horas), e que tem como objeto o Registro de Preços para futura e eventual contratação de empresa especializada na prestação de serviços de dedetização nos prédios públicos do município de Pinheiro/MA, encontra-se remarcada para o dia 26 de novembro de 2026, às 09:00 (Nove horas). A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estarão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com Pinheiro/MA, 06 de novembro de 2026. Carlos Alberto Costa da Luz - Secretário Municipal de Administração, Planejamento e Finanças.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_498ca631-4cb1-4a05-93d3-caee6085606e.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

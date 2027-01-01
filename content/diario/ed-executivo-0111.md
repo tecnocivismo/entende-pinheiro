@@ -12,10 +12,16 @@ n_atos: 1
 description: "Diário Oficial nº 0111 de 05/08/2026 — Executivo: 1 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">TERMO DE HOMOLOGAÇÃO</span>
 <h3>PREFEITURA MUNICIPAL DE PINHEIRO-MA. TERMO DE HOMOLOGAÇÃO. CONCORRÊNCIA ELTRÔNICA Nº 03/2026. PROCESSO ADMINISTRATIVO Nº 036/2026</h3>
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 03/2026 · p. 3</p>
 <p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO-MA. TERMO DE HOMOLOGAÇÃO. CONCORRÊNCIA ELTRÔNICA Nº 03/2026. PROCESSO ADMINISTRATIVO Nº 036/2026. Após constatada a regularidade dos atos procedimentais o Secretário Municipal de Administração, Planejamento e Finanças, HOMOLOGA nos termos do Inciso IV do Art. 71 da Lei Federal n° 14.133/2021, o resultado do procedimento licitatório cujo objeto é a Contratação de empresa especializada para construção do espaço esportivo comunitário no Município de Pinheiro – MA, conforme Contrato de Repasse n° 978241/2025/MESP/CAIXA, conformidade com o especificado abaixo: ADJUDICATÁRIO: CONSTRUTOP LTDA, inscrito no CNPJ, sob o nº 30.242.484/0001-46. Com proposta vencedora no de R$ 1.286.079,15 (Um milhão duzentos e oitenta e seis mil setenta e nove reais e quinze centavos). Carlos Alberto Costa da Luz. Secretaria Municipal de Administração, Planejamento e Finanças. Pinheiro - MA, 22 de julho de 2026.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_e9ba8f84-cb51-4f0a-afad-408935e530c7.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

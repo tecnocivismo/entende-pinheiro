@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{- $all := where .Site.RegularPages "Section" "proposicoes" -}}
+{{- $props := slice -}}
+{{- range $all -}}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end -}}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Câmara Municipal</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- if $props }}
+  <div class="sec-head">
+    <h2>Por tipo</h2>
+    <span class="small">{{ len $props }} proposições no acervo</span>
+  </div>
+  <div class="tiles">
+    {{- range slice "indicacao" "mocao" "requerimento" "projeto_lei_ordinaria" "projeto_lei_legislativo" "projeto_decreto_legislativo" "projeto_resolucao" "emenda_lei_organica" "emenda_projeto_lei_legislativo" "emenda_projeto_lei_ordinaria" "prestacao_contas_executivo" }}
+      {{- $t := . -}}
+      {{- $slug := replace $t "_" "-" -}}
+      {{- $itens := where $props "Params.tipo_prop" $slug -}}
+      {{- if $itens }}
+        {{- $label := (index $itens 0).Params.tipo_label -}}
+  <a class="tile" href="/proposicoes/por-tipo/{{ $slug }}/">
+    <b>{{ $label }}</b>
+    <span>{{ len $itens }} no acervo</span>
+    <span class="go">Ver por ano →</span>
+  </a>
+      {{- end }}
+    {{- end }}
+  </div>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2>Últimas registradas</h2>
+      <span class="small">as mais recentes do acervo</span>
+    </div>
+    <div class="plist" style="--cols:150px minmax(0,1fr) 200px 140px">
+      <div class="plist-head"><span>Proposição</span><span>Ementa</span><span>Autoria</span><span>Situação</span></div>
+      {{- range first 24 (sort $props "Params.ordem" "desc") }}
+      <div class="plist-row">
+        <div><a class="plist-id" href="{{ .RelPermalink }}">{{ .Params.identificacao }}</a></div>
+        <div><span class="clamp2">{{ .Params.ementa }}</span></div>
+        <div class="small">{{ .Params.autores_txt }}</div>
+        <div><span class="chip {{ .Params.situacao_classe }}">{{ .Params.situacao_label }}</span></div>
+      </div>
+      {{- end }}
+    </div>
+    <p class="small">Para o histórico completo, escolha um tipo acima (por ano) ou use a <a href="/busca/">busca</a>.</p>
+  </section>
+  {{- else }}
+  <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
+  {{- end }}
+</div>
+{{ end }}

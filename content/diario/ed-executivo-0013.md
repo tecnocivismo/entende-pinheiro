@@ -12,18 +12,27 @@ n_atos: 6
 description: "Diário Oficial nº 0013 de 20/01/2026 — Executivo: 6 atos."
 ---
 
-<div class="ato-bloco" id="ato-1">
-<span class="tag">PORTARIA</span>
-<h3>PORTARIA Nº. 020/2026, DE 20 DE JANEIRO DE 2026</h3>
-<p class="org">Gabinete do Prefeito · 020 · p. 2</p>
-<p class="txt">PORTARIA Nº. 020/2026, DE 20 DE JANEIRO DE 2026 DISPÕE SOBRE A EXONERAÇÃO DE CARGO EM COMISSÃO E DÁ OUTRAS PROVIDÊNCIAS. O Prefeito Municipal de Pinheiro, Estado do Maranhão, CARLOS ANDRÉ COSTA SILVA, no uso das atribuições legais, que lhe confere os artigos 80 e 83 da Lei Orgânica do Município de Pinheiro. RESOLVE: Art. 1º - EXONERAR a servidora JAQUELINE DE JESUS RODRIGUES DA SILVA, portadora do CPF nº ***.724.193-**, do cargo de COORDENADORA DO CADASTRO ÚNICO E DO PROGRAMA BOLSA FAMILIA, do Município de Pinheiro, Estado do Maranhão, a partir desta data. Art. 2º - Esta Portaria entrará em vigor na data da sua publicação, revogando-se todas as disposições em contrário. Registre se, publique-se e cumpra-se. GABINETE DO PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, AOS VINTE DIAS DO MÊS DE JANEIRO DE 2026, 169º DA FUNDAÇÃO, 203º DA INDEPENDÊNCIA E 136º DA REPÚBLICA. CARLOS ANDRÉ COSTA SILVA Prefeito Municipal de Pinheiro Registrada e Publicada na Secretaria Municipal de Governo, em 20 de janeiro de 2026. CARLOS ANTÔNIO RAMALHO FERREIRA Secretário Municipal de Governo</p>
-<p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
-</div>
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-decretos">Decretos <b>1</b></a>
+<a href="#g-portarias">Portarias <b>5</b></a>
+</nav>
+<section class="ato-grupo" id="g-decretos">
+<div class="grupo-head"><h2>Decretos</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-2">
 <span class="tag">DECRETO</span>
 <h3>DECRETO Nº 001/2026, DE 05 DE JANEIRO DE 2026</h3>
 <p class="org">Gabinete do Prefeito · 001 · p. 2</p>
 <p class="txt">DECRETO Nº 001/2026, DE 05 DE JANEIRO DE 2026. DISPÕE SOBRE O CALENDÁRIO DE FERIADOS E PONTOS FACULTATIVOS A SER OBSERVADOS PELOS ÓRGÃOS E ENTIDADES DA ADMINISTRAÇÃO PÚBLICA NO ANO DE 2026. O Prefeito Municipal de Pinheiro, Estado do Maranhão, CARLOS ANDRÉ COSTA SILVA, no uso das atribuições legais, que lhe confere a Lei Orgânica do Município de Pinheiro. DECRETA: Art. 1º - Fica estabelecido o Calendário de Feriados e de Pontos Facultativos a ser observado pelos órgãos e entidades da Administração Pública Estadual, incluindo as Autarquias e Fundações Públicas, no ano de 2026, a seguir: 1º de janeiro, quinta-feira, Ano Novo, feriado nacional; 26 de janeiro, segunda-feira, ponto facultativo; 27 de janeiro, terça-feira, chegada do Padre Luís Risso no Município de Pinheiro, Estado do Maranhão (1961); 16 de fevereiro, segunda-feira de Carnaval, ponto facultativo; 17 de fevereiro, terça-feira de Carnaval, feriado nacional; 18 de fevereiro, quarta-feira de Cinzas, ponto facultativo; 02 de abril, quinta-feira Santa, ponto facultativo; 03 de abril, sexta-feira da Paixão, feriado nacional; 21 de abril, terça-feira, dia de Tiradentes, feriado nacional; 1º de maio, sexta-feira, Dia do Trabalhador, feriado nacional; 04 de junho, quinta-feira, Corpus Christi, feriado nacional; 05 de junho, sexta-feira, ponto facultativo; 28 de julho, terça-feira, Dia da Adesão do Maranhão, Feriado Estadual; 31 de julho, sexta-feira, Festejo de Santo Inácio Padroeiro de Pinheiro, feriado municipal; 03 de setembro, quinta-feira, aniversário da cidade de Pinheiro, feriado municipal; 04 de setembro, sexta-feira, ponto facultativo; 07 de setembro, segunda-feira, independência do Brasil, feriado nacional; 12 de outubro, segunda-feira, Nossa Senhora de Aparecida, feriado nacional; 28 de outubro, quarta-feira, dia da comemoração alusiva ao dia do Servidor Público; 02 de novembro, segunda-feira, finados, feriado nacional; 20 de novembro, sexta-feira, dia da Consciência Negra; 25 de dezembro, sexta-feira, dia de Natal, feriado nacional. Art. 2º - Este decreto não se aplicará para as repartições que estão enquadradas, legalmente como serviços essenciais, tais como: hospitais municipais, postos de saúde, limpeza pública urbana, comissão permanente de licitação, tributos e órgãos de atendimento referencial da assistência social. Art. 3º - Este Decreto entrará em vigor na data da sua publicação, revogando-se todas as disposições em contrário. Registre-se, publique-se e cumpra-se. Gabinete do Prefeito do Município de Pinheiro/MA, em 05 de janeiro de 2026. CARLOS ANDRÉ COSTA SILVA Prefeito Municipal</p>
+<p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
+</div>
+</section>
+<section class="ato-grupo" id="g-portarias">
+<div class="grupo-head"><h2>Portarias</h2><span class="gnum">5 atos</span></div>
+<div class="ato-bloco" id="ato-1">
+<span class="tag">PORTARIA</span>
+<h3>PORTARIA Nº. 020/2026, DE 20 DE JANEIRO DE 2026</h3>
+<p class="org">Gabinete do Prefeito · 020 · p. 2</p>
+<p class="txt">PORTARIA Nº. 020/2026, DE 20 DE JANEIRO DE 2026 DISPÕE SOBRE A EXONERAÇÃO DE CARGO EM COMISSÃO E DÁ OUTRAS PROVIDÊNCIAS. O Prefeito Municipal de Pinheiro, Estado do Maranhão, CARLOS ANDRÉ COSTA SILVA, no uso das atribuições legais, que lhe confere os artigos 80 e 83 da Lei Orgânica do Município de Pinheiro. RESOLVE: Art. 1º - EXONERAR a servidora JAQUELINE DE JESUS RODRIGUES DA SILVA, portadora do CPF nº ***.724.193-**, do cargo de COORDENADORA DO CADASTRO ÚNICO E DO PROGRAMA BOLSA FAMILIA, do Município de Pinheiro, Estado do Maranhão, a partir desta data. Art. 2º - Esta Portaria entrará em vigor na data da sua publicação, revogando-se todas as disposições em contrário. Registre se, publique-se e cumpra-se. GABINETE DO PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, AOS VINTE DIAS DO MÊS DE JANEIRO DE 2026, 169º DA FUNDAÇÃO, 203º DA INDEPENDÊNCIA E 136º DA REPÚBLICA. CARLOS ANDRÉ COSTA SILVA Prefeito Municipal de Pinheiro Registrada e Publicada na Secretaria Municipal de Governo, em 20 de janeiro de 2026. CARLOS ANTÔNIO RAMALHO FERREIRA Secretário Municipal de Governo</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
 <div class="ato-bloco" id="ato-3">
@@ -54,4 +63,5 @@ description: "Diário Oficial nº 0013 de 20/01/2026 — Executivo: 6 atos."
 <p class="txt">PORTARIA Nº 001/2026, DE 02 DE JANEIRO DE 2026 DISPÕE SOBRE A NOMEAÇÃO DE CARGO EM COMISSÃO E DÁ OUTRAS PROVIDÊNCIAS. O PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, CARLOS ANDRÉ COSTA SILVA, no uso das atribuições legais, que lhe confere os artigos 80 e 83 da Lei Orgânica do Município de Pinheiro, RESOLVE: Art. 1º - NOMEAR, o Sr. ALAM XAVIER SILVA, portador do CPF nº ***.657.503. ** e inscrito na OAB-MA nº 29.746, para exercer o cargo em comissão de Procurador-Geral do Município, lotado na Procuradoria do Município de Pinheiro, Estado do Maranhão, a partir desta data. Art. 2º - A renumeração pelo efetivo exercício do cargo será aquela estabelecida em Lei Municipal. Art. 3º - Esta Portaria entrará em vigor na data da sua publicação, revogando-se todas as disposições em contrário. Registre-se, publique se e cumpra-se. GABINETE DO PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, AOS DOIS DIAS DO MÊS DE JANEIRO DE 2026, 169º DA FUNDAÇÃO, 203º DA INDEPENDÊNCIA E 136º DA REPÚBLICA. CARLOS ANDRÉ COSTA SILVA Prefeito Municipal de Pinheiro Registrada e Publicada na Secretaria Municipal de Governo, em 02 de janeiro de 2026. CARLOS ANTÔNIO RAMALHO FERREIRA Secretário Municipal de Governo</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_5091d2ef-eab7-4426-92c3-6f3458f0da72.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

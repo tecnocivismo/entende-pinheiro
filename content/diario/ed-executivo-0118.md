@@ -12,6 +12,11 @@ n_atos: 3
 description: "Diário Oficial nº 0118 de 18/08/2026 — Executivo: 3 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>3</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">3 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 32337/2026</h3>
@@ -30,4 +35,5 @@ description: "Diário Oficial nº 0118 de 18/08/2026 — Executivo: 3 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 12336/2026 · p. 3</p>
 <p class="txt">EXTRATO DO CONTRATO Nº 12336/2026 PROCESSO ADMINISTRATIVO Nº 23/2026. CONCORRÊNCIA ELETRÔNICA Nº 07/2026. ATA DE REGISTRO DE PREÇOS Nº 36/2026. CONTRATANTE: Prefeitura Municipal de Pinheiro/MA, por intermédio da Secretaria Municipal de Administração, Planejamento e Finanças, CNPJ nº 06.200.745/0001-80. CONTRATADA: EDMILSON M DE OLIVEIRA LTDA, inscrita no CNPJ nº 10.716.914/0001-07. OBJETO: Contratação de empresa especializada na prestação de serviços de manutenção predial preventiva e corretiva, com fornecimento de materiais e mão de obra, nos prédios da Secretaria Municipal de Administração, Planejamento e Finanças de Pinheiro/MA. VALOR GLOBAL: R$ 7.525.749,86 (sete milhões, quinhentos e vinte e cinco mil, setecentos e quarenta e nove reais e oitenta e seis centavos). VIGÊNCIA: 12 (doze) meses. FUNDAMENTAÇÃO LEGAL: Lei Federal nº 14.133/2021 e demais normas aplicáveis. DATA DA ASSINATURA: 24 de julho de 2026. SIGNATÁRIOS: Carlos Alberto Costa da Luz, Secretário Municipal de Administração, Planejamento e Finanças, pela CONTRATANTE, e Edmilson Marques de Oliveira, representante da empresa EDMILSON M DE OLIVEIRA LTDA, pela CONTRATADA.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_0f5d057d-3603-444a-a9b6-fe600b46349c.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

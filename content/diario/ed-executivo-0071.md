@@ -12,6 +12,11 @@ n_atos: 7
 description: "Diário Oficial nº 0071 de 05/05/2026 — Executivo: 7 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>7</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">7 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 11500312/2026</h3>
@@ -54,4 +59,5 @@ description: "Diário Oficial nº 0071 de 05/05/2026 — Executivo: 7 atos."
 <p class="org">Secretaria Municipal de Saúde · 001/2026 · p. 3</p>
 <p class="txt">EXTRATO DO TERMO ADITIVO Nº 001/2026 AO CONTRATO Nº 0214108/2026. CONTRATANTE: Secretaria Municipal de Saúde, CNPJ sob o nº 11.782.162/0001-45. CONTRATADA: BELLAN VEÍCULOS ESPECIAIS LTDA, CNPJ nº 18.093.163/0001-21. OBJETO: Prorrogação do prazo de entrega do objeto contratado referente ao Contrato nº 0214108/2026, oriundo da Ata de Registro de Preço nº 08/2025 e Pregão Eletrônico nº 27/2025, em virtude da ocorrência de fatos supervenientes que configuram força maior, impossibilitando o cumprimento do cronograma originalmente estabelecido. DO NOVO PRAZO: Fica estabelecida a extensão do prazo de entrega por mais 30 (trinta) dias corridos. Em decorrência desta alteração, a data final para a entrega definitiva do objeto, anteriormente fixada em 04/05/2026, passa a ser, impreterivelmente, o dia 04/06/2026. BASE LEGAL: Art. 124, inciso II, alínea &quot;d&quot;, combinado com o Art. 115, § 5º, da Lei nº 14.133/2021. DATA DE ASSINATURA: 04/05/2026. SIGNATÁRIOS: José Eduardo Sarmento Pires de Sá (Contratante) e Frank Sield Sidney Bellan (Contratada).</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_ac02081d-ec66-4851-a19b-7a13154a2dfd.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

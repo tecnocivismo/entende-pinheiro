@@ -12,6 +12,11 @@ n_atos: 4
 description: "Diário Oficial nº 0010 de 15/01/2026 — Executivo: 4 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>4</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">4 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 45241/2026</h3>
@@ -36,4 +41,5 @@ description: "Diário Oficial nº 0010 de 15/01/2026 — Executivo: 4 atos."
 <p class="org">Secretaria Municipal de Saúde · 48/2025 · p. 3</p>
 <p class="txt">EXTRATO DA ATA DE REGISTRO DE PREÇOS Nº 48/2025 – VINCULADA AO PREGÃO ELETRÔNICO SRP Nº 011/2025 PROCESSO ADMINISTRATIVO Nº 089/2025. VIGÊNCIA: 12 (doze) meses. Celebrada entre ORGÃO GERENCIADOR: Secretaria Municipal de Saúde. ÓRGÃO PARTICIPANTE: Secretaria Municipal de Saúde. OBJETO: Registro de Preços para futura e eventual contratação de empresa para fornecimento de medicamentos em geral, insumos, material odontológico e laboratoriais para atender as necessidades da Secretária de Saúde do Município de Pinheiro – MA. Conforme segue. DADOS DO BENEFICIÁRIO: MDC MEDICAL LTDA. CNPJ: CNPJ: 45.768.089/0001-79 Endereço: Avenida Doutor Luiz Pires Chaves, Quadra 54, Casa 14, Bairro Saci, Teresina-PI E-mail: distmdcmedical@gmail.com Representante: Augusto Alves Nogueira Junior - Administrador Titular CPF: **3.996.6**-32 RG: **135** SSP PI Item Qu an t. U n Descrição Marca Valor Unit. Valor Total 20 21 0 D Z ATADURA ALGODÃO ORTOPEDICO 10 X 1,0M C/ 20 UND ANDREON E R$ 9,84 R$ 2.066,40 23 1.2 00 P C T ATADURA CREPE 10CM X 4.5M 13 FIOS - C/ 12 RL ORTOM R$ 11,10 R$ 13.320,00 34 50 U D N CANULA GUEDEL N. 2 - UNIDADE GOODCO ME R$ 4,66 R$ 233,00 51 5.0 00 U N D COLETOR DE URINA SISTEMA FECHADO C/ BOLSA COLETORA PLASTICA 2000ML GRADUACAO DE 0 A 200ML - UNIDADE WILTEX R$ 4,45 R$ 22.250,00 169 1.5 75 U N D COTA AMPLA CONCORRÊNCIA -MASCARA DE ALTA CONCETRAÇÃO COM ELASTICO E BALÃO P/ O2 NEO NATAL DESCARP ACK R$ 18,87 R$ 29.720,25 432 20 0 U N D ESPÉCULO COMPLETO TAMANHO G VAGISPEC R$ 3,53 R$ 706,00 454 1.0 00 U N D ÁCIDO ASCÓBICO SUSP 20ML NATULAB R$ 2,46 R$ 2.460,00 455 50 0 C X ÁCIDO FÓLICO 5 MG CX C/30 COMPRIMIDOS NATULAB R$ 2,49 R$ 1.245,00 466 1.0 00 C X ANLODIPINO 5MG CX C/30 COMPRIMIDOS GEOLAB R$ 2,22 R$ 2.220,00 467 1.0 00 C X ANTENOLOL 50 MG CX C/30 COMPRIMIDOS NEO QUIMICA R$ 3,89 R$ 3.890,00 473 1.0 00 C X CAPTOPRIL 25 MG CX C/30 COMPRIMIDOS PRATI R$ 1,48 R$ 1.480,00 474 1.0 00 C X CAPTOPRIL 50 MG CX C/30 COMPRIMIDOS PRATI R$ 2,78 R$ 2.780,00 635 80 F R TARTARITE IODONTO SUL R$ 66,60 R$ 5.328,00 Valor total R$ 87.698,65 (Oitenta e sete mil seiscentos e noventa e oito reais e sessenta e cinco centavos) O valor global estimado é de R$ 87.698,65 (Oitenta e sete mil seiscentos e noventa e oito reais e sessenta e cinco centavos), para um período de 12 (Doze) meses. A integra da Ata de Registro de Preços, encontra-se a disposição dos interessados, na sede da Prefeitura Municipal de Pinheiro -MA, localizada na Praça José Sarney, s/nº, Centro, Pinheiro/MA, Sala da Comissão de Contratação. José Eduardo Sarmento Pires de Sá. Secretário Municipal de Saúde. Pinheiro – MA, 09 de janeiro de 2026.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_9d11e4d9-b64c-4a64-a1a7-7f72e113d755.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

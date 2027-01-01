@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $np := .Params.n_proposicoes | default 0 | int -}}
+{{- $pr := .Params.presencas | default 0 | int -}}
+<article class="wrap page">
+  <div class="vhero">
+    <span class="mono lg" aria-hidden="true">{{ partial "mono.html" .Title }}</span>
+    <div>
+      <p class="eyebrow">Vereador(a) · Câmara Municipal de Pinheiro</p>
+      <h1 style="margin:6px 0 8px">{{ .Title }}</h1>
+      <div class="pmeta" style="margin:0">
+        {{- with .Params.partido }}<span class="chip ok">{{ . }}</span>{{ end }}
+        {{- if .Params.atual }}<span class="chip ab">Mandato 2025–2028</span>{{ end }}
+        {{- if .Params.anterior }}<span class="chip neutro">Mandato 2021–2024</span>{{ end }}
+        {{- with .Params.situacao_tse }}<span class="chip neutro">{{ . }}</span>{{ end }}
+      </div>
+      {{- if .Params.votos_eleicao }}<p class="small" style="margin-top:8px">{{ .Params.votos_eleicao }} votos em {{ .Params.ano_eleicao }}{{ with .Params.situacao_tse }} · {{ . }}{{ end }}</p>{{ end }}
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat"><span class="n">{{ $np }}</span><span class="l">{{ if eq $np 1 }}proposição{{ else }}proposições{{ end }}</span></div>
+    <div class="stat"><span class="n">{{ $pr }}</span><span class="l">presenças ({{ .Params.pct_presenca | default 0 }}%)</span></div>
+    <div class="stat"><span class="n">{{ .Params.votos_favor | default 0 }}</span><span class="l">votos a favor</span></div>
+    <div class="stat"><span class="n">{{ .Params.votos_contra | default 0 }}</span><span class="l">contra</span></div>
+    <div class="stat"><span class="n">{{ .Params.abstencoes | default 0 }}</span><span class="l">abstenções</span></div>
+  </div>
+
+  <div class="prose">{{ .Content | replaceRE ">nao_informada<" ">Sem registro<" | safeHTML }}</div>
+  <p class="ed-voltar"><a href="/vereadores/">← Todos os vereadores</a> · <a href="/sessoes/">Sessões</a> · <a href="/proposicoes/">Proposições</a></p>
+</article>
+{{ end }}

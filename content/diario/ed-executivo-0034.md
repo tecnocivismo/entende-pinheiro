@@ -12,6 +12,11 @@ n_atos: 9
 description: "Diário Oficial nº 0034 de 25/02/2026 — Executivo: 9 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>9</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">9 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 31912228-1/2026</h3>
@@ -66,4 +71,5 @@ description: "Diário Oficial nº 0034 de 25/02/2026 — Executivo: 9 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 01/2026 · p. 5</p>
 <p class="txt">EXTRATO DA ATA DE REGISTRO DE PREÇOS Nº 01/2026 – VINCULADA AO PREGÃO ELETRÔNICO SRP Nº 020/2025. PROCESSO ADMINISTRATIVO Nº 0124/2025. VIGÊNCIA: 12 (doze) meses. Celebrada entre ORGÃO GERENCIADOR: Secretaria Municipal de Administração, Planejamento e Finanças. ÓRGÃOS PARTICIPANTES: Secretaria Municipal de Educação, Secretaria Municipal de Saúde, Secretaria Municipal de Assistência e Desenvolvimento Social. OBJETO: Registro de preços para eventual e futura contratação de empresa especializada para fornecimento de material de expediente para atender as necessidades das Secretarias do Município de Pinheiro – MA. Conforme segue. RAZÃO SOCIAL: BRASIL ESCOLAR LTDA CNPJ nº 41.483.470/0001-30 Endereço: Rua Luis Domingues, 646 – Centro – Pinheiro – MA CEP: 65200-000 Nome Responsável: LEONICE COSTA ABREU, CPF nº ***.809.243-**, RG -***365*** SSP-MA. E-MAIL: brasilescolarltda@gmail.com. Itens: 6 Apagador p/ quadro branco com compartimento p/ 2 pincéis, MASTER — UND 3000 — R$ 7,21 — R$ 21.630,00; 8 Apontador lápis metal e plástico, MOLIN — CX 500 — R$ 6,74 — R$ 3.370,00; 19 Calculadora financeira 08 dígitos, CH TECH — UND 90 — R$ 11,84 — R$ 1.065,60; 20 Calculadora eletrônica 12 dígitos científica, CH TECH — UND 90 — R$ 130,90 — R$ 11.781,00; 49 Grampeador metal 25 fls, FUTURO — UND 900 — R$ 12,96 — R$ 11.664,00; 62 Massa de modelar caixa com 12 unidades, MASTER — PCT 1000 — R$ 30,30 — R$ 30.300,00; 67 Papel carbono cota ampla concorrência, VMP — PCT 1200 — R$ 29,90 — R$ 35.880,00; 68 Papel carbono cota reservada ME/EPP, VMP — UND 400 — R$ 29,90 — R$ 11.960,00; 81 Pasta arquivo cartolina plastificada azul, BAHIA — UND 10000 — R$ 3,97 — R$ 39.700,00; 88 Pasta L A4 transparente cores variadas pct c/ 10 und, ACP — UND 5000 — R$ 7,40 — R$ 37.000,00; 100 Pincel para tinta guache nº 16, FUTURO — UND 1000 — R$ 2,79 — R$ 2.790,00; 103 Porta-lápis/clipe/lembrete acrílico, DELLO — UND 700 — R$ 18,70 — R$ 13.090,00; 110 Tinta guache caixa com 12 unidades, ACRILEX — UND 800 — R$ 10,92 — R$ 8.736,00; 111 Tinta para carimbo azul 40 ml, CARBRINK — UND 250 — R$ 8,20 — R$ 2.050,00; 112 Tinta para carimbo preta 40 ml, CARBRINK — UND 300 — R$ 6,78 — R$ 2.034,00. TOTAL: R$ 233.050,60. A integra da Ata de Registro de Preços, encontra-se a disposição dos interessados, na sede da Prefeitura Municipal de Pinheiro - MA, localizada na Praça José Sarney, s/nº, Centro, Pinheiro/MA, Sala da Comissão de Contratação. Pinheiro – MA, bem como no PNCP. 19 de janeiro de 2026. Carlos Alberto Costa da Luz – Secretário Municipal de Administração, Planejamento e Finanças.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_be794399-67ca-46dd-8ca7-c018916ea978.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

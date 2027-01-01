@@ -12,6 +12,12 @@ n_atos: 10
 description: "Diário Oficial nº 0081 de 28/05/2026 — Executivo: 10 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-leis">Leis e decretos legislativos <b>8</b></a>
+<a href="#g-contratos">Contratos, extratos e termos <b>2</b></a>
+</nav>
+<section class="ato-grupo" id="g-leis">
+<div class="grupo-head"><h2>Leis e decretos legislativos</h2><span class="gnum">8 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">LEI</span>
 <h3>LEI Nº. 2.990, DE 27 DE MAIO DE 2026.</h3>
@@ -64,6 +70,9 @@ description: "Diário Oficial nº 0081 de 28/05/2026 — Executivo: 10 atos."
 <p class="txt">TERMO DE SANÇÃO DA LEI MUNICIPAL Nº 2.993/2026. O Prefeito Municipal de Pinheiro, Estado do Maranhão, ANDRÉ LEÃO COSTA SILVA, no uso de suas atribuições previstas na Constituição Federal e na Constituição do Estado do Maranhão, recepcionadas pela Lei Orgânica do Município, Artigo 79, IV, pelo presente ato e nesta data, SANCIONEI a Lei Municipal nº 2.993/2026, em 28 de maio de 2026, decorrente da aprovação do Projeto de Lei nº 011/2026, de autoria do Poder Executivo, a qual “Institui o piso salarial dos servidores públicos municipais ocupantes do cargo de gari e trabalhadores da limpeza urbana no âmbito do Município de Pinheiro/MA, dispõe sobre o adicional de insalubridade em grau máximo e dá outras providências.” Registre-se, Publique-se, Cumpra-se. GABINETE DO PREFEITO MUNICIPAL, EM PINHEIRO, ESTADO DO MARANHÃO, EM 28 DE MAIO DE 2026, 203º DA INDEPENDÊNCIA, 169º DA FUNDAÇÃO E 136º DA REPÚBLICA. ANDRÉ LEÃO COSTA SILVA Prefeito Municipal de Pinheiro</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
+</section>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">2 atos</span></div>
 <div class="ato-bloco" id="ato-9">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO SEGUNDO TERMO ADITIVO AO CONTRATO Nº 0203012/2025.</h3>
@@ -76,4 +85,5 @@ description: "Diário Oficial nº 0081 de 28/05/2026 — Executivo: 10 atos."
 <p class="org">Secretaria Municipal de Educação · 019/2026 · p. 8</p>
 <p class="txt">EXTRATO DA ATA DE REGISTRO DE PREÇOS Nº 019/2026-VINCULADA AO PREGÃO ELETRÔNICO SRP Nº 07/2026. PROCESSO ADMINISTRATIVO Nº 012/2026. VIGÊNCIA: 12 meses. Celebrada entre ORGÃO GERENCIADOR: Secretaria Municipal de Educação. OBJETO: Registro de Preços para futura e eventual aquisição de livros didáticos com o objetivo de atender às demandas de recuperação de aprendizagem para os anos iniciais do ensino fundamental, projeto de educação tecnológico e digital com sala interativa para rede municipal de ensino de Pinheiro/MA. Razão Social da Empresa: MULTI TREINAMENTO E EDITORA LTDA Nome da Fantasia: MULTI TREINAMENTO E EDITORA LTDA CNPJ nº 04.392.909/0001-93 ENDEREÇO: Avenida Jose Luiz Mazzali, nº 450, Sala H, Setor M 03B-GLP Louveira I, Bairro Santo Antônio, CEP: 13.290-000, Louveira, Estado de São Paulo. TELEFONES: (11) 4210-4450 ramal 2445 - EMAIL: licitacao@pearson.com Nome Completo: Ana Paula Andrade dos Santos CPF nº ***.209.***-** CELULAR: (41) 98728-8382. ITENS: Lote 3, 743 kits, KIT ALUNO DE LÍNGUA INGLESA 1º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 229.861,91; Lote 3, 769 kits, KIT ALUNO DE LÍNGUA INGLESA 2º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 237.905,53; Lote 3, 798 kits, KIT ALUNO DE LÍNGUA INGLESA 3º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 246.877,26; Lote 3, 777 kits, KIT ALUNO DE LÍNGUA INGLESA 4º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 240.380,49; Lote 3, 801 kits, KIT ALUNO DE LÍNGUA INGLESA 5º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 247.805,37; Lote 3, 905 kits, KIT ALUNO DE LÍNGUA INGLESA 6º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 279.979,85; Lote 3, 999 kits, KIT ALUNO DE LÍNGUA INGLESA 7º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 309.060,63; Lote 3, 1.031 kits, KIT ALUNO DE LÍNGUA INGLESA 8º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 318.960,47; Lote 3, 899 kits, KIT ALUNO DE LÍNGUA INGLESA 9º ANO ENSINO FUNDAMENTAL, R$ 309,37, total R$ 278.123,63. Valor Total da Proposta é de R$ 2.388.955,14 (Dois milhões, trezentos e oitenta e oito mil, novecentos e cinquenta e cinco reais e quatorze centavos). A íntegra da Ata de Registro de Preços encontra-se à disposição dos interessados, na sede da Prefeitura Municipal de Pinheiro - MA, localizada na Praça José Sarney, s/nº, Centro, Pinheiro/MA, Sala da Comissão de Contratação. José Arlindo Silva Sousa - Secretário Municipal de Educação. Pinheiro - MA, 14 de maio de 2026.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_824a2d8c-09f9-4350-84b6-bec2a4e7a1b3.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

@@ -1,0 +1,26 @@
+{{- $p := .RelPermalink -}}
+{{- if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") -}}
+{{- $ns := len (where .Site.RegularPages "Section" "sessoes") -}}
+{{- $np := 0 -}}{{- range where .Site.RegularPages "Section" "proposicoes" -}}{{ if .Params.tipo_prop }}{{ $np = add $np 1 }}{{ end }}{{ end -}}
+{{- $nv := len (where .Site.RegularPages "Section" "vereadores") -}}
+<div class="subnav"><div class="wrap">
+  <span class="snav-label">Câmara</span>
+  <a href="/sessoes/"{{ if hasPrefix $p "/sessoes/" }} class="on"{{ end }}>Sessões<span class="cnt">{{ $ns }}</span></a>
+  <a href="/proposicoes/"{{ if hasPrefix $p "/proposicoes/" }} class="on"{{ end }}>Proposições<span class="cnt">{{ $np }}</span></a>
+  <a href="/vereadores/"{{ if hasPrefix $p "/vereadores/" }} class="on"{{ end }}>Vereadores<span class="cnt">{{ $nv }}</span></a>
+</div></div>
+{{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") -}}
+<div class="subnav"><div class="wrap">
+  <span class="snav-label">Contas</span>
+  <a href="/orcamento-2027/"{{ if hasPrefix $p "/orcamento-2027/" }} class="on"{{ end }}>Orçamento 2027</a>
+  <a href="/quanto-eu-pago/"{{ if hasPrefix $p "/quanto-eu-pago/" }} class="on"{{ end }}>Quanto eu pago</a>
+</div></div>
+{{- else if hasPrefix $p "/normas/" -}}
+<div class="subnav"><div class="wrap">
+  <span class="snav-label">Leis</span>
+  <a href="/normas/"{{ if eq $p "/normas/" }} class="on"{{ end }}>Todas as normas</a>
+  <a href="/normas/ano/">Por ano</a>
+  <a href="/normas/tipo/">Por tipo</a>
+  <a href="/busca/">Buscar no texto</a>
+</div></div>
+{{- end -}}

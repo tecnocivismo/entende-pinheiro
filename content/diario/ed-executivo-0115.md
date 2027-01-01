@@ -12,24 +12,12 @@ n_atos: 12
 description: "Diário Oficial nº 0115 de 12/08/2026 — Executivo: 12 atos."
 ---
 
-<div class="ato-bloco" id="ato-1">
-<span class="tag">AVISO</span>
-<h3>AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 023/2026. PROCESSO ADMINISTRATIVO Nº 069/2026</h3>
-<p class="org">Secretaria Municipal de Saúde · 023/2026 · p. 3</p>
-<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 023/2026. PROCESSO ADMINISTRATIVO Nº 069/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Saúde, torna público para conhecimento dos interessados, que realizará, no dia 28 de agosto de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando a Contratação de empresa especializada para prestação de serviços de capacitação e qualificação aos servidores da rede municipal de saúde no Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 11 de agosto de 2026. José Eduardo Sarmento Pires de Sá - Secretário Municipal de Saúde.</p>
-</div>
-<div class="ato-bloco" id="ato-2">
-<span class="tag">ERRATA</span>
-<h3>ERRATA TERMO DE HOMOLOGAÇÃO DA ADESÃO A ATA DE REGISTRO DE PREÇO Nº 22/2025</h3>
-<p class="org">Secretaria Municipal de Saúde · 22/2025 · p. 3</p>
-<p class="txt">ERRATA TERMO DE HOMOLOGAÇÃO DA ADESÃO A ATA DE REGISTRO DE PREÇO Nº 22/2025 O MUNICÍPIO DE PINHEIRO/MA, por intermédio do Secretario Municipal de Saúde, torna pública a presente ERRATA referente à publicação do TERMO DE HOMOLOGAÇÃO, realizada no Diário Oficial do Município – DOM, publicado no dia 27/02/2025 | VOL. 2 – nº 36/2026, para correção da informação abaixo especificada: ONDE SE LÊ: “R$ 2.018,693,00 (dois milhões, dezoito mil, seiscentos e noventa e três reais]” LEIA-SE: “R$ 1.609.148,00 (um milhão, seiscento e nove mil, cento e quarenta e oito reais)”. Permanecem inalteradas e ratificadas as demais informações constantes da publicação original.</p>
-</div>
-<div class="ato-bloco" id="ato-3">
-<span class="tag">ERRATA</span>
-<h3>ERRATA DO EXTRATO DO CONTRATO Nº 214922/2026</h3>
-<p class="org">Secretaria Municipal de Saúde · 214922/2026 · p. 3</p>
-<p class="txt">ERRATA DO EXTRATO DO CONTRATO Nº 214922/2026 O MUNICÍPIO DE PINHEIRO/MA, por intermédio do Secretario Municipal de Saúde, torna pública a presente ERRATA referente à publicação do EXTRATO DO CONTRATO Nº 214922/2026, realizada no Diário Oficial do Município – DOM, publicado no dia 28/04/2026, VOL. 02, Nº 0068 – PÁGINAS: 06, para correção da informação abaixo especificada: ONDE SE LÊ: “R$ 2.018,693,00 (dois milhões, dezoito mil, seiscentos e noventa e três reais]” LEIA-SE: “R$ 1.609.148,00 (um milhão, seiscento e nove mil, cento e quarenta e oito reais)”. Permanecem inalteradas e ratificadas as demais informações constantes da publicação original.</p>
-</div>
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>9</b></a>
+<a href="#g-avisos">Avisos e editais <b>3</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">9 atos</span></div>
 <div class="ato-bloco" id="ato-4">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 311725.1/2026</h3>
@@ -84,4 +72,26 @@ description: "Diário Oficial nº 0115 de 12/08/2026 — Executivo: 12 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 041/2026 · p. 5</p>
 <p class="txt">EXTRATO DA ATA DE REGISTRO DE PREÇOS Nº 041/2026 - VINCULADA AO PREGÃO ELETRÔNICO SRP Nº 015/2026. PROCESSO ADMINISTRATIVO Nº 046/2025. VIGÊNCIA: 12 meses. Celebrada entre ORGÃO GERENCIADOR: Secretaria Municipal de Administração, Planejamento e Finanças. OBJETO: Registro de Preços para futura e eventual contratação de empresa especializada no fornecimento de combustíveis para atender as necessidades das secretarias municipais do Município de Pinheiro – MA. Conforme segue: Razão Social da Empresa: AUTO POSTO UBIRATAN LTDA CNPJ nº 15.057.419/0001-57 Endereço: Avenida Gabriel Pinho, n° 20, Pacas, CEP: 65.200-000, Pinheiro – MA. Fone: (98) 98869-9850 Representante Legal: Ubiratan Ferreira Moraes CPF nº **.080.013-** RG nº ***00640669*-* ITEM DESCRIÇÃO UNID. MARCA QUANT. VALOR UNIT. VALOR TOTAL PERCENTUAL OFERTADO (%) VALOR DESCONTO VALOR TOTAL 1 [COTA AMPLA CONCORRÊNCIA] - GASOLINA ADITIVADA Litro SP 312.750 R$ 7,16 R$ 2.239.290,00 1,15 R$ 7,08 R$ 2.213.538,17. 2 [COTA RESERVADA ME/EPP] - GASOLINA ADITIVADA Litro SP 104.250 R$ 7,16 R$ 746.430,00 1,15 R$ 7,08 R$ 737.846,06. 5 [COTA AMPLA CONCORRÊNCIA] - DIESEL S10 Litro SP 1.335.000 R$ 8,15 R$ 10.880.250,00 1,12 R$ 8,06 R$ 10.758.391,20. 6 [COTA RESERVADA ME/EPP] - DIESEL S10 Litro SP 445.000 R$ 8,15 R$ 3.626.750,00 1,12 R$ 8,06 R$ 3.586.130,40. VALOR TOTAL R$ 17.299.160,00. A integra da Ata de Registro de Preços, encontra-se a disposição dos interessados, na sede da Prefeitura Municipal de Pinheiro - MA, localizada na Rua Luís Domingues, nº 1003, Centro, CEP: 65.200-00, Pinheiro/MA, Sala da Comissão Central de Licitações. Carlos Alberto Costa da Luz. Secretaria Municipal de Administração, Planejamento e Finanças. Pinheiro - MA, 07 de agosto de 2026.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">3 atos</span></div>
+<div class="ato-bloco" id="ato-1">
+<span class="tag">AVISO</span>
+<h3>AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 023/2026. PROCESSO ADMINISTRATIVO Nº 069/2026</h3>
+<p class="org">Secretaria Municipal de Saúde · 023/2026 · p. 3</p>
+<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 023/2026. PROCESSO ADMINISTRATIVO Nº 069/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Saúde, torna público para conhecimento dos interessados, que realizará, no dia 28 de agosto de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando a Contratação de empresa especializada para prestação de serviços de capacitação e qualificação aos servidores da rede municipal de saúde no Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 11 de agosto de 2026. José Eduardo Sarmento Pires de Sá - Secretário Municipal de Saúde.</p>
+</div>
+<div class="ato-bloco" id="ato-2">
+<span class="tag">ERRATA</span>
+<h3>ERRATA TERMO DE HOMOLOGAÇÃO DA ADESÃO A ATA DE REGISTRO DE PREÇO Nº 22/2025</h3>
+<p class="org">Secretaria Municipal de Saúde · 22/2025 · p. 3</p>
+<p class="txt">ERRATA TERMO DE HOMOLOGAÇÃO DA ADESÃO A ATA DE REGISTRO DE PREÇO Nº 22/2025 O MUNICÍPIO DE PINHEIRO/MA, por intermédio do Secretario Municipal de Saúde, torna pública a presente ERRATA referente à publicação do TERMO DE HOMOLOGAÇÃO, realizada no Diário Oficial do Município – DOM, publicado no dia 27/02/2025 | VOL. 2 – nº 36/2026, para correção da informação abaixo especificada: ONDE SE LÊ: “R$ 2.018,693,00 (dois milhões, dezoito mil, seiscentos e noventa e três reais]” LEIA-SE: “R$ 1.609.148,00 (um milhão, seiscento e nove mil, cento e quarenta e oito reais)”. Permanecem inalteradas e ratificadas as demais informações constantes da publicação original.</p>
+</div>
+<div class="ato-bloco" id="ato-3">
+<span class="tag">ERRATA</span>
+<h3>ERRATA DO EXTRATO DO CONTRATO Nº 214922/2026</h3>
+<p class="org">Secretaria Municipal de Saúde · 214922/2026 · p. 3</p>
+<p class="txt">ERRATA DO EXTRATO DO CONTRATO Nº 214922/2026 O MUNICÍPIO DE PINHEIRO/MA, por intermédio do Secretario Municipal de Saúde, torna pública a presente ERRATA referente à publicação do EXTRATO DO CONTRATO Nº 214922/2026, realizada no Diário Oficial do Município – DOM, publicado no dia 28/04/2026, VOL. 02, Nº 0068 – PÁGINAS: 06, para correção da informação abaixo especificada: ONDE SE LÊ: “R$ 2.018,693,00 (dois milhões, dezoito mil, seiscentos e noventa e três reais]” LEIA-SE: “R$ 1.609.148,00 (um milhão, seiscento e nove mil, cento e quarenta e oito reais)”. Permanecem inalteradas e ratificadas as demais informações constantes da publicação original.</p>
+</div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_4e7d7010-3ca2-40fc-87d2-297d6cbe8766.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

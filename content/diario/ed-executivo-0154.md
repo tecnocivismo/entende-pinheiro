@@ -12,6 +12,12 @@ n_atos: 7
 description: "Diário Oficial nº 0154 de 29/10/2026 — Executivo: 7 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-leis">Leis e decretos legislativos <b>4</b></a>
+<a href="#g-contratos">Contratos, extratos e termos <b>3</b></a>
+</nav>
+<section class="ato-grupo" id="g-leis">
+<div class="grupo-head"><h2>Leis e decretos legislativos</h2><span class="gnum">4 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">LEI</span>
 <h3>LEI Nº. 3.015, DE 23 DE OUTUBRO DE 2026</h3>
@@ -38,6 +44,9 @@ description: "Diário Oficial nº 0154 de 29/10/2026 — Executivo: 7 atos."
 <p class="txt">TERMO DE SANÇÃO DA LEI MUNICIPAL Nº 3.016/2026 O Prefeito Municipal de Pinheiro, Estado do Maranhão, ANDRÉ LEÃO COSTA SILVA, no uso de suas atribuições previstas na Constituição Federal e na Constituição do Estado do Maranhão, recepcionadas pela Lei Orgânica do Município, art. 79, IV, pelo presente ato e nesta data, SANCIONEI a Lei Municipal nº 3.016, em 23 de outubro de 2026, decorrente da aprovação do Projeto de Lei nº 018/2026, de autoria do Poder Executivo, que “ Prorroga, até 31 de dezembro de 2026, a vigência do Plano Municipal de Educação de Pinheiro, instituído pela Lei Municipal nº 2.663, de 23 de junho de 2015, e dá outras providências.” Registre-se. Publique-se. Cumpra-se. GABINETE DO PREFEITO MUNICIPAL, EM PINHEIRO, ESTADO DO MARANHÃO, EM 23 DE OUTUBRO DE 2026, 204º DA INDEPENDÊNCIA, 170º DA FUNDAÇÃO E 136º DA REPÚBLICA. ANDRÉ LEÃO COSTA SILVA Prefeito Municipal de Pinheiro</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
+</section>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">3 atos</span></div>
 <div class="ato-bloco" id="ato-5">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO PRIMEIRO TERMO ADITIVO — CONTRATO Nº 01104014/2026</h3>
@@ -56,4 +65,5 @@ description: "Diário Oficial nº 0154 de 29/10/2026 — Executivo: 7 atos."
 <p class="org">SECRETARIA MUNICIPAL DE EDUCAÇÃO · 039/2026 · p. 11</p>
 <p class="txt">EXTRATO DO CONTRATO Nº 039/2026 PROCESSO ADMINISTRATIVO Nº 26/2026. PREGÃO ELETRÔNICO Nº 09/2026. ATA DE REGISTRO DE PREÇOS Nº 016/2026. CONTRATANTE: SECRETARIA MUNICIPAL DE EDUCAÇÃO de Pinheiro – MA, inscrita no CNPJ sob o nº 31.082.925/0001-52. CONTRATADA: J D MENDES LTDA, inscrita no CNPJ sob o nº 39.546.335/0001-45, com sede na Rua Bubalina, nº 390 Letra A, Fomento, Pinheiro – MA. OBJETO: Contratação de empresa especializada na confecção e fornecimento de uniformes e fardamento escolar, destinados aos manipuladores da alimentação escolar e alunos da rede municipal de ensino do Município de Pinheiro/MA. VALOR: R$ 86.245,00 (oitenta e seis mil, duzentos e quarenta e cinco reais). VIGÊNCIA: INICIAL: 15/10/2026, FINAL: 31/12/2026. FUNDAMENTAÇÃO LEGAL: Lei Federal nº 14.133, de 1º de abril de 2021, e demais disposições legais aplicáveis. DATA DA ASSINATURA: 15 de outubro de 2026. FORO: Comarca de Pinheiro – MA. ASSINATURAS: José Arlindo Silva Sousa – Secretário Municipal de Educação – CONTRATANTE; Joycimere Durans Mendes – J D MENDES LTDA – CONTRATADA.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_4bcf777c-1ddc-4f0c-bd77-bec609f1555d.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

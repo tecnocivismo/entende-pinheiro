@@ -12,6 +12,11 @@ n_atos: 13
 description: "Diário Oficial nº 0068 de 28/04/2026 — Executivo: 13 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>13</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">13 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 21377-8/2026</h3>
@@ -90,4 +95,5 @@ description: "Diário Oficial nº 0068 de 28/04/2026 — Executivo: 13 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 125/2026 · p. 4</p>
 <p class="txt">EXTRATO DO CONTRATO Nº 125/2026 PROCESSO ADMINISTRATIVO Nº 25/2026. DISPENSA DE LICITAÇÃO Nº 03/2026. CONTRATANTE: Prefeitura Municipal de Pinheiro/MA, CNPJ: 06.200.745/0001-80, através da Secretaria Municipal de Administração, Planejamento e Finanças. CONTRATADA: J W CARNEIRO LOPES – ME, CNPJ: 08.409.569/0001-17. OBJETO: Contratação de empresa para prestação de serviços de hospedagem e alimentação do web site, emails institucionais, Diário Oficial e Portal de Transparência na forma da LC 131/2009 e Lei nº 12.527/2011, para atender as demandas da Prefeitura Municipal de Pinheiro/MA. VALOR DO CONTRATO: R$ 42.000,00 (quarenta e dois mil reais). VIGÊNCIA: 12 (doze) meses, com início em 26/03/2026 e término em 26/03/2027. DATA DA ASSINATURA: 26/03/2026. FUNDAMENTAÇÃO LEGAL: Art. 75, Inciso II, da Lei 14.133/2021, e demais legislação aplicável. SIGNATARIOS: Carlos Alberto Costa da Luz (Contratante) e José Walber Carneiro Lopes (Contratada).</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_2d301059-88f4-4540-991a-e233266ec890.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

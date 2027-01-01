@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Contas públicas</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="toolgrid">
+    <a class="tool" href="/orcamento-2027/">
+      <span class="tlabel">Orçamento 2027</span>
+      <h2>O que a LDO planeja para 2027</h2>
+      <p>Receita e despesa previstas, gasto por função (educação, saúde, urbanismo), maiores programas e os limites que a lei manda cumprir, com o número da página do PDF oficial.</p>
+      <p class="small">Fonte: Lei nº 3.001/2026 (LDO 2027).</p>
+      <span class="go">Abrir o Orçamento 2027 →</span>
+    </a>
+    <a class="tool" href="/quanto-eu-pago/">
+      <span class="tlabel">Tributos municipais</span>
+      <h2>Quanto eu pago</h2>
+      <p>Procure sua atividade e veja o ISS, o alvará e as taxas de Pinheiro no novo Código Tributário: alíquota, base de cálculo e como regularizar.</p>
+      <p class="small">Fonte: Código Tributário de Pinheiro.</p>
+      <span class="go">Consultar o Quanto eu pago →</span>
+    </a>
+  </div>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</div>
+{{ end }}

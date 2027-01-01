@@ -12,10 +12,16 @@ n_atos: 1
 description: "Diário Oficial nº 0162 de 17/11/2026 — Executivo: 1 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">AVISO</span>
 <h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 031/2026. PROCESSO ADMINISTRATIVO Nº 077/2026</h3>
 <p class="org">Secretaria Municipal de Assistência e Desenvolvimento Social · 031/2026 · p. 3</p>
 <p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 031/2026. PROCESSO ADMINISTRATIVO Nº 077/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Assistência e Desenvolvimento Social, torna público para conhecimento dos interessados, que realizará, no dia 03 de dezembro de 2026, às 14h00min (Quatorze horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de preços para eventual e futura contratação de empresa para fornecimento de cestas básicas para atendimento das demandas da Secretaria Municipal de Assistência e Desenvolvimento Social do Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 17 de novembro de 2026. Thalia Costa Liam - Secretária Municipal de Assistência e Desenvolvimento Social.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_e9868830-c9e0-443a-a297-a53ab1e03e5f.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

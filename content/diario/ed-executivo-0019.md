@@ -12,6 +12,12 @@ n_atos: 16
 description: "Diário Oficial nº 0019 de 30/01/2026 — Executivo: 16 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>15</b></a>
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">15 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 02117018-1/2026</h3>
@@ -60,12 +66,6 @@ description: "Diário Oficial nº 0019 de 30/01/2026 — Executivo: 16 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 01117018-3/2026 · p. 3</p>
 <p class="txt">EXTRATO DE CONTRATO Nº 01117018-3/2026 EXTRATO DE CONTRATO Nº 01117018-3/2026, assinado em 12/01/2026. Objeto: Contratação de empresa especializada para fornecimento de gêneros alimentícios, perecíveis e não-perecíveis para atender as necessidades da Secretaria Municipal de Administração, Planejamento e Finanças do Município de Pinheiro/MA.. Processo Administrativo nº 0117/2025. Modalidade: Pregão Eletrônico nº 018/2025. CONTRATANTE: Secretaria Municipal de Administração, Planejamento e Finanças, CNPJ nº 06.200.745/0001-80, CONTRATADO: DISTRIBUIDORA MIX LTDA, CNPJ nº 52.747.153/0001-09. Valor Global: R$ 99.873,35 (noventa e nove mil, oitocentos e setenta e três reais e trinta e cinco centavos). Vigência Inicial: 12 de Janeiro de 2026. Vigência Final: 31 de Dezembro de 2026. Carlos Alberto Costa da Luz -Secretário de Administração, Planejamento e Finanças. Pinheiro - MA, 30 de Janeiro de 2026.</p>
 </div>
-<div class="ato-bloco" id="ato-9">
-<span class="tag">AVISO</span>
-<h3>AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 04/2026</h3>
-<p class="org">Secretaria Municipal de Administração · 04/2026 · p. 3</p>
-<p class="txt">AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 04/2026 PROCESSO ADMINISTRATIVO nº 0151/2025. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que realizará, no dia 19 de fevereiro de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de Preços para futura e eventual contratação de empresa para prestação de serviços de confecção de materiais gráficos para atender as necessidades das secretarias municipais da Prefeitura Municipal de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 29 de janeiro de 2026. Carlos Alberto Costa da Luz. Secretário Municipal de Administração, Planejamento e Finanças.</p>
-</div>
 <div class="ato-bloco" id="ato-10">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 0412420-1/2026</h3>
@@ -108,4 +108,14 @@ description: "Diário Oficial nº 0019 de 30/01/2026 — Executivo: 16 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 002.02.01/2025 · p. 4</p>
 <p class="txt">EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 002.02.01/2025. INEXIGIBILIDADE Nº 002/2025. Contrato Originário: nº 002.02.01/2025. Termo Aditivo: nº 001/2026. CONTRATANTE: Prefeitura Municipal de Pinheiro/MA, CNPJ nº 06.200.745/0001-80, através da Secretaria Municipal de Administração, Planejamento e Finanças. CONTRATADA: JOAQUIM ADLER SOCIEDADE INDIVIDUAL DE ADVOCACIA, CNPJ nº. 22.433.865/0001-84. OBJETO DO ADITIVO: Renovação do prazo de vigência do Contrato nº 002.02.01/2025 por mais 12 (doze) meses. Novo Prazo: 12 (doze) meses, com início em 22/01/2026 e término em 22/01/2027. Valor Total R$ 540.000,00 (quinhentos e quarenta mil reais), para o período de 12 (doze) meses. Fundamentação Legal: Art. 106 e 107 da Lei nº 14.133, de 2021. Data da Assinatura: 19/01/2026. SIGNATARIOS: Pelo Município: Carlos Alberto Costa da Luz – Secretário Municipal de Administração, Planejamento e finanças. Pela Contratada: Joaquim Adriano de Carvalho Adler Freitas - JOAQUIM ADLER SOCIEDADE INDIVIDUAL DE ADVOCACIA.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
+<div class="ato-bloco" id="ato-9">
+<span class="tag">AVISO</span>
+<h3>AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 04/2026</h3>
+<p class="org">Secretaria Municipal de Administração · 04/2026 · p. 3</p>
+<p class="txt">AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 04/2026 PROCESSO ADMINISTRATIVO nº 0151/2025. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que realizará, no dia 19 de fevereiro de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de Preços para futura e eventual contratação de empresa para prestação de serviços de confecção de materiais gráficos para atender as necessidades das secretarias municipais da Prefeitura Municipal de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 29 de janeiro de 2026. Carlos Alberto Costa da Luz. Secretário Municipal de Administração, Planejamento e Finanças.</p>
+</div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_3b4a4470-814f-4733-8f42-47f9daae61cc.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

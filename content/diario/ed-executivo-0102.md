@@ -12,6 +12,13 @@ n_atos: 28
 description: "Diário Oficial nº 0102 de 16/07/2026 — Executivo: 28 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-portarias">Portarias <b>2</b></a>
+<a href="#g-contratos">Contratos, extratos e termos <b>25</b></a>
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-portarias">
+<div class="grupo-head"><h2>Portarias</h2><span class="gnum">2 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">PORTARIA</span>
 <h3>PORTARIA Nº 057, DE 31 DE MARÇO DE 2026.</h3>
@@ -26,12 +33,9 @@ description: "Diário Oficial nº 0102 de 16/07/2026 — Executivo: 28 atos."
 <p class="txt">PORTARIA Nº. 060, DE 1º DE ABRIL DE 2026. DISPÕE SOBRE A NOMEAÇÃO DE CARGO EM COMISSÃO E DÁ OUTRAS PROVIDÊNCIAS. O PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, ANDRÉ LEÃO COSTA SILVA, no uso das atribuições legais que lhe conferem os arts. 80 e 83 da Lei Orgânica do Município de Pinheiro, RESOLVE: Art. 1º - Nomear a Sra. MÁRCIA MIRELLA SILVA MELLO, inscrita no CPF nº *.420.853-, para o cargo de Secretária Municipal da Pesca, lotada na Secretaria Municipal da Pesca do Município de Pinheiro, Estado do Maranhão, a partir desta data. Art. 2º - A remuneração pelo efetivo exercício do cargo será aquela estabelecida em Lei Municipal. Art. 3º - Esta Portaria entrará em vigor na data da sua publicação, revogando-se todas as disposições em contrário. Registre-se, publique-se e cumpra-se. GABINETE DO PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, EM 1º DE ABRIL DE 2026, 169º DA FUNDAÇÃO, 203º DA INDEPENDÊNCIA E 136º DA REPÚBLICA. ANDRÉ LEÃO COSTA SILVA Prefeito Municipal de Pinheiro. TERMO DE POSSE E COMPROMISSO QUE PRESTA NA FORMA ABAIXO: No 1º dia do mês de abril do ano de dois mil e vinte e seis, no Gabinete do Prefeito Municipal de Pinheiro/MA, perante o Excelentíssimo Senhor Prefeito Municipal, André Leão Costa Silva, compareceu a Sra. MÁRCIA MIRELLA SILVA MELLO, nomeada para o cargo de Secretária Municipal da Pesca, lotada na Secretaria Municipal da Pesca, por meio da Portaria nº 060/2026-GP, de 1º de abril de 2026, publicada no Átrio da Prefeitura Municipal na mesma data, para tomar posse e prestar o compromisso de bem e fielmente desempenhar as atribuições do cargo, declarando ter conhecimento da legislação que disciplina os direitos, deveres e responsabilidades inerentes ao referido cargo. ANDRÉ LEÃO COSTA SILVA PREFEITO MUNICIPAL DE PINHEIRO – MA. MÁRCIA MIRELLA SILVA MELLO Empossada. Registrada e Publicada na Secretaria Municipal de Governo, em 1º de abril de 2026. CARLOS ANTÔNIO RAMALHO FERREIRA Secretário Municipal de Governo</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
-<div class="ato-bloco" id="ato-3">
-<span class="tag">AVISO</span>
-<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 018/2026. PROCESSO ADMINISTRATIVO Nº 052/2026.</h3>
-<p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 018/2026 · p. 3</p>
-<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 018/2026. PROCESSO ADMINISTRATIVO Nº 052/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que realizará, no dia 04 de agosto de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de Preços para futura e eventual contratação de empresa especializada para execução de serviços de desentupimento e limpeza de fossas sépticas em atendimentos as necessidades das secretarias pertencentes ao Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 16 de julho de 2026. Carlos Alberto Costa da Luz. Secretário Municipal de Administração, Planejamento e Finanças.</p>
-</div>
+</section>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">25 atos</span></div>
 <div class="ato-bloco" id="ato-4">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 0239.1/2026</h3>
@@ -182,4 +186,14 @@ description: "Diário Oficial nº 0102 de 16/07/2026 — Executivo: 28 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 001/2026 · p. 8</p>
 <p class="txt">EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 0201044/2025. INEXIGIBILIDADE Nº 044/2025. Contrato Originário: nº 0201044/2025. Termo Aditivo: nº 001/2026. CONTRATANTE: Prefeitura Municipal de Pinheiro/MA, CNPJ nº 06.200.745/0001-80, através da Secretaria Municipal de Administração, Planejamento e Finanças. CONTRATADA: FERNANDES &amp; RIBEIRO ADVOGADOS ASSOCIADOS, CNPJ nº. 53.629.437/0001-55. OBJETO DO ADITIVO: Renovação do prazo de vigência do Contrato nº 0201044/2025 por mais 12 (doze) meses. Novo Prazo: 12 (doze) meses, com início em 28/06/2026 e término em 28/06/2027. Valor Total R$ 252.000,00 (duzentos e cinquenta e dois mil reais), para o período de 12 (doze) meses. Fundamentação Legal: Art. 106 e 107 da Lei nº 14.133, de 2021. Data da Assinatura: 15/06/2026. SIGNATARIOS: Pelo Município: Carlos Alberto Costa da Luz – Secretário Municipal de Administração, Planejamento e finanças. Pela Contratada: Daciane Pereira Fernandes - FERNANDES &amp; RIBEIRO ADVOGADOS ASSOCIADOS.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
+<div class="ato-bloco" id="ato-3">
+<span class="tag">AVISO</span>
+<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 018/2026. PROCESSO ADMINISTRATIVO Nº 052/2026.</h3>
+<p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 018/2026 · p. 3</p>
+<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 018/2026. PROCESSO ADMINISTRATIVO Nº 052/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que realizará, no dia 04 de agosto de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de Preços para futura e eventual contratação de empresa especializada para execução de serviços de desentupimento e limpeza de fossas sépticas em atendimentos as necessidades das secretarias pertencentes ao Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 16 de julho de 2026. Carlos Alberto Costa da Luz. Secretário Municipal de Administração, Planejamento e Finanças.</p>
+</div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_895c134e-788d-4977-920f-4f8148eb2adc.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

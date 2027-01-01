@@ -10,14 +10,14 @@
     </a>
     {{- $p := .RelPermalink -}}
     <nav class="main" aria-label="Menu principal">
-      <a href="/normas/"{{ if or (hasPrefix $p "/normas/") (hasPrefix $p "/proposicoes/") }} class="on"{{ end }}>Leis</a>
-      <a href="/camara/"{{ if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/vereadores/") }} class="on"{{ end }}>Câmara</a>
+      <a href="/camara/"{{ if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") }} class="on"{{ end }}>Câmara</a>
+      <a href="/normas/"{{ if or (hasPrefix $p "/normas/") (hasPrefix $p "/busca/") }} class="on"{{ end }}>Leis</a>
       <a href="/diario/"{{ if hasPrefix $p "/diario/" }} class="on"{{ end }}>Diário Oficial</a>
-      <a href="/problemas/"{{ if hasPrefix $p "/problemas/" }} class="on"{{ end }}>Problemas do povo</a>
-      <a href="/orcamento-2027/"{{ if hasPrefix $p "/orcamento-2027/" }} class="on"{{ end }}>Orçamento 2027</a>
-      <a href="/quanto-eu-pago/"{{ if hasPrefix $p "/quanto-eu-pago/" }} class="on"{{ end }}>Quanto eu pago</a>
+      <a href="/problemas/"{{ if hasPrefix $p "/problemas/" }} class="on"{{ end }}>Povo</a>
+      <a href="/contas/"{{ if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") }} class="on"{{ end }}>Contas</a>
       <a href="/como-ler/"{{ if hasPrefix $p "/como-ler/" }} class="on"{{ end }}>Como ler</a>
       <a href="/newsletter/"{{ if hasPrefix $p "/newsletter/" }} class="on"{{ end }}>Newsletter</a>
     </nav>
   </div>
+  {{- partial "subnav.html" . -}}
 </header>

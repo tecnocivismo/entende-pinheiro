@@ -12,6 +12,12 @@ n_atos: 6
 description: "Diário Oficial nº 0012 de 19/01/2026 — Executivo: 6 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-portarias">Portarias <b>5</b></a>
+<a href="#g-contratos">Contratos, extratos e termos <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-portarias">
+<div class="grupo-head"><h2>Portarias</h2><span class="gnum">5 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">PORTARIA</span>
 <h3>PORTARIA Nº. 015/2026, DE 16 DE JANEIRO DE 2026.</h3>
@@ -47,10 +53,14 @@ description: "Diário Oficial nº 0012 de 19/01/2026 — Executivo: 6 atos."
 <p class="txt">PORTARIA Nº. 0251/2025, DE 30 DE DEZEMBRO DE 2025 DISPÕE SOBRE A EXONERAÇÃO DE CARGO EM COMISSÃO E DÁ OUTRAS PROVIDÊNCIAS. O PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, CARLOS ANDRÉ COSTA SILVA, no uso das atribuições legais, que lhe confere os artigos 80 e 83 da Lei Orgânica do Município de Pinheiro. RESOLVE: Art. 1º - EXONERAR A PEDIDO, a senhora HERLINDA DE OLINDA VIEIRA, portadora do CPF: ***.505.093-** e da OAB/MA 5.604, do cargo de Procuradora Geral, lotada na Procuradoria do Município de Pinheiro, Estado do Maranhão, a partir desta data. Art. 2º - A renumeração pelo efetivo exercício do cargo será aquela estabelecida em Lei Municipal. Art. 3º - Esta Portaria entrará em vigor na data da sua publicação, revogando-se todas as disposições em contrário. Registre-se, publique-se e cumpra-se. GABINETE DO PREFEITO MUNICIPAL, EM PINHEIRO, ESTADO DO MARANHÃO, AOS TRINTA DIAS DO MÊS DE DEZEMBRO DE 2025, 169º. DA FUNDAÇÃO, 203º. DA INDEPENDÊNCIA E 136º. DA REPÚBLICA. CARLOS ANDRÉ COSTA SILVA Prefeito Municipal de Pinheiro Registrada e Publicada na Secretaria Municipal de Governo em 30 de dezembro de 2025. CARLOS ANTÔNIO RAMALHO FERREIRA Secretário Municipal de Governo</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
+</section>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-6">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 0201006/2025</h3>
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 0201006/2025 · p. 3</p>
 <p class="txt">EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 0201006/2025 TERMO DE ADESÃO Nº 006/2025. Contrato Originário: nº 0201006/2025. Termo Aditivo: nº 001/2025. CONTRATANTE: A Prefeitura Municipal de Pinheiro/MA, CNPJ nº 06.200.745/0001-80, através da Secretaria Municipal de Administração, Planejamento e Finanças. CONTRATADA: MIX GESTAO CONSTRUCAO E LOCACAO LTDA, CNPJ nº 27.896.522/0001-70. OBJETO DO ADITIVO: Prorrogação do prazo de vigência do contratual. Novo Prazo: Prorrogado por mais 06 (seis) meses a partir da sua assinatura. Fundamentação Legal: Art. 107 da Lei nº 14.133, de 2021. Data da Assinatura: 30/12/2025. SIGNATARIOS: Pelo Município: Carlos Alberto Costa da Luz – Secretário Municipal de Administração, Planejamento e finanças. Pela Contratada: Welligton Lima Bacelar Junior - MIX GESTAO CONSTRUCAO E LOCACAO LTDA.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_9ea35b7d-ca44-4734-a649-2ea1edc5facc.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

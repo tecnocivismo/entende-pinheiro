@@ -12,6 +12,12 @@ n_atos: 10
 description: "Diário Oficial nº 0072 de 06/05/2026 — Executivo: 10 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-portarias">Portarias <b>1</b></a>
+<a href="#g-contratos">Contratos, extratos e termos <b>9</b></a>
+</nav>
+<section class="ato-grupo" id="g-portarias">
+<div class="grupo-head"><h2>Portarias</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">PORTARIA</span>
 <h3>PORTARIA Nº 074, DE 05 DE MAIO DE 2026</h3>
@@ -19,6 +25,9 @@ description: "Diário Oficial nº 0072 de 06/05/2026 — Executivo: 10 atos."
 <p class="txt">PORTARIA Nº 074, DE 05 DE MAIO DE 2026. DISPÕE SOBRE A NOMEAÇÃO DOS MEMBROS DA JUNTA ADMINISTRATIVA DE RECURSOS DE INFRAÇÕES – JARI, DO MUNICÍPIO DE PINHEIRO/MA, E DÁ OUTRAS PROVIDÊNCIAS. O PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, ANDRÉ LEÃO COSTA SILVA, no uso das atribuições legais, que lhe confere os artigos 80 e 83 da Lei Orgânica do Município de Pinheiro. CONSIDERANDO o disposto na Lei Municipal nº 2.476, de 27 de maio de 2009, que instituiu a Junta Administrativa de Recursos de Infrações – JARI no âmbito municipal e o Decreto Municipal nº 028/2017, de 10 de abril de 2017, que dispõe sobre a organização, composição e funcionamento da JARI; CONSIDERANDO o disposto no art. 16 da Lei Federal nº 9.503, de 23 de setembro de 1997, que institui o Código de Trânsito Brasileiro (CTB), o qual estabelece as competências e responsabilidades dos órgãos e entidades executivos de trânsito e rodoviários, delineando as bases para a criação e funcionamento das Juntas Administrativas de Recursos de Infrações; CONSIDERANDO a necessidade de assegurar a regular constituição do colegiado responsável pelo julgamento dos recursos administrativos de infrações de trânsito no âmbito municipal; RESOLVE: Art. 1º Nomear os membros titulares e suplentes da Junta Administrativa de Recursos de Infrações – JARI, vinculada à Superintendência Municipal de Trânsito e Transportes – SMTT, com a seguinte composição: I – Presidente: LUIS FABIANO GARCIA BOTELHO, CPF: 613.264.093-28; Suplente: JOYCIMARA CORREA SILVA RIBEIRO, CPF: 003.488.333-93; II – Membro representante do órgão ou entidade executiva de trânsito: Titular: KILMARA DE FÁTIMA PIMENTA MENDES, CPF: 619.806.203-18; Suplente: MARINA MAELEM PEREIRA SILVA, CPF: 612.649.243-99; III – Membro representante de entidade da sociedade: Titular: LICIA VERONICA MARTINS COSTA FERRAZ, CPF: 048.406.293-07; Suplente: ANDERSON MESSIAS MONTEIRO ROCHA, CPF: 611.012.883-02. Art. 2º O mandato dos membros da JARI será de 02 (dois) anos, permitida uma recondução, nos termos da legislação municipal vigente. Art. 3º Aos membros da JARI será assegurado o recebimento de gratificação pelo efetivo exercício das funções, nos termos da Lei Municipal nº 2.476/2009 e da regulamentação vigente. Art. 4º Esta Portaria entra em vigor na data de sua publicação. GABINETE DO PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, AO QUINTO DIA DO MÊS DE MAIO DE 2026, 169° DA FUNDAÇÃO, 203° DA INDEPENDÊNCIA E 136° DA REPÚBLICA. ANDRÉ LEÃO COSTA SILVA Prefeito Municipal de Pinheiro</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
+</section>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">9 atos</span></div>
 <div class="ato-bloco" id="ato-2">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 11500313/2026</h3>
@@ -73,4 +82,5 @@ description: "Diário Oficial nº 0072 de 06/05/2026 — Executivo: 10 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 0401038/2025 · p. 4</p>
 <p class="txt">EXTRATO DE TERMO DE APOSTILAMENTO. CONTRATO Nº 0401038/2025 – PROCESSO ADMINISTRATIVO Nº 079/2025-CCL INEXIGIBILIDADE Nº 038/2025. CONTRATANTE: Município de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finança, CNPJ: 06.200.745/0001-80. CONTRATADA: MÁRCIA CRISTIANE TAVARES SOARES FERREIRA, inscrito no CPF sob o nº XXX. 935.723-XX. OBJETO: Inclusão de dotação orçamentária no Contrato nº 0401038/2025, cujo objeto é a locação de imóvel situado na Travessa Américo Gonçalves, nº 605, Centro – Pinheiro – MA, para abrigar as instalações da Secretaria Municipal de Pesca, 02 PODER EXECUTIVO; 02 33 SECRETARIA MUNICIPAL DE PESCA; 04 122 0309 2759 0000 MANUTENÇÃO DA SECRETARIA DE PESCA; 3.3.90.39.00 Outros Serviços de Terceiros – Pessoa Jurídica; 3.3.90.36.00 Outros Serviços de Terceiros - Pessoa Física. FUNDAMENTO LEGAL: Art. 136, da Lei nº 14.133/2021. DATA DA ASSINATURA: 09/01/2026. SIGNATÁRIO: Carlos Alberto Costa da Luz - Secretário Municipal de Administração, Planejamento e Finança.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_159b98d6-e00f-402d-8012-ef9ca39e079d.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

@@ -12,6 +12,11 @@ n_atos: 3
 description: "Diário Oficial nº 0160 de 13/11/2026 — Executivo: 3 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>3</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">3 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO SEGUNDO TERMO ADITIVO</h3>
@@ -30,4 +35,5 @@ description: "Diário Oficial nº 0160 de 13/11/2026 — Executivo: 3 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 051/2026 · p. 3</p>
 <p class="txt">EXTRATO DO CONTRATO Nº 051/2026 PROCESSO ADMINISTRATIVO Nº 41/2026. PREGÃO ELETRÔNICO Nº 25/2026. CONTRATANTE: Secretaria Municipal de Administração, Planejamento e Finanças de Pinheiro – MA, inscrita no CNPJ sob o nº 06.200.745/0001-80. CONTRATADA: J D MENDES LTDA, inscrita no CNPJ sob o nº 39.546.335/0001-45, com sede na Rua Bubalina, nº 390 Letra A, Fomento, Pinheiro – MA. OBJETO: Contratação de empresa especializada no fornecimento de materiais esportivos visando a Implementação e Desenvolvimento do programa TEAtivo de Lazer e Inclusão Social no Município de Pinheiro/MA. VALOR: R$ 219.751,60 (duzentos e dezenove mil, setecentos e cinquenta e um reais e sessenta centavos). VIGÊNCIA: O prazo de vigência deste contrato é de 12 (doze) meses, contados da data de assinatura. FUNDAMENTAÇÃO LEGAL: art.105 da Lei Federal nº 14.133, de 1º de abril de 2021. DATA DA ASSINATURA: 10 de novembro de 2026. FORO: Comarca de Pinheiro – MA. ASSINATURAS: Carlos Alberto Costa da Luz – Secretário Municipal de Administração, Planejamento e Finanças – CONTRATANTE; Joycimere Durans Mendes – J D MENDES LTDA – CONTRATADA.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_7401e3f9-f8a7-4901-b33a-e26319cc02c4.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

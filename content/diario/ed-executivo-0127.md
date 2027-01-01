@@ -12,6 +12,12 @@ n_atos: 12
 description: "Diário Oficial nº 0127 de 02/09/2026 — Executivo: 12 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>11</b></a>
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">11 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 25513/2026</h3>
@@ -78,10 +84,14 @@ description: "Diário Oficial nº 0127 de 02/09/2026 — Executivo: 12 atos."
 <p class="org">Secretaria Municipal de Assistência e Desenvolvimento Social · 017/2026 · p. 4</p>
 <p class="txt">EXTRATO DO CONTRATO Nº 017/2026. PROCESSO ADMINISTRATIVO Nº 46/2026. PREGÃO ELETRÔNICO Nº 15/2026. ATA DE REGISTRO DE PREÇOS Nº 41/2026. CONTRATANTE: SECRETARIA MUNICIPAL DE ASSISTÊNCIA E DESENVOLVIMENTO SOCIAL/FMAS DE PINHEIRO/MA, inscrita no CNPJ nº 15.757.477/0001-93. CONTRATADA: AUTO POSTO UBIRATAN LTDA, inscrita no CNPJ nº 15.057.419/0001-57. OBJETO: Contratação de empresa especializada no fornecimento de combustíveis para atender às necessidades da Secretaria Municipal de Assistência e Desenvolvimento Social do Município de Pinheiro – MA. VALOR GLOBAL: R$ 144.157,00 (cento e quarenta e quatro mil, cento e cinquenta e sete reais). VIGÊNCIA: 12 (doze) meses, contados da data de assinatura, nos termos do art. 105 da Lei nº 14.133/2021. FUNDAMENTAÇÃO LEGAL: Lei Federal nº 14.133/2021, especialmente o art. 28, inciso I. DATA DA ASSINATURA: 21 de agosto de 2026. SIGNATÁRIOS: Thalia Costa Liam, Secretária Municipal de Assistência e Desenvolvimento Social, pela CONTRATANTE, e Ubiratan Ferreira Moraes, representante da CONTRATADA.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-12">
 <span class="tag">EDITAL</span>
 <h3>RESULTADO PRELIMINAR DOS PROPONENTES NO EDITAL DE CHAMAMENTO PÚBLICO DE N.º 03/2026</h3>
 <p class="org">Secretaria Municipal da Cultura – SEMUC · 03/2026 · p. 4</p>
 <p class="txt">RESULTADO PRELIMINAR DOS PROPONENTES NO EDITAL DE CHAMAMENTO PÚBLICO DE N.º 03/2026, PROCESSO ADMINISTRATIVO DE N.º 42/2026, PARA CREDENCIAMENTO DE PARECERISTAS QUE ATUARÃO NA COMISSÃO DE ANÁLISE E SELEÇÃO DE PROJETOS E/OU PROPOSTAS CULTURAIS, INSCRITOS NOS EDITAIS DA POLÍTICA NACIONAL ALDIR BLANC - PNAB – CICLO 2, DE FOMENTO À CULTURA E DA POLÍTICA NACIONAL DE CULTURA VIVA- PNCV-CICLO 2. A Prefeitura Municipal de Pinheiro, por meio da Secretaria Municipal da Cultura – SEMUC, em cumprimento ao Art. 16, inciso III, do Decreto Regulamentador de n.º 11.453 de 23 de março de 2023, que dispões sobre os Mecanismos de Fomento do Sistema de Financiamento à Cultura, em cumprimento do item 3 – Etapas, e item 8 Etapas de seleção do edital supracitado, torna público o RESULTADO PRELIMINAR, da seleção dos (das) Propoentes inscritos no Edital de Chamamento Público N.º 03/2026, processo administrativo de n.º 42/2026, para credenciamento de pareceristas que atuarão na comissão de análise e seleção de projetos e/ou propostas culturais, inscritos nos editas da Política Nacional Aldir Blanc - PNAB – ciclo 2, de fomento à cultura e da Política Nacional de Cultura Viva- PNCV ciclo 2, HABILITADOS, INABILITADOS, e SUPLENTES. Em cumprimento ao Art. 19, § 9º do Decreto Regulamentador de n.º 11.453/2023, os (as) proponentes INABILITADOS (AS), terão a partir da publicação deste resultado provisório, 3 (três) dias úteis, a contar de 2/9/2026 a 9/9/2026 (levando-se em consideração o feriado local e o ponto facultativo após o feriado local e o feriado nacional), para entrarem com a interposição de recurso, de acordo com o anexo VI, do edital supracitado. Já os HABILITADOS (AS) terão 5 (cinco) dias úteis, de 2/9/2026 a 14/9/2026, para apresentarem os documentos relacionados fase habilitados (as), conforme a sua situação jurídica. PROPONENT E CPF SEGMENTO SITTU AÇÃO JURÍD ICA REGI ÃO Q U A L I F I C A Ç Ã O N O E D I T A L Carlos Viana Pimentel ***.05 3.043- ** Livro/Leitura/Lit eratura; Cultura Popular Pesso a Física Curur upu H a b il it a d o Magno Gerson Filgueiras Silvas ***. 045.06 3-** Patrimônio Cultural/Cultura Popular Pesso a Física São Luís H a b il it a d o Pinheiro-MA, 1 de setembro de 2026. SANDRO HENRIQUE LIMA Secretário Municipal de Cultura de Pinheiro-MA.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_cf9b821f-8878-47e3-a596-872a14bdd5e1.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

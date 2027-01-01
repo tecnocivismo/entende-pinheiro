@@ -12,6 +12,11 @@ n_atos: 5
 description: "Diário Oficial nº 0136 de 22/09/2026 — Executivo: 5 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>5</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">5 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 032/2026</h3>
@@ -42,4 +47,5 @@ description: "Diário Oficial nº 0136 de 22/09/2026 — Executivo: 5 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 036/2026 · p. 3</p>
 <p class="txt">EXTRATO DE CONTRATO Nº 036/2026 PROCESSO ADMINISTRATIVO Nº 151/2025. PREGÃO ELETRÔNICO Nº 04/2026. ATA DE REGISTRO DE PREÇO Nº 28/2026. CONTRATANTE: Secretaria Municipal de Administração, Planejamento e Finanças de Pinheiro/MA, CNPJ nº 06.200.745/0001-80. CONTRATADA: AXUS SOLUCOES LTDA, CNPJ nº 33.220.541/0001-84. OBJETO: Contratação de empresa especializada nos serviços de confecção e impressão de material gráfico para atender as necessidades da Secretaria Municipal de Administração, Planejamento e Finanças do Município de Pinheiro/MA. VALOR: R$ 108.333,75 (cento e oito mil, trezentos e trinta e três reais e setenta e cinco centavos). VIGÊNCIA: 08 (oito) meses, contados da data de assinatura do contrato. DATA DA ASSINATURA: 31/08/2026. FUNDAMENTAÇÃO LEGAL: Lei Federal nº 14.133/2021. SIGNATÁRIOS: Carlos Alberto Costa da Luz – Secretário Municipal de Administração, Planejamento e Finanças, pela CONTRATANTE; Áquila Emanuel de Paula Lopes, pela CONTRATADA.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_ac56859c-0f82-4ab9-bb78-0191331b55be.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

@@ -402,6 +402,15 @@ def gerar_sessoes(camara, out_root):
         ano = m.get("ano") or ""
         return f"{tipo} {int(num):03d}/{ano}", clean_ws(m.get("ementa"))
 
+    def ident_link(mid):
+        pid = mp.get(mid)
+        p = props.get(pid) if pid else None
+        if p and s(p.get("identificacao")):
+            ident = s(p.get("identificacao"))
+            return f'<a class="plist-id" href="/proposicoes/{slugify(ident)}/">{esc(ident)}</a>'
+        ident, _ = ident_materia(mid)
+        return f'<span class="plist-id">{esc(ident)}</span>'
+
     presencas = defaultdict(list)
     for r in camara.get("presenca", []):
         presencas[r["sessao_id"]].append(r["vereador_id"])
@@ -442,7 +451,7 @@ def gerar_sessoes(camara, out_root):
         pauta_itens = []
         for r in sorted(pautas.get(sid, []), key=lambda x: (0 if x.get("secao") == "Indicações" else 1, x.get("id") or 0)):
             ident, ementa = ident_materia(r["materia_id"])
-            pauta_itens.append({"ident": ident, "ementa": ementa, "secao": s(r.get("secao"))})
+            pauta_itens.append({"ident": ident, "ementa": ementa, "secao": s(r.get("secao")), "mid": r["materia_id"]})
         vts = []
         for v in sorted(votacoes.get(sid, []), key=lambda x: x.get("id") or 0):
             ident, ementa = ident_materia(v["materia_id"])
@@ -455,7 +464,7 @@ def gerar_sessoes(camara, out_root):
                 vistos_v.add(vslug)
                 nominal.append({"nome": nome, "slug": vslug, "voto": s(vv.get("voto"))})
             vts.append({
-                "ident": ident, "ementa": ementa, "fase": s(v.get("fase")),
+                "ident": ident, "ementa": ementa, "fase": s(v.get("fase")), "mid": v["materia_id"],
                 "resultado": s(v.get("resultado")) or "Sem resultado",
                 "favor": v.get("votos_favor") or 0, "contra": v.get("votos_contra") or 0,
                 "abst": v.get("abstencoes") or 0, "nominal": nominal,
@@ -463,12 +472,17 @@ def gerar_sessoes(camara, out_root):
         titulo = f"Sessão {tipo} {numero}/{data[:4] if data else ''}".strip()
         resumo = (f"Sessão {tipo} {numero}/{data[:4] if data else ''}, em {br(data)}, com "
                   f"{len(presentes)} presentes, {len(pauta_itens)} matérias na pauta e {len(vts)} votações.")
+        resultados = sorted({v["resultado"] for v in vts if v["resultado"]})
         fm = [
             "---",
             f"title: {yq(titulo)}",
             f"data: {yq(data)}",
+            f"data_fmt: {yq(br(data))}",
             f"tipo: {yq(tipo)}",
             f"numero: {numero}",
+            f"hora: {yq(s(sess.get('hora_inicio'))[:5])}",
+            f"local: {yq(sess.get('local'))}",
+            f"resultados: {yq(' · '.join(resultados))}",
             f"n_presentes: {len(presentes)}",
             f"n_pauta: {len(pauta_itens)}",
             f"n_votacoes: {len(vts)}",
@@ -477,18 +491,8 @@ def gerar_sessoes(camara, out_root):
             "---",
             "",
         ]
-        body = ['<div class="pmeta">']
-        if data:
-            body.append(f"<span>{br(data)}</span>")
-        if sess.get("hora_inicio"):
-            body.append(f"<span>Início {esc(sess.get('hora_inicio'))[:5]}</span>")
-        if sess.get("local"):
-            body.append(f"<span>{esc(sess.get('local'))}</span>")
-        if vts:
-            res = sorted({v['resultado'] for v in vts if v['resultado']})
-            body.append(f"<span>{esc(' · '.join(res))}</span>")
-        body.append("</div>")
 
+        body = []
         if mesas.get(sid):
             body.append('<p class="small"><strong>Mesa diretora:</strong> ')
             itens = []
@@ -497,7 +501,7 @@ def gerar_sessoes(camara, out_root):
                 itens.append(f'{esc(cargo)}: <a href="/vereadores/{vslug}/">{esc(nome)}</a>')
             body.append(" · ".join(itens) + "</p>")
 
-        body.append(f"<h2>Presença ({len(presentes)})</h2>")
+        body.append('<h2 class="blk">Presença <span class="cnt">' + str(len(presentes)) + '</span></h2>')
         if presentes:
             body.append('<div class="chips">' + "".join(
                 f'<a class="chip" href="/vereadores/{v["slug"]}/">{esc(v["nome"])}</a>' for v in presentes
@@ -505,27 +509,27 @@ def gerar_sessoes(camara, out_root):
         else:
             body.append('<p class="empty">Presença não registrada nesta sessão.</p>')
 
-        body.append(f"<h2>Pauta ({len(pauta_itens)})</h2>")
+        body.append('<h2 class="blk">Pauta <span class="cnt">' + str(len(pauta_itens)) + '</span></h2>')
         if pauta_itens:
             body.append('<div class="plist" style="--cols:190px minmax(0,1fr) 150px">')
             body.append('<div class="plist-head"><span>Matéria</span><span>Ementa</span><span>Seção</span></div>')
             for item in pauta_itens:
                 body.append(
-                    f'<div class="plist-row"><div><span class="plist-id">{esc(item["ident"])}</span></div>'
+                    f'<div class="plist-row"><div>{ident_link(item["mid"])}</div>'
                     f'<div><span class="clamp2">{esc(item["ementa"])}</span></div>'
                     f'<div class="small">{esc(item["secao"])}</div></div>')
             body.append("</div>")
         else:
             body.append('<p class="empty">Pauta não registrada nesta sessão.</p>')
 
-        body.append(f"<h2>Votações ({len(vts)})</h2>")
+        body.append('<h2 class="blk">Votações <span class="cnt">' + str(len(vts)) + '</span></h2>')
         if vts:
             for v in vts:
                 body.append('<div class="ato-bloco">')
-                body.append(f'<h3>{esc(v["ident"])}</h3>')
+                body.append(f'<h3>{ident_link(v["mid"])}</h3>')
                 if v["ementa"]:
                     body.append(f'<p class="org">{esc(clamp(v["ementa"], 260))}</p>')
-                body.append(f'<p><strong>{esc(v["resultado"])}</strong> · {v["favor"]} a favor · '
+                body.append(f'<p class="vres"><strong>{esc(v["resultado"])}</strong> · {v["favor"]} a favor · '
                             f'{v["contra"]} contra · {v["abst"]} abstenções'
                             + (f' · {esc(v["fase"])}' if v["fase"] else "") + "</p>")
                 if v["nominal"]:
@@ -536,7 +540,6 @@ def gerar_sessoes(camara, out_root):
         else:
             body.append('<p class="empty">Nenhuma votação registrada nesta sessão.</p>')
 
-        body.append('<p class="ed-voltar"><a href="/sessoes/">← Todas as sessões</a></p>')
         open(os.path.join(destino, slug + ".md"), "w", encoding="utf-8").write(
             "\n".join(fm) + "\n" + "\n".join(body) + "\n")
         geradas += 1
@@ -578,7 +581,7 @@ def gerar_vereadores(camara, out_root):
             os.remove(os.path.join(destino, f))
 
     geradas = 0
-    for a in autores:
+    for a in sorted(autores, key=lambda x: clean_ws(x["nome"]).lower()):
         if clean_ws(a["nome"]).lower() == "executivo municipal":
             continue
         aid = a["id"]
@@ -605,6 +608,7 @@ def gerar_vereadores(camara, out_root):
         partido = s(latest.get("partido")) or next((partido_por_vereador.get(vid, "") for vid in vids if partido_por_vereador.get(vid)), "")
         atual = any((m.get("ano_eleicao") == 2024 and m.get("eleito")) for m in ms)
         anterior = any((m.get("ano_eleicao") == 2020 and m.get("eleito")) for m in ms)
+        tse_lbl = rotulo_tse(latest.get("situacao_tse")) if latest.get("situacao_tse") else ""
 
         fm = [
             "---",
@@ -620,35 +624,16 @@ def gerar_vereadores(camara, out_root):
             f"n_proposicoes: {len(ps)}",
             f"atual: {'true' if atual else 'false'}",
             f"anterior: {'true' if anterior else 'false'}",
+            f"votos_eleicao: {yq(str(int(latest['votos'])) if latest.get('votos') else '')}",
+            f"ano_eleicao: {yq(str(latest.get('ano_eleicao') or ''))}",
+            f"situacao_tse: {yq(tse_lbl)}",
             f"description: {yq(f'{nome} — vereador(a) da Câmara Municipal de Pinheiro: mandato, partido, presença, votações e proposições.')}",
             "---",
             "",
         ]
-        body = ['<div class="pmeta">']
-        if partido:
-            body.append(f'<span class="chip ok">{esc(partido)}</span>')
-        if atual:
-            body.append('<span class="chip vig">Legislatura 2025–2028</span>')
-        if anterior:
-            body.append('<span class="chip ver">Legislatura 2021–2024</span>')
-        if latest.get("situacao_tse"):
-            sit = rotulo_tse(latest.get("situacao_tse"))
-            body.append(f'<span class="chip ok">{esc(sit)}</span>')
-        body.append("</div>")
-        if latest.get("votos"):
-            body.append(f'<p class="small">{int(latest["votos"])} votos em {esc(latest.get("ano_eleicao"))}'
-                        + (f' · {esc(rotulo_tse(latest.get("situacao_tse")))}' if latest.get("situacao_tse") else "")
-                        + "</p>")
+        body = []
 
-        body.append('<div class="stats-strip">')
-        body.append(f'<div class="stat"><span class="n">{len(ps)}</span><span class="l">proposições</span></div>')
-        body.append(f'<div class="stat"><span class="n">{presencas}</span><span class="l">presenças ({pct}%)</span></div>')
-        body.append(f'<div class="stat"><span class="n">{favor}</span><span class="l">votos a favor</span></div>')
-        body.append(f'<div class="stat"><span class="n">{contra}</span><span class="l">contra</span></div>')
-        body.append(f'<div class="stat"><span class="n">{abst}</span><span class="l">abstenções</span></div>')
-        body.append('</div>')
-
-        body.append("<h2>Mandatos e candidaturas</h2>")
+        body.append('<h2 class="blk">Mandatos e candidaturas</h2>')
         if ms:
             body.append('<div class="plist" style="--cols:170px minmax(0,1fr) 200px">')
             body.append('<div class="plist-head"><span>Legislatura</span><span>Partido e votos</span><span>Situação no TSE</span></div>')
@@ -666,26 +651,26 @@ def gerar_vereadores(camara, out_root):
             body.append('<p class="empty">Sem mandato ou candidatura localizada no TSE.</p>')
 
         if ps:
-            body.append(f"<h2>Proposições ({len(ps)})</h2>")
+            body.append(f'<h2 class="blk">Proposições <span class="cnt">{len(ps)}</span></h2>')
             by_year = Counter(str(p.get("ano") or "") for p in ps if re.fullmatch(r"\d{4}", str(p.get("ano") or "")))
             if by_year:
                 body.append('<p class="small">' + " · ".join(f"{ano}: {n}" for ano, n in sorted(by_year.items(), reverse=True)) + "</p>")
             by_tipo = Counter(PROP_TIPO_LABEL.get(p.get("tipo"), p.get("tipo") or "Outro") for p in ps)
             body.append('<p class="small">' + " · ".join(f"{k}: {n}" for k, n in by_tipo.most_common(5)) + "</p>")
-            body.append('<div class="plist" style="--cols:190px minmax(0,1fr) 120px">')
+            body.append('<div class="plist" style="--cols:190px minmax(0,1fr) 130px">')
             body.append('<div class="plist-head"><span>Proposição</span><span>Ementa</span><span>Situação</span></div>')
             for p in sorted(ps, key=lambda x: (str(x.get("ano") or ""), x.get("id") or 0), reverse=True)[:15]:
                 ident = s(p.get("identificacao")) or f'{PROP_TIPO_LABEL.get(p.get("tipo"), p.get("tipo") or "Proposição")} {p.get("numero") or ""}'
                 body.append(
-                    f'<div class="plist-row"><div><span class="plist-id">{esc(ident)}</span></div>'
+                    f'<div class="plist-row"><div><a class="plist-id" href="/proposicoes/{slugify(ident)}/">{esc(ident)}</a></div>'
                     f'<div><span class="clamp2">{esc(clamp(p.get("ementa"), 220))}</span></div>'
                     f'<div class="small">{esc(rotulo_situacao_prop(p.get("situacao")) or "—")}</div></div>')
             body.append("</div>")
             if len(ps) > 15:
-                body.append(f'<p class="small">Mostrando as 15 mais recentes de {len(ps)} proposições registradas no acervo.</p>')
+                body.append(f'<p class="small">Mostrando as 15 mais recentes de {len(ps)} proposições. <a href="/proposicoes/">Ver todas</a>.</p>')
 
         if sessoes_presentes:
-            body.append("<h2>Últimas sessões com presença</h2>")
+            body.append('<h2 class="blk">Últimas sessões com presença</h2>')
             body.append('<div class="plist" style="--cols:minmax(0,1fr) 120px">')
             body.append('<div class="plist-head"><span>Sessão</span><span>Data</span></div>')
             ult = sorted(sessoes_presentes, key=lambda sid: (sessao_info.get(sid, {}).get("data") or ""), reverse=True)[:5]
@@ -699,7 +684,6 @@ def gerar_vereadores(camara, out_root):
                     f'<div class="small">{esc(br(data))}</div></div>')
             body.append("</div>")
 
-        body.append('<p class="ed-voltar"><a href="/vereadores/">← Todos os vereadores</a> · <a href="/sessoes/">Sessões</a></p>')
         open(os.path.join(destino, slug + ".md"), "w", encoding="utf-8").write(
             "\n".join(fm) + "\n" + "\n".join(body) + "\n")
         geradas += 1

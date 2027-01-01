@@ -12,6 +12,11 @@ n_atos: 4
 description: "Diário Oficial nº 0148 de 16/10/2026 — Executivo: 4 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-avisos">Avisos e editais <b>4</b></a>
+</nav>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">4 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">AVISO</span>
 <h3>AVISO DE REPUBLICAÇÃO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 024/2026</h3>
@@ -36,4 +41,5 @@ description: "Diário Oficial nº 0148 de 16/10/2026 — Executivo: 4 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 030/2026 · p. 3</p>
 <p class="txt">AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 030/2026. PROCESSO ADMINISTRATIVO Nº 063/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que realizará, no dia 30 de outubro de 2026, às 11h00min (Onze horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de preços para eventual e futura contratação de empresa especializada na confecção e fornecimento de fardamentos, camisas padronizadas, ferramentas de trabalho e operacional, para o uso de seus servidores e equipes em atividades internas, externas, campanhas e eventos institucionais do Município de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 15 de outubro de 2026. Carlos Alberto Costa da Luz - Secretário Municipal de Administração, Planejamento e Finanças.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_3fb538c1-137c-48f3-b01a-4f731c87f094.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

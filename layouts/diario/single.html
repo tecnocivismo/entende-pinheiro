@@ -1,18 +1,18 @@
 {{ define "main" }}
 <article class="wrap page">
-  <header class="pagehead">
+  <header class="sess-hero">
     <p class="eyebrow">Diário Oficial · {{ .Params.categoria_label }}</p>
     <h1>{{ .Title }}</h1>
     <div class="pmeta">
       <span>{{ .Date.Format "02/01/2006" }}</span>
       {{- with .Params.volume }}<span>Volume {{ . }}</span>{{ end }}
-      <span>{{ .Params.n_atos }} {{ if eq .Params.n_atos 1 }}ato{{ else }}atos{{ end }}</span>
+      <span>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</span>
       {{- with .Params.url_pdf }}<a href="{{ . }}" target="_blank" rel="noopener">PDF oficial da edição ↗</a>{{ end }}
     </div>
   </header>
-
+  <div class="prose">
   {{ .Content }}
-
+  </div>
   <p class="ed-voltar"><a href="/diario/">← Todas as edições</a></p>
 </article>
 {{ end }}

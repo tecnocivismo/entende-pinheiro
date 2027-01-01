@@ -12,24 +12,12 @@ n_atos: 8
 description: "Diário Oficial nº 0079 de 22/05/2026 — Executivo: 8 atos."
 ---
 
-<div class="ato-bloco" id="ato-1">
-<span class="tag">AVISO</span>
-<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 012/2026. PROCESSO ADMINISTRATIVO Nº 030/2026.</h3>
-<p class="org">Secretaria Municipal de Educação · 012/2026 · p. 3</p>
-<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 012/2026. PROCESSO ADMINISTRATIVO Nº 030/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Educação, torna público para conhecimento dos interessados, que realizará, no dia 05 de junho de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de preços para futura e eventual contratação de empresa especializada no fornecimento de material permanente visando atender às necessidades das escolas da rede municipal de ensino do Município de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 20 de maio de 2026. José Arlindo Silva Sousa. Secretário Municipal de Educação.</p>
-</div>
-<div class="ato-bloco" id="ato-2">
-<span class="tag">AVISO</span>
-<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 013/2026. PROCESSO ADMINISTRATIVO Nº 010/2026.</h3>
-<p class="org">Secretaria Municipal de Saúde · 013/2026 · p. 3</p>
-<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 013/2026. PROCESSO ADMINISTRATIVO Nº 010/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Saúde, torna público para conhecimento dos interessados, que realizará, no dia 05 de junho de 2026, às 14h00min (Quatorze horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de Preços para eventual e futura aquisição de material permanente, destinado a atender às demandas estruturais, administrativas e assistenciais da Secretaria Municipal de Saúde do Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 20 de maio de 2026. José Eduardo Sarmento Pires de Sá. Secretário Municipal de Saúde.</p>
-</div>
-<div class="ato-bloco" id="ato-3">
-<span class="tag">AVISO</span>
-<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 014/2026. PROCESSO ADMINISTRATIVO Nº 033/2026.</h3>
-<p class="org">Secretaria Municipal de Saúde · 014/2026 · p. 3</p>
-<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 014/2026. PROCESSO ADMINISTRATIVO Nº 033/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Saúde, torna público para conhecimento dos interessados, que realizará, no dia 09 de junho de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de preços para futura e eventual contratação de empresa especializada na prestação de serviços de recarga de cartuchos, toners e refis de tinta, visando atender às necessidades das unidades administrativas do Município de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 20 de maio de 2026. Carlos Alberto Costa da Luz. Secretário Municipal de Administração, Planejamento e Finanças.</p>
-</div>
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>5</b></a>
+<a href="#g-avisos">Avisos e editais <b>3</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">5 atos</span></div>
 <div class="ato-bloco" id="ato-4">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO TEMOR ADITIVO Nº 001/2026 AO CONTRATO Nº 0407006.1/2026</h3>
@@ -60,4 +48,26 @@ description: "Diário Oficial nº 0079 de 22/05/2026 — Executivo: 8 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 001/2026 · p. 4</p>
 <p class="txt">EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 01.01.010/2025. EXTRATO DO TERMO ADITIVO Nº 001/2026. REFERENTE AO CONTRATO Nº 01.01.010/2025. PARTES: MUNICÍPIO DE PINHEIRO/MA, CNPJ: 06.200.745/0001-80, por intermédio da SECRETARIA MUNICIPAL DE ADMINISTRAÇÃO, PLANEJAMENTO E FINANÇAS e a empresa J R BOGEA NETO, inscrita no CNPJ nº 36.633.065/0001-11. OBJETO: Prorrogação do prazo de vigência do Contrato nº 01.01.010/2025, por mais 12 (doze) meses, a contar da assinatura do presente termo aditivo, nos termos dos artigos 106 e 107 da Lei nº 14.133/2021. VALOR: O presente termo aditivo não implica acréscimo de valor, permanecendo inalterado o valor global originalmente contratado. FUNDAMENTO LEGAL: arts. 106 e 107 da Lei Federal nº 14.133/2021. DATA DA ASSINATURA: 04 de março de 2026.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">3 atos</span></div>
+<div class="ato-bloco" id="ato-1">
+<span class="tag">AVISO</span>
+<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 012/2026. PROCESSO ADMINISTRATIVO Nº 030/2026.</h3>
+<p class="org">Secretaria Municipal de Educação · 012/2026 · p. 3</p>
+<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 012/2026. PROCESSO ADMINISTRATIVO Nº 030/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Educação, torna público para conhecimento dos interessados, que realizará, no dia 05 de junho de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de preços para futura e eventual contratação de empresa especializada no fornecimento de material permanente visando atender às necessidades das escolas da rede municipal de ensino do Município de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 20 de maio de 2026. José Arlindo Silva Sousa. Secretário Municipal de Educação.</p>
+</div>
+<div class="ato-bloco" id="ato-2">
+<span class="tag">AVISO</span>
+<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 013/2026. PROCESSO ADMINISTRATIVO Nº 010/2026.</h3>
+<p class="org">Secretaria Municipal de Saúde · 013/2026 · p. 3</p>
+<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 013/2026. PROCESSO ADMINISTRATIVO Nº 010/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Saúde, torna público para conhecimento dos interessados, que realizará, no dia 05 de junho de 2026, às 14h00min (Quatorze horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de Preços para eventual e futura aquisição de material permanente, destinado a atender às demandas estruturais, administrativas e assistenciais da Secretaria Municipal de Saúde do Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 20 de maio de 2026. José Eduardo Sarmento Pires de Sá. Secretário Municipal de Saúde.</p>
+</div>
+<div class="ato-bloco" id="ato-3">
+<span class="tag">AVISO</span>
+<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 014/2026. PROCESSO ADMINISTRATIVO Nº 033/2026.</h3>
+<p class="org">Secretaria Municipal de Saúde · 014/2026 · p. 3</p>
+<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 014/2026. PROCESSO ADMINISTRATIVO Nº 033/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Saúde, torna público para conhecimento dos interessados, que realizará, no dia 09 de junho de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de preços para futura e eventual contratação de empresa especializada na prestação de serviços de recarga de cartuchos, toners e refis de tinta, visando atender às necessidades das unidades administrativas do Município de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 20 de maio de 2026. Carlos Alberto Costa da Luz. Secretário Municipal de Administração, Planejamento e Finanças.</p>
+</div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_d1dbe7b9-4c3e-4696-97c4-c55a8f1fac64.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

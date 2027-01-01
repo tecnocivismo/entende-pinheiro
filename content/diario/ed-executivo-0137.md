@@ -12,6 +12,11 @@ n_atos: 2
 description: "Diário Oficial nº 0137 de 23/09/2026 — Executivo: 2 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-avisos">Avisos e editais <b>2</b></a>
+</nav>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">2 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">AVISO</span>
 <h3>AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 027/2026</h3>
@@ -24,4 +29,5 @@ description: "Diário Oficial nº 0137 de 23/09/2026 — Executivo: 2 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 025/2026 · p. 3</p>
 <p class="txt">AVISO DE SUSPENSÃO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 025/2026. PROCESSO ADMINISTRATIVO nº 041/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que a Licitação em epígrafe que tem como objeto a contratação de empresa especializada no fornecimento de materiais esportivos visando a Implementação e Desenvolvimento do programa TEAtivo de Lazer e Inclusão Social no Município de Pinheiro/MA. Conforme condições, quantidades e exigências estabelecidas neste instrumento, anteriormente marcada para o dia 24 de setembro de 2026, às 09h00min (Nove horas), fica SUSPENSA em razão de adequações no Termo de Referência – Anexo II. Por fim, informamos também, que um novo Edital e seus avisos com data da nova sessão serão republicados na forma preconizada em lei. Pinheiro/MA, 22 de setembro de 2026. Carlos Alberto Costa da Luz. Secretário Municipal de Administração, Planejamento e Finanças.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_c69db50c-dfe2-45df-867c-9e9abdbbc8c2.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

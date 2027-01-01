@@ -1,14 +1,16 @@
 {{ define "main" }}
 <article class="wrap page">
-  <header class="pagehead">
-    <p class="eyebrow">{{ with .Params.tipo_label }}{{ . }} {{ end }}{{ .Params.numero }}</p>
-    <h1>{{ .Title }}</h1>
+  <header class="norm-hero">
+    <p class="eyebrow">Lei e norma · Pinheiro (MA)</p>
+    <h1>{{ with .Params.tipo_label }}{{ . }}{{ with $.Params.numero }} {{ . }}{{ end }}{{ else }}{{ .Title }}{{ end }}</h1>
+    <p class="ementa">{{ .Params.ementa | default .Title }}</p>
     <div class="pmeta">
       {{- with .Params.data }}<span>{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
       {{- with .Params.situacao_label }}<span class="chip ok">{{ . }}</span>{{ end }}
+      {{- with .Params.pdf_url }}<a href="{{ . }}" target="_blank" rel="noopener">PDF oficial ↗</a>{{ end }}
     </div>
   </header>
-  <div class="prose">{{ .Content }}</div>
-  <p class="ed-voltar"><a href="/normas/">← Todas as normas</a></p>
+  {{ if .Content }}<div class="prose">{{ .Content }}</div>{{ end }}
+  <p class="ed-voltar"><a href="/normas/">← Todas as normas</a> · <a href="/normas/tipo/">Por tipo</a> · <a href="/normas/ano/">Por ano</a></p>
 </article>
 {{ end }}

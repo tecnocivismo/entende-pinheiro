@@ -12,6 +12,11 @@ n_atos: 3
 description: "Diário Oficial nº 0056 de 01/04/2026 — Executivo: 3 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-portarias">Portarias <b>3</b></a>
+</nav>
+<section class="ato-grupo" id="g-portarias">
+<div class="grupo-head"><h2>Portarias</h2><span class="gnum">3 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">PORTARIA</span>
 <h3>PORTARIA N.º 002/2025/SEMED/PMP</h3>
@@ -31,4 +36,5 @@ description: "Diário Oficial nº 0056 de 01/04/2026 — Executivo: 3 atos."
 <p class="txt">PORTARIA Nº. 058 DE 1º DE ABRIL DE 2026. DISPÕE SOBRE A CESSÃO DE SERVIDOR (A) PÚBLICO MUNICIPAL E DÁ OUTRAS PROVIDÊNCIAS. O PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, ANDRÉ LEÃO COSTA SILVA, no uso das atribuições legais, que lhe confere os artigos 80 e 83 da Lei Orgânica do Município de Pinheiro. RESOLVE: Art.1º - CEDER, a senhora Ticianne Glayce Alves Frazão, matrícula nº 5313-1, lotada na Secretaria Municipal de Educação, para exercer e desenvolver suas atividades junto a Unidade Regional de Educação de Pinheiro - MA, a partir desta data, conforme o Despacho nº 18/2016 – ASSEJUR/SEMED. Art. 2º - Esta Portaria entrará em vigor na data da sua publicação, revogando-se todas as disposições em contrário. Registre-se, publique-se e cumpra-se. GABINETE DO PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, EM 1º DE ABRIL DE 2026, 169º DA FUNDAÇÃO, 203º DA INDEPENDÊNCIA E 136º DA REPÚBLICA. ANDRÉ LEÃO COSTA SILVA Prefeito Municipal de Pinheiro Registrada e Publicada na Secretaria Municipal de Governo, em 1º de abril de 2026. CARLOS ANTÔNIO RAMALHO FERREIRA Secretário Municipal de Governo</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_86508337-36b5-4caf-ba29-6f75ddee8287.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

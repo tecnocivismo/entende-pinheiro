@@ -12,6 +12,12 @@ n_atos: 11
 description: "Diário Oficial nº 0058 de 07/04/2026 — Executivo: 11 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>10</b></a>
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">10 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 0312402-1/2026</h3>
@@ -72,10 +78,14 @@ description: "Diário Oficial nº 0058 de 07/04/2026 — Executivo: 11 atos."
 <p class="org">Secretaria Municipal de Saúde · 21121927/2026 · p. 4</p>
 <p class="txt">EXTRATO DE CONTRATO Nº 21121927/2026, assinado em 15/01/2026. Objeto: Contratação de empresa para aquisição de material permanente, para atender as necessidades da Secretaria Municipal de Saúde de Pinheiro/MA.. Processo Administrativo nº 122/2025. Modalidade: Pregão Eletrônico nº 19/2025. CONTRATANTE: Secretaria Municipal de Saúde, CNPJ nº 11.782.162/0001-45, CONTRATADO: W L MADEIRA COMERCIO E SERVICOS, CNPJ nº 58.342.962/0001-09. Valor Global: R$ 423.202,94 (quatrocentos e vinte e três mil, duzentos e dois reais e noventa e quatro centavos). Vigência Inicial: 15 de Janeiro de 2026. Vigência Final: 31 de Dezembro de 2026. José Eduardo Sarmento Pires de Sá - Secretário de Saúde. Pinheiro – MA.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-11">
 <span class="tag">ERRATA</span>
 <h3>ERRATA AO EXTRATO DE CONTRATO Nº 031605/2026</h3>
 <p class="org">Prefeitura Municipal de Pinheiro – MA · 031605/2026 · p. 4</p>
 <p class="txt">ERRATA AO EXTRATO DE CONTRATO Nº 031605/2026. ERRATA. A PREFEITURA MUNICIPAL DE PINHEIRO/MA, torna público a retificação na publicação do EXTRATO DE CONTRATO Nº 031605/2026, que veiculou no Diário Oficial Municipal – VOL. 2 - Nº 0052, Pagina 3, Publicada do Dia 26/03/2026. ONDE SE LÊ: “R$ 27.000,00 (vinte e sete mil reais), LEIA-SE: “R$ 27.500,00 (vinte e sete mil e quinhentos reais”.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_df1025b8-2254-4699-9945-4ed0a3849647.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

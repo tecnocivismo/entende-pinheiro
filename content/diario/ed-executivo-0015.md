@@ -12,6 +12,11 @@ n_atos: 5
 description: "Diário Oficial nº 0015 de 22/01/2026 — Executivo: 5 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>5</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">5 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 891146-2/2026</h3>
@@ -42,4 +47,5 @@ description: "Diário Oficial nº 0015 de 22/01/2026 — Executivo: 5 atos."
 <p class="org">Secretaria Municipal de Saúde · 891146-4/2026 · p. 2</p>
 <p class="txt">EXTRATO DE CONTRATO Nº 891146-4/2026 EXTRATO DE CONTRATO Nº 891146-4/2026, assinado em 09/01/2026. Objeto: Contratação de empresa para fornecimento de medicamentos (MEDICAMENTO FARMÁCIA BÁSICA) em geral para atender as necessidades da Secretária de Saúde do Município de Pinheiro – MA. Processo Administrativo nº 46/2025. Modalidade: Pregão Eletrônico nº 11/2025. CONTRATANTE: Secretaria Municipal de Saúde, CNPJ nº 11.782.162/0001-45, CONTRATADO: DROGARIA FARMAIS PALMEIRANDIA LTDA, CNPJ nº 52.329.165/0001-05. Valor Global: R$ 160.988,00 (cento e sessenta mil e novecentos e oitenta e oito reais). Vigência Inicial: 9 de Janeiro de 2026. Vigência Final: 31 de Dezembro de 2026. José Eduardo Sarmento Pires de Sá - Secretário de Saúde. Pinheiro - MA, 22 de Janeiro de 2026.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_b489a084-6a32-4f8d-a39c-3e9484981204.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

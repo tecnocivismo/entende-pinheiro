@@ -12,12 +12,12 @@ n_atos: 13
 description: "Diário Oficial nº 0097 de 09/07/2026 — Executivo: 13 atos."
 ---
 
-<div class="ato-bloco" id="ato-1">
-<span class="tag">AVISO</span>
-<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE DISPENSA ELETRÔNICA Nº 05/2026. PROCESSO ADMINISTRATIVO Nº 058/2026</h3>
-<p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 05/2026 · p. 3</p>
-<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE DISPENSA ELETRÔNICA Nº 05/2026. PROCESSO ADMINISTRATIVO Nº 058/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que realizará, no dia 16 de julho de 2026, às 09h00min (Nove horas), Dispensa Eletrônica, objetivando a Contratação de empresa para fornecimento de itens de assistência humanitária em resposta aos impactos ocasionados em decorrência das fortes chuvas em todo território do município de Pinheiro – MA. A presente Dispensa Eletrônica será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Dispensa Eletrônica e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 08 de julho de 2026. Carlos Alberto Costa da Luz - Secretário Municipal de Administração, Planejamento e Finanças.</p>
-</div>
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>12</b></a>
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">12 atos</span></div>
 <div class="ato-bloco" id="ato-2">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 0108307/2025.</h3>
@@ -90,4 +90,14 @@ description: "Diário Oficial nº 0097 de 09/07/2026 — Executivo: 13 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 04/2026 · p. 5</p>
 <p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO-MA. TERMO DE HOMOLOGAÇÃO. PREGÃO ELETRÔNICO SRP Nº 04/2026. PROCESSO ADMINISTRATIVO Nº 151/2025. Após constatada a regularidade dos atos procedimentais o Secretário Municipal de Administração, Planejamento e Finanças, HOMOLOGA nos termos do Inciso IV do Art. 71 da Lei 14.133/2021, o resultado do procedimento licitatório cujo objeto é o Registro de preços para eventual e futura Contratação de empresa especializada nos serviços de confecção e impressão de material gráfico para atender as necessidades das Secretarias do Município de Pinheiro, em conformidade com o especificado abaixo. ADJUDICATÁRIOS: GREEN SERVICOS LTDA - 64.869.410/0001-56 - VALOR: R$1.167.310,00; F.P.BORGES GRAFICA E EDITORA LTDA - 07.829.743/0001-18 – VALOR: R$606.837,50; R. J. N. MARTINS LTDA - 41.613.985/0001-08 – VALOR: R$957.532,50; - AXUS SOLUCOES LTDA -33.220.541/0001-84 – VALOR: R$1.800.050,00 - J. R. SOARES EMPREENDIMENTOS LTDA - 11.478.743/0001-98 – VALOR: R$1.597.732,50 - SE SERVICOS COMERCIO E INDUSTRIA LTDA -00.721.791/0001-49 – VALOR: R$1.560,00 - Carlos Alberto Costa da Luz, Secretário Municipal de Administração, Planejamento e Finanças. Pinheiro - MA, 01/07/2026.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
+<div class="ato-bloco" id="ato-1">
+<span class="tag">AVISO</span>
+<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE DISPENSA ELETRÔNICA Nº 05/2026. PROCESSO ADMINISTRATIVO Nº 058/2026</h3>
+<p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 05/2026 · p. 3</p>
+<p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE DISPENSA ELETRÔNICA Nº 05/2026. PROCESSO ADMINISTRATIVO Nº 058/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que realizará, no dia 16 de julho de 2026, às 09h00min (Nove horas), Dispensa Eletrônica, objetivando a Contratação de empresa para fornecimento de itens de assistência humanitária em resposta aos impactos ocasionados em decorrência das fortes chuvas em todo território do município de Pinheiro – MA. A presente Dispensa Eletrônica será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Dispensa Eletrônica e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 08 de julho de 2026. Carlos Alberto Costa da Luz - Secretário Municipal de Administração, Planejamento e Finanças.</p>
+</div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_8bb14040-6e84-49f7-b960-438191b69f9f.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

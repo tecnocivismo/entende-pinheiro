@@ -12,6 +12,11 @@ n_atos: 4
 description: "Diário Oficial nº 0075 de 14/05/2026 — Executivo: 4 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-avisos">Avisos e editais <b>4</b></a>
+</nav>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">4 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">AVISO</span>
 <h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE REVOGAÇÃO DA CONCORRÊNCIA ELETRÔNICA Nº 02/2026. PROCESSO ADMINISTRATIVO nº 035/2026</h3>
@@ -36,4 +41,5 @@ description: "Diário Oficial nº 0075 de 14/05/2026 — Executivo: 4 atos."
 <p class="org">Secretaria Municipal de Educação · 02/2026 · p. 3</p>
 <p class="txt">PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE REPUBLICAÇÃO DE LICITAÇÃO. CHAMADA PUBLICA N.º 02/2026. PROCESSO ADMINISTRATIVO Nº 039/2026. A Prefeitura Municipal de Pinheiro - MA, através da Secretaria Municipal de Educação, primando pelo princípio da publicidade e transparência, torna público aos interessados que a data de entrega documentação de habilitação e o projeto de venda que estava prevista até as 17:00 (Dezessete horas) do dia 02 de junho de 2026, na sede da Prefeitura Municipal, e que tem como objetivando o Credenciamento de grupos formais e informais de agricultores familiares, empreendedores familiares rurais ou suas organizações e fornecedores individuais, detentores de DAP física ou jurídica, de abrangência local, interessados para a Aquisição de Gêneros Alimentícios da Agricultura Familiar e de Empreendedor Familiar Rural ou Suas Organizações visando atender as Necessidades da Alimentação Escolar dos Alunos Matriculados na Rede Municipal de Ensino do Município de Pinheiro/MA, encontra-se prevista até as 17:00 (Dezessete horas) do dia 08 de junho de 2026, na sede da Prefeitura Municipal. A Chamada Pública e seus anexos estão à disposição dos interessados por intermédio no Portal da Transparência do Município ou poderá ser solicitado através do e mail cplpinheiro25@gmail.com ou ainda na sede da Prefeitura Municipal de Pinheiro - MA, na sala da Comissão de Contratação onde poderão ser obtidos e consultados gratuitamente mediante apresentação de mídia gravável (pen-drive), de 2ª a 6ª feira, das 8h às 12h, no endereço Praça José Sarney, sem nº, Centro, CEP: 65.200-000. Pinheiro/MA, 14 maio de 2026. José Arlindo Silva Sousa. Secretário Municipal de Educação.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_4fe3c01d-a8d6-4db5-9c2c-e5109b54fcee.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

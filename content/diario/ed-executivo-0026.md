@@ -12,6 +12,11 @@ n_atos: 4
 description: "Diário Oficial nº 0026 de 10/02/2026 — Executivo: 4 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>4</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">4 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO CONTRATO Nº 10804/2026</h3>
@@ -36,4 +41,5 @@ description: "Diário Oficial nº 0026 de 10/02/2026 — Executivo: 4 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 02.01.003/2025 · p. 2</p>
 <p class="txt">EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 02.01.003/2025 INEXIGIBILIDADE Nº 003/2025. Contrato Originário: nº 02.01.003/2025. Termo Aditivo: nº 001/2026. CONTRATANTE: Prefeitura Municipal de Pinheiro/MA, CNPJ nº 06.200.745/0001-80, através da Secretaria Municipal de Administração, Planejamento e Finanças. CONTRATADA: ABAS ADVOGADOS ASSOCIADOS - CNPJ nº 29.073.354/0001-48. OBJETO DO ADITIVO: Prorrogação do prazo de vigência do Contrato nº 02.01.003/2025 por mais 12 (doze) meses. Novo Prazo: 12 (doze) meses, com início em 24/01/2026 e término em 24/01/2027. Valor Total R$ 156.000,00 (cento e cinquenta e seis mil reais), para o período de 12 (doze) meses. Fundamentação Legal: Art. 106 e 107 da Lei nº 14.133, de 2021. Data da Assinatura: 22/01/2026. SIGNATARIOS: Pelo Município: Carlos Alberto Costa da Luz – Secretário Municipal de Administração, Planejamento e finanças. Pela Contratada: Carlos Alberto Maciel Abas - ABAS ADVOGADOS ASSOCIADOS.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_23cd0e5d-f89a-4683-b155-88f39107052e.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

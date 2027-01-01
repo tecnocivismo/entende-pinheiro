@@ -12,18 +12,22 @@ n_atos: 10
 description: "Diário Oficial nº 0041 de 06/03/2026 — Executivo: 10 atos."
 ---
 
-<div class="ato-bloco" id="ato-1">
-<span class="tag">AVISO</span>
-<h3>AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 06/2026</h3>
-<p class="org">Prefeitura Municipal de Pinheiro – MA · 06/2026 · p. 2</p>
-<p class="txt">AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 06/2026 PROCESSO ADMINISTRATIVO nº 02/2026. A Prefeitura Municipal de Pinheiro/MA, torna público para conhecimento dos interessados, que realizará, no dia 20 de março de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando Registro de Preços para futura e eventual contratação de empresa especializada no fornecimento de combustíveis para atender as necessidades das secretarias municipais do Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 05 março de 2026. Carlos Alberto Costa da Luz. Secretário de Administração, Planejamento e Finanças.</p>
-</div>
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-leis">Leis e decretos legislativos <b>1</b></a>
+<a href="#g-contratos">Contratos, extratos e termos <b>8</b></a>
+<a href="#g-avisos">Avisos e editais <b>1</b></a>
+</nav>
+<section class="ato-grupo" id="g-leis">
+<div class="grupo-head"><h2>Leis e decretos legislativos</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-2">
 <span class="tag">LEI</span>
 <h3>LEI Nº. 2.988, DE 05 DE MARÇO DE 2026</h3>
 <p class="org">Gabinete do Prefeito · 2.988 · p. 2</p>
 <p class="txt">LEI Nº. 2.988, DE 05 DE MARÇO DE 2026. ALTERA A REDAÇÃO DA LEI Nº 2.982 DE 23 DE DEZEMBRO DE 2025, QUE AUTORIZA O PODER EXECUTIVO A CONTRATAR OPERAÇÃO DE CRÉDITO, PARA ADEQUAÇÃO ÀS NORMAS DA SECRETARIA DO TESOURO NACIONAL (STN) E DIRETRIZES DAS INSTITUIÇÕES FINANCEIRAS CREDORAS, E DÁ OUTRAS PROVIDÊNCIAS. O PREFEITO MUNICIPAL DE PINHEIRO, CARLOS ANDRÉ COSTA SILVA, FAZ SABER QUE A CÂMARA MUNICIPAL APROVOU E EU SANCIONO A SEGUINTE LEI MUNICIPAL: Art. 1º. O artigo 1º da Lei nº 2.982, de 23 de dezembro de 2025, passa a vigorar com a seguinte redação: “Art. 1º. Fica o Poder Executivo autorizado a contratar operação de crédito junto ao BANCO DO BRASIL S.A, com garantia da União, até o valor de R$ 60.000.000,00 (sessenta milhões de reais), no âmbito do Programa Eficiência Municipal, nos termos da Resolução CMN 4.995, de 24.03.2022, e suas alterações, destinadas a despesas de capital, observada a legislação vigente, em especial as disposições da Lei Complementar nº 101, de 04 de maio de 2000.” Art. 2º. Fica alterada a redação do artigo 2º da Lei nº 2.982/2025, que passa a vigorar com o seguinte texto: “Art. 2º. Fica o Poder Executivo autorizado a vincular, como contragarantia à garantia da União, à operação de crédito de que trata esta lei, em caráter irrevogável e irretratável, a modo “pro solvendo”, as receitas discriminadas no § 4º do art. 167 da Constituição Federal, no que couber, bem como outras garantias admitidas em direito.” Art. 3º. Fica alterada a redação do artigo 3º da Lei nº 2. 982/2025, que passa a vigorar com o seguinte texto: “Art. 3º. Os recursos provenientes da operação de crédito a que se refere esta Lei deverão ser consignados como receita no Orçamento ou em créditos adicionais, nos termos do inc. II, § 1º, art. 32, da Lei Complementar 101/2000. Art. 3º. Fica revogado o artigo 6º da Lei nº 2.982/2025. O artigo 7º da Lei nº 2.982/2025 permanece em vigor. Art. 4º. Esta lei entra em vigor na data de sua publicação. GABINETE DO PREFEITO MUNICIPAL, EM PINHEIRO, ESTADO DO MARANHÃO, EM 05 DE MARÇO DE 2026, 203º DA INDEPENDÊNCIA, 169º DA FUNDAÇÃO E 136º DA REPÚBLICA. CARLOS ANDRÉ COSTA SILVA Prefeito Municipal de Pinheiro Registrada e Publicada na Secretaria Municipal de Governo, em 05 de março de 2026. CARLOS ANTÔNIO RAMALHO FERREIRA Secretário Municipal de Governo</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">8 atos</span></div>
 <div class="ato-bloco" id="ato-3">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 0213909/2026</h3>
@@ -72,4 +76,14 @@ description: "Diário Oficial nº 0041 de 06/03/2026 — Executivo: 10 atos."
 <p class="org">Secretaria Municipal de Educação · 34801-1/2026 · p. 4</p>
 <p class="txt">EXTRATO DE CONTRATO Nº 34801-1/2026 EXTRATO DE CONTRATO Nº 34801-1/2026, assinado em 02/02/2026. Objeto: Contrato é a Contratação de empresa especializada no fornecimento de gêneros alimentícios para o preparo da Merenda Escolar em atendimento as necessidades da Secretaria Municipal de Educação do Município de Pinheiro – MA.. Processo Administrativo nº 48/2025. Modalidade: Pregão Eletrônico nº 01/2025. CONTRATANTE: Secretaria Municipal de Educação, CNPJ nº 31.082.925/0001-52, CONTRATADO: COMERCIAL RIO PERICUMA LTDA, CNPJ nº 39.684.701/0001-22. Valor Global: R$ 647.242,00 (seiscentos e quarenta e sete mil e duzentos e quarenta e dois reais). Vigência Inicial: 2 de Fevereiro de 2026. Vigência Final: 31 de Dezembro de 2026. José Arlindo Silva Sousa - Secretário de Educação. Pinheiro - MA, 6 de Fevereiro de 2026.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">1 ato</span></div>
+<div class="ato-bloco" id="ato-1">
+<span class="tag">AVISO</span>
+<h3>AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 06/2026</h3>
+<p class="org">Prefeitura Municipal de Pinheiro – MA · 06/2026 · p. 2</p>
+<p class="txt">AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 06/2026 PROCESSO ADMINISTRATIVO nº 02/2026. A Prefeitura Municipal de Pinheiro/MA, torna público para conhecimento dos interessados, que realizará, no dia 20 de março de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando Registro de Preços para futura e eventual contratação de empresa especializada no fornecimento de combustíveis para atender as necessidades das secretarias municipais do Município de Pinheiro – MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 05 março de 2026. Carlos Alberto Costa da Luz. Secretário de Administração, Planejamento e Finanças.</p>
+</div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_8677c242-ecd2-40e2-a656-ae402e4d15c9.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

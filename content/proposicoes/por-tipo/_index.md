@@ -1,0 +1,20 @@
+---
+title: "Proposições por tipo e ano"
+layout: "proposicao-indice"
+type: "proposicoes"
+description: "Proposições da Câmara de Pinheiro agrupadas por tipo e ano, com contagem."
+---
+
+<ul class="plain-list">
+<li><a href="/proposicoes/por-tipo/indicacao/"><strong>Indicação</strong></a> — 1520 · <a href="/proposicoes/por-tipo/indicacao-2026/">2026</a> (611) · <a href="/proposicoes/por-tipo/indicacao-2025/">2025</a> (613) · <a href="/proposicoes/por-tipo/indicacao-2024/">2024</a> (221) · <a href="/proposicoes/por-tipo/indicacao-2023/">2023</a> (72) · <a href="/proposicoes/por-tipo/indicacao-2022/">2022</a> (1) · <a href="/proposicoes/por-tipo/indicacao-2002/">2002</a> (2)</li>
+<li><a href="/proposicoes/por-tipo/mocao/"><strong>Moção</strong></a> — 141 · <a href="/proposicoes/por-tipo/mocao-2026/">2026</a> (65) · <a href="/proposicoes/por-tipo/mocao-2025/">2025</a> (42) · <a href="/proposicoes/por-tipo/mocao-2024/">2024</a> (21) · <a href="/proposicoes/por-tipo/mocao-2023/">2023</a> (13)</li>
+<li><a href="/proposicoes/por-tipo/requerimento/"><strong>Requerimento</strong></a> — 52 · <a href="/proposicoes/por-tipo/requerimento-2026/">2026</a> (13) · <a href="/proposicoes/por-tipo/requerimento-2025/">2025</a> (22) · <a href="/proposicoes/por-tipo/requerimento-2024/">2024</a> (11) · <a href="/proposicoes/por-tipo/requerimento-2023/">2023</a> (6)</li>
+<li><a href="/proposicoes/por-tipo/projeto-lei-ordinaria/"><strong>Projeto de Lei Ordinária</strong></a> — 64 · <a href="/proposicoes/por-tipo/projeto-lei-ordinaria-2026/">2026</a> (18) · <a href="/proposicoes/por-tipo/projeto-lei-ordinaria-2025/">2025</a> (23) · <a href="/proposicoes/por-tipo/projeto-lei-ordinaria-2024/">2024</a> (16) · <a href="/proposicoes/por-tipo/projeto-lei-ordinaria-2023/">2023</a> (4) · <a href="/proposicoes/por-tipo/projeto-lei-ordinaria-2022/">2022</a> (1) · <a href="/proposicoes/por-tipo/projeto-lei-ordinaria-2021/">2021</a> (2)</li>
+<li><a href="/proposicoes/por-tipo/projeto-lei-legislativo/"><strong>Projeto de Lei do Legislativo</strong></a> — 87 · <a href="/proposicoes/por-tipo/projeto-lei-legislativo-2026/">2026</a> (20) · <a href="/proposicoes/por-tipo/projeto-lei-legislativo-2025/">2025</a> (42) · <a href="/proposicoes/por-tipo/projeto-lei-legislativo-2024/">2024</a> (18) · <a href="/proposicoes/por-tipo/projeto-lei-legislativo-2023/">2023</a> (6) · <a href="/proposicoes/por-tipo/projeto-lei-legislativo-2021/">2021</a> (1)</li>
+<li><a href="/proposicoes/por-tipo/projeto-decreto-legislativo/"><strong>Projeto de Decreto Legislativo</strong></a> — 55 · <a href="/proposicoes/por-tipo/projeto-decreto-legislativo-2026/">2026</a> (20) · <a href="/proposicoes/por-tipo/projeto-decreto-legislativo-2025/">2025</a> (11) · <a href="/proposicoes/por-tipo/projeto-decreto-legislativo-2024/">2024</a> (15) · <a href="/proposicoes/por-tipo/projeto-decreto-legislativo-2023/">2023</a> (9)</li>
+<li><a href="/proposicoes/por-tipo/projeto-resolucao/"><strong>Projeto de Resolução</strong></a> — 9 · <a href="/proposicoes/por-tipo/projeto-resolucao-2026/">2026</a> (2) · <a href="/proposicoes/por-tipo/projeto-resolucao-2025/">2025</a> (3) · <a href="/proposicoes/por-tipo/projeto-resolucao-2024/">2024</a> (3) · <a href="/proposicoes/por-tipo/projeto-resolucao-2023/">2023</a> (1)</li>
+<li><a href="/proposicoes/por-tipo/emenda-lei-organica/"><strong>Emenda à Lei Orgânica</strong></a> — 1 · <a href="/proposicoes/por-tipo/emenda-lei-organica-2026/">2026</a> (1)</li>
+<li><a href="/proposicoes/por-tipo/emenda-projeto-lei-legislativo/"><strong>Emenda ao Projeto de Lei do Legislativo</strong></a> — 2 · <a href="/proposicoes/por-tipo/emenda-projeto-lei-legislativo-2024/">2024</a> (2)</li>
+<li><a href="/proposicoes/por-tipo/emenda-projeto-lei-ordinaria/"><strong>Emenda ao Projeto de Lei Ordinária</strong></a> — 1 · <a href="/proposicoes/por-tipo/emenda-projeto-lei-ordinaria-2024/">2024</a> (1)</li>
+<li><a href="/proposicoes/por-tipo/prestacao-contas-executivo/"><strong>Prestação de Contas do Executivo</strong></a> — 1 · <a href="/proposicoes/por-tipo/prestacao-contas-executivo-2026/">2026</a> (1)</li>
+</ul>

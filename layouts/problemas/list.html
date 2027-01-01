@@ -5,21 +5,29 @@
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </header>
-  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  {{- $pages := .Pages }}
-  {{- if $pages }}
-  <div class="cards">
-    {{- range $pages }}
-    <article class="card">
-      <span class="date">{{ with .Params.bairro }}{{ . }}{{ end }}</span>
-      <h3>{{ .Title }}</h3>
-      {{- with .Params.descricao }}<p>{{ . | truncate 160 }}</p>{{ end }}
-      {{- with .Params.status }}<span class="chip ab">{{ . }}</span>{{ end }}
-    </article>
+
+  <section class="section" id="relatos" style="border-top:0;padding-top:0">
+    <div class="sec-head">
+      <h2>Relatos dos moradores</h2>
+      <span class="small">{{ len .Pages }} {{ if eq (len .Pages) 1 }}publicado{{ else }}publicados{{ end }}</span>
+    </div>
+    {{- $pages := .Pages }}
+    {{- if $pages }}
+    <div class="cards">
+      {{- range $pages }}
+      <article class="card">
+        <span class="date">{{ with .Params.bairro }}{{ . }}{{ end }}</span>
+        <h3>{{ .Title }}</h3>
+        {{- with .Params.descricao }}<p>{{ . | truncate 160 }}</p>{{ end }}
+        {{- with .Params.status }}<span class="chip ab">{{ . }}</span>{{ end }}
+      </article>
+      {{- end }}
+    </div>
+    {{- else }}
+    <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
     {{- end }}
-  </div>
-  {{- else }}
-  <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
-  {{- end }}
+  </section>
+
+  {{ .Content }}
 </div>
 {{ end }}

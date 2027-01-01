@@ -12,6 +12,11 @@ n_atos: 3
 description: "Diário Oficial nº 0155 de 30/10/2026 — Executivo: 3 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-avisos">Avisos e editais <b>3</b></a>
+</nav>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">3 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">AVISO</span>
 <h3>AVISO DE REPUBLICAÇÃO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 027/2026</h3>
@@ -30,4 +35,5 @@ description: "Diário Oficial nº 0155 de 30/10/2026 — Executivo: 3 atos."
 <p class="org">Secretaria Municipal de Educação · 07/2026 · p. 3</p>
 <p class="txt">AVISO DE CHAMADA PUBLICA N.º 07/2026. PROCESSO ADMINISTRATIVO Nº 078/2026. A Prefeitura Municipal de Pinheiro -MA, através da Secretaria Municipal de Educação, torna público para conhecimento dos interessados que realizará a Chamada Publica objetivando a Aquisição de gêneros alimentícios diretamente da agricultura familiar e do empreendedor familiar rural ou de suas organizações, por meio de chamada pública no âmbito do Programa Nacional de Alimentação Escolar (PNAE), para atendimento das necessidades da alimentação escolar dos alunos matriculados na Rede Municipal de Ensino do Município de Pinheiro/MA. Com fundamentação na Lei n.º 11.947/2009 e Resolução/CD/FNDE nº. 06/2020 e suas alterações na Resolução nº 21/2021e RESOLUÇÃO CD/FNDE Nº 4, DE 26 DE FEVEREIRO DE 2026, aplicando-se subsidiariamente no que couber, a Lei Federal n.º 14.133/2021. A Chamada Pública e seus anexos estão à disposição dos interessados por intermédio no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e mail: cplpinheiro25@gmail.com Pinheiro/MA ou ainda na sede da Prefeitura Municipal de Pinheiro - MA, na sala da Comissão Central de Licitações, localizada na Rua Luís Domingues, n° 1003, s/n°, Centro, Pinheiro – MA, onde poderão ser obtidos e consultados gratuitamente mediante apresentação de mídia gravável (pen-drive), de 2ª a 6ª feira, das 8h às 12h. A documentação de habilitação e o projeto de venda deverão ser entregues até as 09:00 (Nove horas) do dia 03 de dezembro de 2026, no endereço acima. Pinheiro - MA, 30 de outubro de 2026. José Arlindo Silva Sousa. Secretário Municipal de Educação.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_9fec2303-be28-4154-b9c4-5cc543de0993.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

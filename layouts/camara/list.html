@@ -1,7 +1,9 @@
 {{ define "main" }}
-{{- $sessoes := where .Site.RegularPages "Section" "sessoes" }}
-{{- $props := where .Site.RegularPages "Section" "proposicoes" }}
+{{- $sessoes := sort (where .Site.RegularPages "Section" "sessoes") "Params.data" "desc" }}
 {{- $veread := where .Site.RegularPages "Section" "vereadores" }}
+{{- $all := where .Site.RegularPages "Section" "proposicoes" }}
+{{- $props := slice }}
+{{- range $all }}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end }}
 <div class="wrap page">
   <header class="pagehead">
     <p class="eyebrow">Câmara Municipal</p>
@@ -10,24 +12,21 @@
   </header>
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 
-  <div class="cards">
-    <a class="card" href="/sessoes/">
-      <span class="date">Sessões</span>
-      <h3>O que a Câmara decidiu</h3>
-      <p>Pauta, presença e votações de cada sessão, ordinária ou extraordinária.</p>
-      <span class="more">{{ if $sessoes }}{{ len $sessoes }} sessões →{{ else }}Abrir →{{ end }}</span>
+  <div class="tiles">
+    <a class="tile" href="/sessoes/">
+      <b>Sessões</b>
+      <span>{{ len $sessoes }} sessões · pauta, presença e votações</span>
+      <span class="go">Ver sessões →</span>
     </a>
-    <a class="card" href="/proposicoes/">
-      <span class="date">Proposições</span>
-      <h3>Quem propôs cada coisa</h3>
-      <p>Indicações, moções, requerimentos, projetos e emendas, com autoria e tramitação.</p>
-      <span class="more">{{ if $props }}{{ len $props }} proposições →{{ else }}Abrir →{{ end }}</span>
+    <a class="tile" href="/proposicoes/">
+      <b>Proposições</b>
+      <span>{{ len $props }} proposições · autoria e tramitação</span>
+      <span class="go">Ver proposições →</span>
     </a>
-    <a class="card" href="/vereadores/">
-      <span class="date">Vereadores</span>
-      <h3>Perfil de cada vereador</h3>
-      <p>Mandato, partido, presença e como cada um votou.</p>
-      <span class="more">{{ if $veread }}{{ len $veread }} perfis →{{ else }}Abrir →{{ end }}</span>
+    <a class="tile" href="/vereadores/">
+      <b>Vereadores</b>
+      <span>{{ len $veread }} perfis · mandato, presença e votos</span>
+      <span class="go">Ver vereadores →</span>
     </a>
   </div>
 
@@ -38,7 +37,7 @@
     </div>
     {{- if $sessoes }}
     <div class="cards">
-      {{- range first 3 (sort $sessoes "Params.data" "desc") }}
+      {{- range first 6 $sessoes }}
       <a class="card" href="{{ .RelPermalink }}">
         <span class="date">{{ with .Params.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
         <h3>{{ .Title }}</h3>

@@ -12,6 +12,11 @@ n_atos: 14
 description: "Diário Oficial nº 0092 de 02/07/2026 — Executivo: 14 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>14</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">14 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">TERMO DE EXTINÇÃO</span>
 <h3>TERMO DE EXTINÇÃO UNILATERAL DO CONTRATO Nº 0214108/2026. PROCESSO ADMINISTRATIVO Nº: 57/2026</h3>
@@ -96,4 +101,5 @@ description: "Diário Oficial nº 0092 de 02/07/2026 — Executivo: 14 atos."
 <p class="org">Secretaria Municipal de Educação · 02/2026 · p. 20</p>
 <p class="txt">TERMO DE HOMOLOGAÃÃO POR CREDENCIAMENTOS â AGRICULTURA FAMILIAR CHAMADA PÃBLICA NÂº 02/2026 PROCESSO ADMINISTRATIVO NÂº 039/2026 OBJETO: Credenciamento de grupos formais e informais de agricultores familiares, empreendedores familiares rurais ou suas organizaÃ§Ãµes e fornecedores individuais, detentores de DAP fÃ­sica ou jurÃ­dica, de abrangÃªncia local, interessados para a AquisiÃ§Ã£o de GÃªneros AlimentÃ­cios da Agricultura Familiar e de Empreendedor Familiar Rural ou Suas OrganizaÃ§Ãµes visando atender as Necessidades da AlimentaÃ§Ã£o Escolar dos Alunos Matriculados na Rede Municipal de Ensino do MunicÃ­pio de Pinheiro/MA. O SecretÃ¡rio Municipal de EducaÃ§Ã£o do MunicÃ­pio de Pinheiro - MA, no uso de suas atribuiÃ§Ãµes que lhe sÃ£o conferidas por Lei, torna pÃºblica a HOMOLOGAÃÃO conforme ATO DE CREDENCIAMENTO publicado no DiÃ¡rio Oficial do MunicÃ­pio de Pinheiro â MA, no dia 23 de junho de 2026 (https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_0615bc97-607f-43ea-82d2-de565af16acf.pdf), a Chamada PÃºblica NÂ° 02/2026, Processo Administrativo nÂ° 039/2026, nos termos do Art. 17, Inciso VII da Lei Federal n° 14.133/21, cumprindo o estabelecido Lei Federal n° 11.947, de 16 de junho de 2009, com as alteraÃ§Ãµes introduzidas pela Lei nº 15.226, de 30 de setembro de 2025, de 29 de novembro de 2017, a ResoluÃ§Ã£o CD/FNDE Nº 4, de 26 de fevereiro de 2026, e demais normas aplicÃ¡veis, e posteriores alteraÃ§Ãµes. Atenciosamente, Pinheiro/MA, 25 de junho de 2026. ____________________________________________ JosÃ© Arlindo Silva Sousa SecretÃ¡rio Municipal de EducaÃ§Ã£o</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_705a7e3c-92bc-4e20-839e-9b8051b68481.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

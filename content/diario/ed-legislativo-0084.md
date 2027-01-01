@@ -12,6 +12,11 @@ n_atos: 2
 description: "Diário Oficial nº 0084 de 09/06/2026 — Legislativo (Câmara): 2 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-atos">Atos oficiais e outros <b>2</b></a>
+</nav>
+<section class="ato-grupo" id="g-atos">
+<div class="grupo-head"><h2>Atos oficiais e outros</h2><span class="gnum">2 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">DESPACHO</span>
 <h3>DESPACHO – RATIFICAÇÃO DE REGULARIDADE DE INTIMAÇÃO E REFORÇO DE PUBLICIDADE INSTITUCIONAL</h3>
@@ -24,4 +29,5 @@ description: "Diário Oficial nº 0084 de 09/06/2026 — Legislativo (Câmara): 
 <p class="org">Câmara Municipal de Pinheiro · 194/2026 · p. 3</p>
 <p class="txt">OFÍCIO Nº 194/2026 Em, 03 de junho de 2026. A sua Senhoria o Senhor Filadelfo Mendes Neto Ex-prefeito do Município de Pinheiro Pinheiro-MA. Assunto: comunicando sobre julgamento de Prestação de Conta – Processo nº 4883/2017 – TCE. Prezado Senhor, Fica o Sr. FILADELFO MENDES NETO, Ex-prefeito deste Município, já devidamente qualificado nos autos do processo de julgamento das contas de governo do Município de Pinheiro/MA, relativa ao exercício financeiro de 2016, INTIMADO da realização da Sessão Ordinária de julgamento, a ocorrer no dia 10 de junho (quarta feira) de 2026, às 17:00 horas, na sede da Câmara Municipal de Pinheiro/MA. Informa-se que, na referida Sessão, será realizada a apreciação final das contas, ocasião em que será assegurado ao interessado o uso da palavra para manifestação final oral, caso queira, em observância aos princípios do contraditório e da ampla defesa. Adverte-se que o não comparecimento não impedirá a realização do julgamento, prosseguindo-se regularmente o feito. Atenciosamente, Edinildo dos Santos S. Rodrigues Presidente da Câmara</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_28864733-960c-4b40-b72b-23e37bc13516.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

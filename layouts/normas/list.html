@@ -8,9 +8,7 @@
   {{- $pages := .Pages }}
   {{- if $pages }}
   <p class="small" style="margin:0 0 16px">
-    {{ len $pages }} normas · <a href="/normas/ano/" style="color:var(--green-l);font-weight:700">Ver por ano</a> ·
-    <a href="/normas/tipo/" style="color:var(--green-l);font-weight:700">Ver por tipo</a> ·
-    <a href="/busca/" style="color:var(--green-l);font-weight:700">Buscar no texto</a>
+    {{ len $pages }} normas · <a href="/normas/ano/">Por ano</a> · <a href="/normas/tipo/">Por tipo</a> · <a href="/busca/">Buscar no texto</a>
   </p>
   {{- end }}
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}

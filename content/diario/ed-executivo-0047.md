@@ -12,6 +12,11 @@ n_atos: 2
 description: "Diário Oficial nº 0047 de 17/03/2026 — Executivo: 2 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-avisos">Avisos e editais <b>2</b></a>
+</nav>
+<section class="ato-grupo" id="g-avisos">
+<div class="grupo-head"><h2>Avisos e editais</h2><span class="gnum">2 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">AVISO</span>
 <h3>AVISO DE CHAMADA PUBLICA N.º 01/2026. PROCESSO ADMINISTRATIVO Nº 018/2026</h3>
@@ -24,4 +29,5 @@ description: "Diário Oficial nº 0047 de 17/03/2026 — Executivo: 2 atos."
 <p class="org">Secretaria Municipal de Educação · 07/2026 · p. 3</p>
 <p class="txt">AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 07/2026. PROCESSO ADMINISTRATIVO Nº 12/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Educação, torna público para conhecimento dos interessados, que realizará, no dia 31 de março de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de Preços para futura e eventual aquisição de livros didáticos com o objetivo de atender às demandas de recuperação de aprendizagem para os anos iniciais do ensino fundamental, projeto de educação tecnológico e digital com sala interativa para rede municipal de ensino de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 13 de março de 2026. José Arlindo Silva Sousa. Secretário Municipal de Educação.</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_110a8f0d-3497-451d-b28d-296de8f17bf7.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

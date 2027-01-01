@@ -12,6 +12,11 @@ n_atos: 2
 description: "Diário Oficial nº 0086 de 16/06/2026 — Executivo: 2 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>2</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">2 atos</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE TERMO DE APOSTILAMENTO Nº 001/2026</h3>
@@ -24,4 +29,5 @@ description: "Diário Oficial nº 0086 de 16/06/2026 — Executivo: 2 atos."
 <p class="org">Secretaria Municipal de Educação · 3.21/2026 · p. 3</p>
 <p class="txt">EXTRATO DE CONTRATO Nº 3.21/2026 PROCESSO ADMINISTRATIVO Nº 21/2026. INEXIGIBILIDADE Nº 06/2026. CONTRATANTE: Prefeitura Municipal de Pinheiro, CNPJ nº 06.200.745/0001-80, através da Secretaria Municipal de Educação do Município de Pinheiro/MA. CONTRATADA: RICARDO BOGEA PINHO, CPF: ***.338.973-**. OBJETO: A locação de imóvel destinado a instalação do depósito de merenda escolar, visando o armazenamento, e organização e a logística da distribuição de gêneros alimentício (perecíveis e não perecíveis), de interesse da Secretaria Municipal de Educação de Pinheiro/MA.. VALOR DO CONTRATO: R$ 54.000,00 (cinquenta e quatro mil reais). VIGÊNCIA: 02/03/2026 a 02/12/2026. DATA DA ASSINATURA: 02/03/2026. FUNDAMENTAÇÃO LEGAL: Lei nº 14.133/2021 e demais legislações aplicáveis. SIGNATARIOS: José Arlindo Silva Sousa (Contratante) e Ricardo Bogea Pinho (Contratada).</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_028cd4db-d136-404e-9082-218be6d74b03.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

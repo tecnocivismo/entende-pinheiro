@@ -12,24 +12,12 @@ n_atos: 11
 description: "Diário Oficial nº 0032 de 23/02/2026 — Executivo: 11 atos."
 ---
 
-<div class="ato-bloco" id="ato-1">
-<span class="tag">NOTIFICAÇÃO</span>
-<h3>NOTIFICAÇÃO DE DESOCUPAÇÃO – Raimundo Joelton Melo Amorim</h3>
-<p class="org">Secretaria Municipal de Agricultura · p. 2</p>
-<p class="txt">NOTIFICAÇÃO DE DESOCUPAÇÃO – Raimundo Joelton Melo Amorim Pinheiro/MA, 23 de fevereiro de 2026. PARA: Raimundo Joelton Melo Amorim, CPF nº.: 615.557.163-50 REFERENTE À SALA: Box 43. Prezado(a), A Secretaria de Agricultura, na pessoa do Secretário José Pinho, vem por meio desta notificar formalmente que: Considerando que expirou o prazo de locação das salas, fica concedido o prazo de 5 (cinco) dias corridos e improrrogáveis para a desocupação voluntária do imóvel, a partir da data de recebimento desta notificação. O não cumprimento desta notificação no prazo estabelecido ensejará a adoção das medidas administrativas e legais cabíveis. Atenciosamente, José Marques Soares Pinho Secretário de Agricultura Município de Pinheiro/MA.</p>
-</div>
-<div class="ato-bloco" id="ato-2">
-<span class="tag">NOTIFICAÇÃO</span>
-<h3>NOTIFICAÇÃO DE DESOCUPAÇÃO – Jonas Gabriel Nunes</h3>
-<p class="org">Secretaria Municipal de Agricultura · p. 2</p>
-<p class="txt">NOTIFICAÇÃO DE DESOCUPAÇÃO – Jonas Gabriel Nunes Pinheiro/MA, 23 de fevereiro de 2026. PARA: Jonas Gabriel Nunes, CPF nº.: 615.557.163-50 REFERENTE À SALA: Box 42. Prezado(a), A Secretaria de Agricultura, na pessoa do Secretário José Pinho, vem por meio desta notificar formalmente que: Considerando que expirou o prazo de locação das salas, fica concedido o prazo de 5 (cinco) dias corridos e improrrogáveis para a desocupação voluntária do imóvel, a partir da data de recebimento desta notificação. O não cumprimento desta notificação no prazo estabelecido ensejará a adoção das medidas administrativas e legais cabíveis. Atenciosamente, José Marques Soares Pinho Secretário de Agricultura Município de Pinheiro/MA.</p>
-</div>
-<div class="ato-bloco" id="ato-3">
-<span class="tag">NOTIFICAÇÃO</span>
-<h3>NOTIFICAÇÃO DE DESOCUPAÇÃO – Pedro Lucas Amorim Souza</h3>
-<p class="org">Secretaria Municipal de Agricultura · p. 2</p>
-<p class="txt">NOTIFICAÇÃO DE DESOCUPAÇÃO – Pedro Lucas Amorim Souza Pinheiro/MA, 23 de fevereiro 2026. PARA: Pedro Lucas Amorim Souza, CPF nº.: 024.008.813-16 REFERENTE ÀS SALAS: Box 41, 44, 45, 46 e 47. Prezado(a), A Secretaria de Agricultura, na pessoa do Secretário José Pinho, vem por meio desta notificar formalmente que: Considerando que expirou o prazo de locação das salas, fica concedido o prazo de 5 (cinco) dias corridos e improrrogáveis para a desocupação voluntária dos imóveis, a partir da data de recebimento desta notificação. O não cumprimento desta notificação no prazo estabelecido ensejará a adoção das medidas administrativas e legais cabíveis. Atenciosamente, José Marques Soares Pinho Secretário de Agricultura Município de Pinheiro/MA.</p>
-</div>
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-contratos">Contratos, extratos e termos <b>8</b></a>
+<a href="#g-atos">Atos oficiais e outros <b>3</b></a>
+</nav>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">8 atos</span></div>
 <div class="ato-bloco" id="ato-4">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DE CONTRATO Nº 0497013/2026</h3>
@@ -78,4 +66,26 @@ description: "Diário Oficial nº 0032 de 23/02/2026 — Executivo: 11 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 010912/2026 · p. 3</p>
 <p class="txt">EXTRATO DE CONTRATO Nº 010912/2026 EXTRATO DE CONTRATO Nº 010912/2026, assinado em 15/01/2026. Objeto: Contratação de empresa para fornecimento de gás de cozinha GLP (propano butano), para atender as necessidades da Secretaria Municipal de Administração, Planejamento e Finanças do Município de Pinheiro - MA. Processo Administrativo nº 090/2025. Modalidade: Pregão Eletrônico nº 12/2025. CONTRATANTE: Secretaria Municipal de Administração, Planejamento e Finanças, CNPJ nº 06.200.745/0001-80, CONTRATADO: S L DE CASTRO, CNPJ nº 04.601.963/0001-00. Valor Global: R$ 21.345,00 (vinte e um mil e trezentos e quarenta e cinco reais). Vigência Inicial: 15 de Janeiro de 2026. Vigência Final: 31 de Dezembro de 2026. Carlos Alberto Costa da Luz -Secretário de Administração, Planejamento e Finanças. Pinheiro - MA, 19 de Fevereiro de 2026.</p>
 </div>
+</section>
+<section class="ato-grupo" id="g-atos">
+<div class="grupo-head"><h2>Atos oficiais e outros</h2><span class="gnum">3 atos</span></div>
+<div class="ato-bloco" id="ato-1">
+<span class="tag">NOTIFICAÇÃO</span>
+<h3>NOTIFICAÇÃO DE DESOCUPAÇÃO – Raimundo Joelton Melo Amorim</h3>
+<p class="org">Secretaria Municipal de Agricultura · p. 2</p>
+<p class="txt">NOTIFICAÇÃO DE DESOCUPAÇÃO – Raimundo Joelton Melo Amorim Pinheiro/MA, 23 de fevereiro de 2026. PARA: Raimundo Joelton Melo Amorim, CPF nº.: 615.557.163-50 REFERENTE À SALA: Box 43. Prezado(a), A Secretaria de Agricultura, na pessoa do Secretário José Pinho, vem por meio desta notificar formalmente que: Considerando que expirou o prazo de locação das salas, fica concedido o prazo de 5 (cinco) dias corridos e improrrogáveis para a desocupação voluntária do imóvel, a partir da data de recebimento desta notificação. O não cumprimento desta notificação no prazo estabelecido ensejará a adoção das medidas administrativas e legais cabíveis. Atenciosamente, José Marques Soares Pinho Secretário de Agricultura Município de Pinheiro/MA.</p>
+</div>
+<div class="ato-bloco" id="ato-2">
+<span class="tag">NOTIFICAÇÃO</span>
+<h3>NOTIFICAÇÃO DE DESOCUPAÇÃO – Jonas Gabriel Nunes</h3>
+<p class="org">Secretaria Municipal de Agricultura · p. 2</p>
+<p class="txt">NOTIFICAÇÃO DE DESOCUPAÇÃO – Jonas Gabriel Nunes Pinheiro/MA, 23 de fevereiro de 2026. PARA: Jonas Gabriel Nunes, CPF nº.: 615.557.163-50 REFERENTE À SALA: Box 42. Prezado(a), A Secretaria de Agricultura, na pessoa do Secretário José Pinho, vem por meio desta notificar formalmente que: Considerando que expirou o prazo de locação das salas, fica concedido o prazo de 5 (cinco) dias corridos e improrrogáveis para a desocupação voluntária do imóvel, a partir da data de recebimento desta notificação. O não cumprimento desta notificação no prazo estabelecido ensejará a adoção das medidas administrativas e legais cabíveis. Atenciosamente, José Marques Soares Pinho Secretário de Agricultura Município de Pinheiro/MA.</p>
+</div>
+<div class="ato-bloco" id="ato-3">
+<span class="tag">NOTIFICAÇÃO</span>
+<h3>NOTIFICAÇÃO DE DESOCUPAÇÃO – Pedro Lucas Amorim Souza</h3>
+<p class="org">Secretaria Municipal de Agricultura · p. 2</p>
+<p class="txt">NOTIFICAÇÃO DE DESOCUPAÇÃO – Pedro Lucas Amorim Souza Pinheiro/MA, 23 de fevereiro 2026. PARA: Pedro Lucas Amorim Souza, CPF nº.: 024.008.813-16 REFERENTE ÀS SALAS: Box 41, 44, 45, 46 e 47. Prezado(a), A Secretaria de Agricultura, na pessoa do Secretário José Pinho, vem por meio desta notificar formalmente que: Considerando que expirou o prazo de locação das salas, fica concedido o prazo de 5 (cinco) dias corridos e improrrogáveis para a desocupação voluntária dos imóveis, a partir da data de recebimento desta notificação. O não cumprimento desta notificação no prazo estabelecido ensejará a adoção das medidas administrativas e legais cabíveis. Atenciosamente, José Marques Soares Pinho Secretário de Agricultura Município de Pinheiro/MA.</p>
+</div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_be4b404f-3eeb-4678-b823-07e39a22f02a.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

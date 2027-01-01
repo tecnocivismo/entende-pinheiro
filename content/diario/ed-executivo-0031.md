@@ -12,6 +12,12 @@ n_atos: 5
 description: "Diário Oficial nº 0031 de 20/02/2026 — Executivo: 5 atos."
 ---
 
+<nav class="diario-toc" aria-label="Nesta edição">
+<a href="#g-portarias">Portarias <b>1</b></a>
+<a href="#g-contratos">Contratos, extratos e termos <b>4</b></a>
+</nav>
+<section class="ato-grupo" id="g-portarias">
+<div class="grupo-head"><h2>Portarias</h2><span class="gnum">1 ato</span></div>
 <div class="ato-bloco" id="ato-1">
 <span class="tag">PORTARIA</span>
 <h3>PORTARIA Nº 045/2026, DE 12 DE FEVEREIRO DE 2026</h3>
@@ -19,6 +25,9 @@ description: "Diário Oficial nº 0031 de 20/02/2026 — Executivo: 5 atos."
 <p class="txt">PORTARIA Nº 045/2026, DE 12 DE FEVEREIRO DE 2026 DISPÕE SOBRE A EXONERAÇÃO DE SERVIDOR PÚBLICO EFETIVO E DÁ OUTRAS PROVIDÊNCIAS. O PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHÃO, CARLOS ANDRÉ COSTA SILVA, no uso das atribuições legais, que lhe confere os artigos 80 e 83 da Lei Orgânica do Município de Pinheiro. RESOLVE: Art. 1º - EXONERAR, a pedido do próprio servidor, o Sr. DARLAN EULES COSTA MORAES, matrícula 293, do cargo/função de AGENTE ADMINISTRATIVO, lotado na Secretaria Municipal de Saúde do Município de Pinheiro, Estado do Maranhao, a partir desta data. Art. 2º - Esta Portaria entrará em vigor na data da sua publicação, revogando-se todas as disposições em contrário. Registre-se, Publique-se e Cumpra-se. GABINETE DO PREFEITO MUNICIPAL DE PINHEIRO, ESTADO DO MARANHAO, EM 12 DE FEVEREIRO DE 2026. CARLOS ANDRÉ COSTA SILVA PREFEITO MUNICIPAL DE PINHEIRO – MA CARLOS ANTÔNIO RAMALHO FERREIRA SECRETÁRIO MUNICIPAL DE GOVERNO REGISTRADA E PUBLICADA NA SECRETARIA MUNICIPAL DE GOVERNO EM 12 DE FEVEREIRO DE 2026.</p>
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
+</section>
+<section class="ato-grupo" id="g-contratos">
+<div class="grupo-head"><h2>Contratos, extratos e termos</h2><span class="gnum">4 atos</span></div>
 <div class="ato-bloco" id="ato-2">
 <span class="tag">EXTRATO</span>
 <h3>EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 0412420-1/2026</h3>
@@ -43,4 +52,5 @@ description: "Diário Oficial nº 0031 de 20/02/2026 — Executivo: 5 atos."
 <p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 0112420-1/2026 · p. 3</p>
 <p class="txt">EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 0112420-1/2026 TERMO DE ADITIVO: nº 001/2026. CONTRATO Nº 0112420-1/2026. Pregão Eletrônico nº 20/2025, Processo Administrativo nº 124/2025. CONTRATANTE: Prefeitura Municipal de Pinheiro/MA, CNPJ Nº 06.200.745/0001-80, através da Secretaria Municipal de Administração, Planejamento e Finanças. CONTRATADA: DSF DISTRIBUIDORA E SERVIÇOS LTDA, CNPJ nº 19.236.153/0001-60, com sede na RUA SENADOR CLODOMIR CARDOSO, 2273, SALA 01 – CANGALHEIRO, CAXIAS – MA, CEP 65.606-530. OBJETO: Acréscimo dos quantitativos de material de expediente, bem como do valor contratual, destinados a atender às necessidades da Secretaria Municipal de Administração, Planejamento e Finanças do Município de Pinheiro – MA. VALOR DO ACRECIMO: R$ 61.952,65 (sessenta e um mil, novecentos e cinquenta e dois reais e sessenta e cinco centavos). VALOR CONTRATUAL ATUALIZADO: R$ 311.926,73 (trezentos e onze mil, novecentos e vinte e seis reais e setenta e três centavos). FUNDAMENTO LEGAL: Art. 124, inciso I, alínea b, e art. 125, da Lei Federal nº 14.133/2021. DATA DE ASSINATURA: 06/02/2026. SIGNATARIOS: Carlos Alberto Costa da Luz – Secretário Municipal de Administração, Planejamento e Finanças (Contratante) e Adriano Bezerra Moura - DSF DISTRIBUIDORA E SERVIÇOS LTDA (contratada).</p>
 </div>
+</section>
 <p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_00d45633-305c-4bae-b949-7225b1c2ad8c.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

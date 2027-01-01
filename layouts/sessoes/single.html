@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $np := .Params.n_presentes | default 0 | int -}}
+{{- $npa := .Params.n_pauta | default 0 | int -}}
+{{- $nv := .Params.n_votacoes | default 0 | int -}}
+<article class="wrap page">
+  <header class="sess-hero">
+    <p class="eyebrow">Câmara Municipal · Sessão {{ with .Params.tipo }}{{ . }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    <div class="pmeta">
+      {{- with .Params.data_fmt }}<span>{{ . }}</span>{{ end }}
+      {{- with .Params.hora }}<span>Início {{ . }}</span>{{ end }}
+      {{- with .Params.local }}<span>{{ . }}</span>{{ end }}
+      {{- with .Params.resultados }}<span>{{ . }}</span>{{ end }}
+    </div>
+    <div class="stats-strip" style="margin-bottom:0">
+      <div class="stat"><span class="n">{{ $np }}</span><span class="l">presentes</span></div>
+      <div class="stat"><span class="n">{{ $npa }}</span><span class="l">matérias na pauta</span></div>
+      <div class="stat"><span class="n">{{ $nv }}</span><span class="l">votações</span></div>
+    </div>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  <p class="ed-voltar"><a href="/sessoes/">← Todas as sessões</a> · <a href="/vereadores/">Vereadores</a> · <a href="/proposicoes/">Proposições</a></p>
+</article>
+{{ end }}
