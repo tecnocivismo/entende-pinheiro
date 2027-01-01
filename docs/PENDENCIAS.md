@@ -46,6 +46,7 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 
 ## Dados a levar para o banco
 
+- **Pérolas da Câmara (uso interno)**: coleção `perolas` no PocketBase (data), fora do site público — pauta de conteúdo com estranhezas e achados conferidos da base. Campos: `titulo`, `descricao`, `categoria`, `fonte`, `link`, `data_achado` e `status` (novo, usado em conteúdo, descartado), com as mesmas regras de acesso das demais coleções (`social_users`). Criada em 01/01/2027 com 8 achados conferidos; se um dia for ao banco público, é só levar ao D1.
 - **Classificação política dos vereadores**: o site ainda não guarda a posição política de cada vereador. Por enquanto, só Rodrigo Brasil está como oposição; criar um campo ou tabela editável pelo Sivaldo (por exemplo `vereador.posicao_politica` ou uma tabela `vereador_posicao`) para ele manter a classificação direto no banco, sem mexer em código.
 - **Bastante coisa ainda vai para o banco**: hoje muitos dados estão em `data/*.json` e em páginas geradas no repositório (vereadores, Diário da Câmara, emendas, TCE, indicadores, contratos etc.). A ideia é levá-los para o D1 `pinheiro-dados` depois, quando o teto diário de leitura permitir, deixando o banco como fonte única e o repositório só com o gerador e o layout.
 
