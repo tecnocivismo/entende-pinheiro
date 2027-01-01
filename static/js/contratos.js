@@ -33,7 +33,7 @@
     vista = v === "contratos" ? "contratos" : "fornecedores";
     chips.forEach(function (c) {
       c.setAttribute("aria-pressed", c.getAttribute("data-vista") === vista ? "true" : "false");
-      c.style.borderColor = c.getAttribute("data-vista") === vista ? "rgba(143,211,173,.55)" : "";
+      c.style.borderColor = c.getAttribute("data-vista") === vista ? "rgba(30,77,51,.55)" : "";
       c.style.color = c.getAttribute("data-vista") === vista ? "var(--text)" : "";
     });
   }

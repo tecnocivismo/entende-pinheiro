@@ -1,3 +1,8 @@
+-- REMOVIDO em 01/01/2027: o relato de problemas pelo site foi retirado (a tabela
+-- mapa_problemas foi apagada do D1 pinheiro-dados). Mantido só como histórico;
+-- NÃO aplicar. A página /prefeitos/acoes/ mostra as ações da Prefeitura que
+-- estavam em data/mapa_acoes.json.
+--
 -- Relato de problemas pelo site (aplicado no D1 pinheiro-dados).
 -- A tabela mapa_problemas ganha: status "a revisar" para envios do formulário,
 -- nome e foto opcionais, hash do IP para limite de envios e origem.

@@ -14,7 +14,8 @@
       {{ partial "retrato.html" (dict "page" .) }}
       <span class="vinfo">
         <span class="vname">{{ .Title }}</span>
-        <span class="vsub">{{ with .Params.partido }}{{ . }} · {{ end }}{{ .Params.n_proposicoes | default 0 }} {{ if eq (.Params.n_proposicoes | default 0 | int) 1 }}proposição{{ else }}proposições{{ end }} · {{ .Params.presencas | default 0 }} {{ if eq (.Params.presencas | default 0 | int) 1 }}presença{{ else }}presenças{{ end }}</span>
+        {{- with .Params.partido }}<span class="vsub"><span class="chip neutro">{{ . }}</span></span>{{ end }}
+        <span class="vmeta"><span><b>{{ .Params.n_proposicoes | default 0 }}</b> {{ if eq (.Params.n_proposicoes | default 0 | int) 1 }}proposição{{ else }}proposições{{ end }}</span><span><b>{{ .Params.pct_presenca | default 0 }}%</b> presença</span></span>
       </span>
     </a>
     {{- end }}

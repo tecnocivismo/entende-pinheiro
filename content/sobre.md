@@ -3,7 +3,7 @@ title: "Sobre"
 description: "O propósito do Entende Pinheiro, os princípios do tecnocivismo e o aviso de que o site é independente e não é órgão oficial."
 ---
 
-O **Entende Pinheiro** reúne e explica, em linguagem simples, o que a Câmara Municipal, a Prefeitura e o Diário Oficial de Pinheiro (MA) publicam: leis e normas, sessões e votações, atos do Executivo e os problemas apontados pelo povo. Cada página aponta a fonte.
+O **Entende Pinheiro** reúne e explica, em linguagem simples, o que a Câmara Municipal, a Prefeitura e o Diário Oficial de Pinheiro (MA) publicam: leis e normas, sessões e votações, atos do Executivo e as ações e anúncios da Prefeitura. Cada página aponta a fonte.
 
 **Site independente: não é órgão oficial** da Prefeitura, da Câmara Municipal nem do Diário Oficial. O texto de lei e os atos públicos são reproduzidos com a fonte citada (Lei 9.610/1998, art. 8º, I); antes de citar, confira sempre a publicação oficial.
 

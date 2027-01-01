@@ -15,17 +15,8 @@
   {{- if $pages }}
   <div class="cards">
     {{- range partial "normas-ordenadas.html" . }}
-    {{- $n := .p }}
-    <a class="card norm" href="{{ $n.RelPermalink }}">
-      <div class="top">
-        <span class="tipo">{{ partial "nome-norma.html" $n }}</span>
-        {{- with $n.Params.situacao_label }}<span class="chip ok">{{ . }}</span>{{ end }}
-        {{- with $n.Params.data }}<span class="when">{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
-      </div>
-      <p class="ementa">{{ partial "ementa-norma.html" $n | truncate 160 }}</p>
-      <span class="more">Ler a norma →</span>
-    </a>
-    {{- end }}
+      {{ partial "norma-card.html" .p }}
+      {{- end }}
   </div>
   {{- else }}
   <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>

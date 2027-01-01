@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- $acoes := sort .Site.Data.mapa_acoes "data" "desc" -}}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Prefeitura Municipal · Pinheiro (MA)</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <p class="small" style="margin:0 0 18px;max-width:78ch">A maioria vem do site pessoal do prefeito: é o que ele comunica, não confirmação de que a obra foi feita. Cada cartão diz o que a própria publicação afirma.</p>
+  {{- if $acoes }}
+  <div class="acoes-list">
+    {{- range $acoes }}
+    {{- $a := . }}
+    <article class="acao">
+      <div class="achead">
+        <span class="acsit {{ $a.status | default "anunciada" }}">{{ $a.status | default "anunciada" }}</span>
+        <span class="acdata">{{ with $a.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
+        <span class="small">{{ with $a.tipo }}{{ . }}{{ end }}{{ with $a.esfera }} · {{ . }}{{ end }}</span>
+      </div>
+      <h3>{{ $a.titulo }}</h3>
+      <p>{{ $a.fato }}</p>
+      {{- with $a.fonte_url }}<p class="acfonte">Fonte: <a href="{{ . }}" target="_blank" rel="noopener">{{ with $a.fonte_nome }}{{ . }}{{ else }}link{{ end }}</a></p>{{ end }}
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="vazio"><p><b>Nenhuma ação registrada ainda.</b></p></div>
+  {{- end }}
+  {{- with .Content }}<div class="prose" style="margin-top:22px">{{ . }}</div>{{ end }}
+  <p class="ed-voltar"><a href="/prefeitos/">← Todos os prefeitos</a> · <a href="/diario/">Diário Oficial</a> · <a href="/transparencia/">Portal da Transparência</a></p>
+</div>
+{{ end }}

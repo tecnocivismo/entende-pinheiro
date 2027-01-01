@@ -34,7 +34,7 @@
     <p id="newsletter-status" class="nstatus" role="status" aria-live="polite"></p>
   </div>
 
-  <p style="margin:22px 0 0;font-size:14px;color:var(--muted)">Para conferir o que já foi decidido, veja as <a href="/sessoes/" style="color:var(--green-l)">sessões</a> e as <a href="/normas/" style="color:var(--green-l)">leis</a> no site.</p>
+  <p style="margin:22px 0 0;font-size:14px;color:var(--muted)">Para conferir o que já foi decidido, veja as <a href="/sessoes/" style="color:var(--accent)">sessões</a> e as <a href="/normas/" style="color:var(--accent)">leis</a> no site.</p>
 </div>
 
 <script>
@@ -45,7 +45,7 @@
   var button = form.querySelector('button[type="submit"]');
   function show(text, ok) {
     status.textContent = text;
-    status.style.color = ok ? '#8FD3AD' : '#E08C77';
+    status.style.color = ok ? '#1F6B45' : '#9C3F2A';
   }
   form.addEventListener('submit', function (event) {
     event.preventDefault();

@@ -7,7 +7,7 @@ disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 [params]
-description = "Leis, Câmara, Diário Oficial e problemas do povo de Pinheiro (MA), em linguagem simples. Site independente: não é órgão oficial."
+description = "Leis, Câmara, Diário Oficial e Prefeitura de Pinheiro (MA), em linguagem simples. Site independente: não é órgão oficial."
 
 [markup]
   [markup.goldmark]
