@@ -17,7 +17,7 @@ description: "João Luciano Silva Soares (Luciano Genésio), prefeito de Pinheir
 <div class="plist" style="--cols:110px 100px 180px minmax(0,1fr)">
 <div class="plist-head"><span>Eleição</span><span>Partido</span><span>Votos</span><span>Vice e resultado</span></div>
 <div class="plist-row"><div>02/10/2016</div><div>PP</div><div>19.354 · 46,01% dos válidos</div><div>Prof. Stelio · eleito (2º Filuca, PMDB, 15.707)</div></div>
-<div class="plist-row"><div>15/11/2020</div><div>PP</div><div>24.236 · 56,81% dos válidos</div><div>Ana Paula Lobato (PDT) · reeleito (2º Dr. Leonardo Sá, PL, 8.631)</div></div>
+<div class="plist-row"><div>15/11/2020</div><div>PP</div><div>24.236 votos</div><div>Ana Paula Lobato (PDT) · reeleito (2º Dr. Leonardo Sá, PL, 8.631)</div></div>
 </div>
 <p class="small">Fontes: resultado de 2016 do TSE (via <a href="https://hubpolitico.com.br/eleicoes/2016/apuracao/ma/pinheiro">hubpolitico.com.br</a>); resultado de 2020 (<a href="https://g1.globo.com/ma/maranhao/eleicoes/2020/resultado-das-apuracoes/pinheiro.ghtml">G1</a>) e posse em 01/01/2021 (<a href="https://g1.globo.com/ma/maranhao/noticia/2021/01/01/prefeito-e-vereadores-de-pinheiro-tomam-posse-veja-lista-de-eleitos.ghtml">G1</a>).</p>
 
