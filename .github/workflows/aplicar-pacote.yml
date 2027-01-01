@@ -23,6 +23,8 @@ jobs:
         run: |
           curl -fsSL -o /tmp/pacote.tar.gz "$ASSET"
           tar xzf /tmp/pacote.tar.gz -C .
+      - name: Trocar textos de link de PDF por ícone
+        run: python3 scripts/links_pdf_icone.py content
       - name: Apagar antigos, commitar e empurrar
         run: |
           if [ -f apagar.txt ]; then
