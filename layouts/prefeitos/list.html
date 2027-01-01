@@ -1,7 +1,6 @@
 {{ define "main" }}
 <div class="wrap page">
   <header class="pagehead">
-    {{ partial "banner.html" "executivo" }}
     {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -18,7 +17,6 @@
         <b class="pfnome">{{ .Title }}</b>
         {{- with .Params.resumo }}<span class="pfresumo">{{ . }}</span>{{ end }}
         {{- with .Params.partido }}<span class="pfmeta"><span class="chip neutro">{{ . }}</span></span>{{ end }}
-        <span class="more">Ver perfil →</span>
       </span>
     </a>
     {{- end }}

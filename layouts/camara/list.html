@@ -9,7 +9,6 @@
 {{- $estrutura := .Site.Data.camara_estrutura }}
 <div class="wrap page">
   <header class="pagehead">
-    {{ partial "banner.html" "legislativo" }}
     <p class="eyebrow">Câmara Municipal</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -21,25 +20,21 @@
       <span class="gcapa">{{ partial "icone.html" "sessoes" }}<b class="gnum">{{ len $sessoes }}</b></span>
       <b class="gtit">Sessões</b>
       <span class="gsub">pauta, presença e votações</span>
-      <span class="go">Ver sessões →</span>
     </a>
     <a class="gcard" href="/proposicoes/">
       <span class="gcapa">{{ partial "icone.html" "proposicoes" }}<b class="gnum">{{ len $props }}</b></span>
       <b class="gtit">Proposições</b>
       <span class="gsub">indicações, moções, projetos</span>
-      <span class="go">Ver proposições →</span>
     </a>
     <a class="gcard" href="/vereadores/">
       <span class="gcapa">{{ partial "icone.html" "vereadores" }}<b class="gnum">{{ len $veread }}</b></span>
       <b class="gtit">Vereadores</b>
       <span class="gsub">mandato, presença e votos</span>
-      <span class="go">Ver vereadores →</span>
     </a>
     <a class="gcard" href="#comissoes">
       <span class="gcapa">{{ partial "icone.html" "comissoes" }}<b class="gnum">{{ len $estrutura.comissoes }}</b></span>
       <b class="gtit">Comissões</b>
       <span class="gsub">permanentes, com composição atual</span>
-      <span class="go">Ver abaixo ↓</span>
     </a>
   </div>
 
@@ -49,9 +44,9 @@
       <a class="see" href="/sessoes/">Ver todas →</a>
     </div>
     {{- if $sessoes }}
-    <div class="cards">
-      {{- range first 6 $sessoes }}
-      {{ partial "sessao-card.html" . }}
+    <div class="galeria">
+      {{- range first 4 $sessoes }}
+      {{ partial "sessao-tile.html" . }}
       {{- end }}
     </div>
     {{- end }}
@@ -73,7 +68,6 @@
         <span class="cargo">{{ .cargo }}</span>
         <h3>{{ .nome }}</h3>
         <span class="partido">{{ with .partido }}{{ . }}{{ else }}Sem partido informado{{ end }}</span>
-        <span class="more">Ver perfil →</span>
       </a>
       {{- end }}
     </div>

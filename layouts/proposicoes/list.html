@@ -4,7 +4,6 @@
 {{- range $all -}}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end -}}
 <div class="wrap page">
   <header class="pagehead">
-    {{ partial "banner.html" "legislativo" }}
     <p class="eyebrow">Câmara Municipal</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -15,17 +14,17 @@
     <h2>Por tipo</h2>
     <span class="small">{{ len $props }} proposições no acervo</span>
   </div>
-  <div class="tiles">
+  <div class="galeria">
     {{- range slice "indicacao" "mocao" "requerimento" "projeto_lei_ordinaria" "projeto_lei_legislativo" "projeto_decreto_legislativo" "projeto_resolucao" "emenda_lei_organica" "emenda_projeto_lei_legislativo" "emenda_projeto_lei_ordinaria" "prestacao_contas_executivo" }}
       {{- $t := . -}}
       {{- $slug := replace $t "_" "-" -}}
       {{- $itens := where $props "Params.tipo_prop" $slug -}}
       {{- if $itens }}
         {{- $label := (index $itens 0).Params.tipo_label -}}
-  <a class="tile tstat" href="/proposicoes/por-tipo/{{ $slug }}/">
-    <b class="tn">{{ len $itens }}</b>
-    <b>{{ $label }}</b>
-    <span class="go">Ver por ano →</span>
+  <a class="gcard" href="/proposicoes/por-tipo/{{ $slug }}/">
+    <span class="gcapa">{{ partial "icone.html" $slug }}<b class="gnum">{{ len $itens }}</b></span>
+    <b class="gtit">{{ $label }}</b>
+    <span class="gsub">por ano</span>
   </a>
       {{- end }}
     {{- end }}
@@ -40,7 +39,7 @@
       {{- range first 24 (sort $props "Params.ordem" "desc") }}
       <a class="pcard" href="{{ .RelPermalink }}">
         <span class="pcapa">
-          <span class="ptipo">{{ .Params.tipo_label }}</span>
+          <span class="ptipo">{{ partial "icone.html" .Params.tipo_prop }} {{ .Params.tipo_label }}</span>
           <b class="pid">{{ .Params.identificacao }}</b>
         </span>
         <p>{{ .Params.ementa | truncate 150 }}</p>

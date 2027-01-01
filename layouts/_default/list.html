@@ -24,7 +24,6 @@
       {{- else }}
       {{- with .Params.ementa }}<p>{{ . | truncate 160 }}</p>{{ else }}{{ with .Summary }}<p>{{ . | plainify | truncate 160 }}</p>{{ end }}{{ end }}
       {{- end }}
-      <span class="more">Abrir →</span>
     </a>
     {{- end }}
   </div>

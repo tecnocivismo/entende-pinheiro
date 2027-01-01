@@ -5,7 +5,7 @@
 {{- $corpo = replace $corpo "<dd>Executivo Municipal</dd>" (printf "<dd>%s</dd>" $aut) -}}
 <article class="wrap page">
   <header class="prop-hero">
-    <p class="idline">{{ with .Params.tipo_label }}{{ . }}{{ end }}{{ with .Params.ano }} · {{ . }}{{ end }}</p>
+    <p class="idline">{{ with .Params.tipo_prop }}{{ partial "icone.html" . }}{{ end }} {{ with .Params.tipo_label }}{{ . }}{{ end }}{{ with .Params.ano }} · {{ . }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     <p class="ementa">{{ .Params.ementa }}</p>
     <div class="chips">

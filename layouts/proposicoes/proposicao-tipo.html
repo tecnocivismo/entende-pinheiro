@@ -12,12 +12,12 @@
   {{- if not $itens }}
   {{- $itens = where $props "Params.tipo_prop" (replace .Params.tipo_slug "-" "_") -}}
   {{- end }}
-  <div class="tiles">
+  <div class="galeria">
     {{- range sort ($itens.GroupByParam "ano") "Key" "desc" }}
-    <a class="tile" href="/proposicoes/por-tipo/{{ $.Params.tipo_slug }}-{{ .Key }}/">
-      <b>{{ .Key }}</b>
-      <span>{{ len .Pages }} {{ if eq (len .Pages) 1 }}proposição{{ else }}proposições{{ end }}</span>
-      <span class="go">Ver lista →</span>
+    <a class="gcard" href="/proposicoes/por-tipo/{{ $.Params.tipo_slug }}-{{ .Key }}/">
+      <span class="gcapa">{{ partial "icone.html" "sessoes" }}<b class="gnum">{{ .Key }}</b></span>
+      <b class="gtit">{{ len .Pages }} {{ if eq (len .Pages) 1 }}proposição{{ else }}proposições{{ end }}</b>
+      <span class="gsub">ano {{ .Key }}</span>
     </a>
     {{- end }}
   </div>

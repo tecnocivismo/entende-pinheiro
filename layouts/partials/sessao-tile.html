@@ -1,0 +1,9 @@
+{{- $d := printf "%v" (.Params.data | default "") -}}
+{{- $np := .Params.n_presentes | default 0 | int -}}
+{{- $npa := .Params.n_pauta | default 0 | int -}}
+{{- $nv := .Params.n_votacoes | default 0 | int -}}
+<a class="gcard" href="{{ .RelPermalink }}">
+  <span class="gcapa">{{ partial "icone.html" "sessoes" }}<span class="gcal-num"><b class="gnum">{{ if ge (len $d) 10 }}{{ substr $d 8 2 }}{{ else }}—{{ end }}</b><span class="gmon">{{ if ge (len $d) 10 }}{{ substr $d 5 2 }}/{{ substr $d 0 4 }}{{ else }}{{ $d }}{{ end }}</span></span></span>
+  <b class="gtit">{{ .Title }}</b>
+  <span class="gsub">{{ with .Params.tipo }}{{ . }} · {{ end }}{{ $np }} {{ if eq $np 1 }}presente{{ else }}presentes{{ end }} · {{ $npa }} {{ if eq $npa 1 }}matéria{{ else }}matérias{{ end }} · {{ $nv }} {{ if eq $nv 1 }}votação{{ else }}votações{{ end }}</span>
+</a>

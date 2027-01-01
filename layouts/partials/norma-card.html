@@ -7,6 +7,5 @@
   <p class="ementa">{{ partial "ementa-norma.html" $n | truncate 160 }}</p>
   <div class="card-foot">
     {{- with $n.Params.data }}<span class="when">{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
-    <span class="more">Ler a norma →</span>
   </div>
 </a>
