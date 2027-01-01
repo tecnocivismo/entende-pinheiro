@@ -1,6 +1,27 @@
 {{ define "main" }}
 {{- $np := .Params.n_proposicoes | default 0 | int -}}
 {{- $pr := .Params.presencas | default 0 | int -}}
+{{- $slug := .Params.slug | default .File.BaseFileName -}}
+{{- $vereadores := site.Data.vereadores -}}
+{{- $ex := false -}}
+{{- with $vereadores -}}{{- with index . $slug -}}{{- $ex = . -}}{{- end -}}{{- end -}}
+<style>
+.vexec{margin:0 0 26px;max-width:860px}
+.vexec-frase{font-size:15px;color:var(--text-2);margin:0 0 12px;line-height:1.55}
+.vexec-frase b{color:var(--green)}
+.vexec-barra{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin:0 0 10px}
+.vexec-barra span{display:block;height:100%}
+.vexec-barra .vf-favor{background:var(--green)}
+.vexec-barra .vf-contra{background:var(--red)}
+.vexec-barra .vf-abst{background:var(--warn-ink)}
+.vexec-legenda{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0 0 12px;padding:0;font-size:13.5px;color:var(--text-2)}
+.vexec-legenda li{display:inline-flex;align-items:center;gap:6px}
+.vexec-legenda .dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.vexec-legenda .dot.favor{background:var(--green)}
+.vexec-legenda .dot.contra{background:var(--red)}
+.vexec-legenda .dot.abst{background:var(--warn-ink)}
+.vexec-legenda b{color:var(--text)}
+</style>
 <article class="wrap page">
   <div class="vhero">
     {{ partial "retrato.html" (dict "page" . "class" "lg") }}
@@ -9,10 +30,16 @@
       <h1 style="margin:6px 0 8px">{{ .Title }}</h1>
       <div class="pmeta" style="margin:0">
         {{- with .Params.partido }}<span class="chip ok">{{ . }}</span>{{ end }}
-        {{- if .Params.atual }}<span class="chip ab">Mandato 2025–2028</span>{{ end }}
-        {{- if .Params.anterior }}<span class="chip neutro">Mandato 2021–2024</span>{{ end }}
+        {{- if $ex }}
+          <span class="chip {{ if eq $ex.situacao "em-exercicio" }}ok{{ else if eq $ex.situacao "suplente" }}an{{ else }}neutro{{ end }}">{{ $ex.situacao_label }}</span>
+          {{- with $ex.legs_label }}<span class="chip neutro">{{ . }}</span>{{ end }}
+        {{- else }}
+          {{- if .Params.atual }}<span class="chip ab">Mandato 2025–2028</span>{{ end }}
+          {{- if .Params.anterior }}<span class="chip neutro">Mandato 2021–2024</span>{{ end }}
+        {{- end }}
         {{- with .Params.situacao_tse }}<span class="chip neutro">{{ . }}</span>{{ end }}
       </div>
+      {{- if and $ex $ex.mesa }}<p class="small" style="margin-top:8px">Mesa diretora: {{ $ex.mesa }}</p>{{ end }}
       {{- if .Params.votos_eleicao }}<p class="small" style="margin-top:8px">{{ .Params.votos_eleicao }} votos em {{ .Params.ano_eleicao }}{{ with .Params.situacao_tse }} · {{ . }}{{ end }}</p>{{ end }}
     </div>
   </div>
@@ -24,6 +51,32 @@
     <div class="stat"><span class="n">{{ .Params.votos_contra | default 0 }}</span><span class="l">contra</span></div>
     <div class="stat"><span class="n">{{ .Params.abstencoes | default 0 }}</span><span class="l">abstenções</span></div>
   </div>
+
+  {{- with $ex }}
+  {{- $total := .exec_total | default 0 | int -}}
+  {{- $favor := .exec_favor | default 0 | int -}}
+  {{- $contra := .exec_contra | default 0 | int -}}
+  {{- $abst := .exec_abst | default 0 | int -}}
+  <section class="vexec" aria-labelledby="vexec-titulo">
+    <h2 class="blk" id="vexec-titulo">Projetos do Executivo <span class="cnt">{{ $total }} {{ if eq $total 1 }}votação{{ else }}votações{{ end }}</span></h2>
+    {{- if gt $total 0 }}
+    <p class="vexec-frase">Votou com o Executivo em <b>{{ $favor }}</b> de <b>{{ $total }}</b> {{ if eq $total 1 }}votação nominal{{ else }}votações nominais{{ end }} de projetos de autoria do Executivo{{ with .exec_leg_label }} na {{ . }}{{ end }} ({{ .exec_pct | int }}%).</p>
+    <div class="vexec-barra" role="img" aria-label="A favor: {{ $favor }}. Contra: {{ $contra }}. Abstenções: {{ $abst }}.">
+      {{- if gt (.exec_w_favor | default 0 | int) 0 }}<span class="vf-favor" style="width:{{ .exec_w_favor | int }}%"></span>{{ end -}}
+      {{- if gt (.exec_w_contra | default 0 | int) 0 }}<span class="vf-contra" style="width:{{ .exec_w_contra | int }}%"></span>{{ end -}}
+      {{- if gt (.exec_w_abst | default 0 | int) 0 }}<span class="vf-abst" style="width:{{ .exec_w_abst | int }}%"></span>{{ end -}}
+    </div>
+    <ul class="vexec-legenda">
+      <li><span class="dot favor"></span>A favor <b>{{ $favor }}</b></li>
+      <li><span class="dot contra"></span>Contra <b>{{ $contra }}</b></li>
+      <li><span class="dot abst"></span>Abstenção <b>{{ $abst }}</b></li>
+    </ul>
+    <p class="small">Conta as votações nominais (com o voto de cada vereador registrado) de matérias de autoria do Executivo na legislatura mais recente deste perfil. O percentual é a favor dividido pelo total de votos registrados nessas votações. <a href="/vereadores/#como-ler">Como ler o indicador</a>.</p>
+    {{- else }}
+    <p class="empty">Não há votação nominal de projeto do Executivo registrada para este perfil{{ with .exec_leg_label }} na {{ . }}{{ end }}.</p>
+    {{- end }}
+  </section>
+  {{- end }}
 
   <div class="prose">{{ .Content | replaceRE ">nao_informada<" ">Sem registro<" | safeHTML }}</div>
   <p class="ed-voltar"><a href="/vereadores/">← Todos os vereadores</a> · <a href="/sessoes/">Sessões</a> · <a href="/proposicoes/">Proposições</a></p>
