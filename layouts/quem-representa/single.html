@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="wrap page">
+  <header class="pagehead">
+    {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div id="qr-ficha" data-slug="{{ .Params.chave }}">
+    <p class="small">Carregando os dados do parlamentar…</p>
+  </div>
+  <noscript><p class="qr-nota">Ative o JavaScript para ver a ficha completa.</p></noscript>
+  <p class="ed-voltar"><a href="/quem-representa/">← Quem representa Pinheiro</a> · <a href="/emendas/">Emendas</a></p>
+</article>
+<script src="/js/quem-representa.js" defer></script>
+{{ end }}
