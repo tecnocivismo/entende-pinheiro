@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{- $normas := sort (where .Site.RegularPages "Section" "normas") "Params.data" "desc" -}}
-{{- $sessoes := sort (where .Site.RegularPages "Section" "sessoes") "Params.data" "desc" -}}
+{{- $normas := sort (where .Site.RegularPages "Section" "normas") "Params.data_iso" "desc" -}}
+{{- $sessoes := sort (where .Site.RegularPages "Section" "sessoes") "Params.data_iso" "desc" -}}
 {{- $edicoes := sort (where .Site.RegularPages "Section" "diario") "Date" "desc" -}}
 {{- $veread := where .Site.RegularPages "Section" "vereadores" -}}
 {{- $all := where .Site.RegularPages "Section" "proposicoes" -}}

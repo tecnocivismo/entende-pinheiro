@@ -14,7 +14,7 @@
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{- if $pages }}
   <div class="cards">
-    {{- range sort $pages "Params.data" "desc" }}
+    {{- range sort $pages "Params.data_iso" "desc" }}
     <a class="card norm" href="{{ .RelPermalink }}">
       <div class="top">
         <span class="tipo">{{ with .Params.tipo_label }}{{ . }} {{ end }}{{ .Params.numero }}</span>
