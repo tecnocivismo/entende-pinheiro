@@ -13,7 +13,17 @@
     <a class="card" href="{{ .RelPermalink }}">
       {{- with .Params.data }}<span class="date">{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
       <h3>{{ .Title }}</h3>
+      {{- if eq .Params.tipo_pagina "vereador" }}
+      {{- $bits := slice }}
+      {{- with .Params.partido }}{{ $bits = $bits | append . }}{{ end }}
+      {{- $np := .Params.n_proposicoes | default 0 | int }}
+      {{- if gt $np 0 }}{{ $bits = $bits | append (printf "%d proposições" $np) }}{{ end }}
+      {{- $pr := .Params.presencas | default 0 | int }}
+      {{- if gt $pr 0 }}{{ $bits = $bits | append (printf "%d presenças (%d%%)" $pr (.Params.pct_presenca | default 0 | int)) }}{{ end }}
+      <p>{{ delimit $bits " · " }}</p>
+      {{- else }}
       {{- with .Params.ementa }}<p>{{ . | truncate 160 }}</p>{{ else }}{{ with .Summary }}<p>{{ . | plainify | truncate 160 }}</p>{{ end }}{{ end }}
+      {{- end }}
       <span class="more">Abrir →</span>
     </a>
     {{- end }}

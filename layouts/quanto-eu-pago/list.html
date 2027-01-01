@@ -1,0 +1,367 @@
+{{ define "main" }}
+<div class="wrap page contas">
+  <header class="pagehead">
+    <p class="eyebrow">Tributos municipais · Pinheiro, MA</p>
+    <h1>Quanto eu <em>pago?</em></h1>
+    <p class="lead">O novo Código Tributário de Pinheiro em linguagem simples: procure sua atividade, veja o ISS, o alvará e as taxas, e saiba como se regularizar.</p>
+  </header>
+  <div class="notice" role="note">
+      <strong>Texto aprovado, ainda sem sanção.</strong> Esta página usa o Projeto de Lei Complementar nº 20/2026, aprovado pela Câmara Municipal em 29/12/2026, que ainda depende de sanção do prefeito. Os valores dos anexos são os previstos para 2027 (art. 4º, § 1º) e são atualizados todo ano pelo IPCA-E. Tributos novos ou aumentados só passam a valer em 1º de janeiro do ano seguinte ao da publicação, se passados 90 dias dela; senão, a partir do dia seguinte ao fim dos 90 dias (art. 220). A Planta Genérica de Valores do IPTU vale a partir de 1º de janeiro do ano seguinte ao da publicação (art. 220, II).
+    </div>
+  <p class="small">Veja também: <a href="/orcamento-2027/">Orçamento 2027 — o que a LDO prevê arrecadar e gastar</a>.</p>
+
+<!-- ── BUSCA POR ATIVIDADE ── -->
+<div class="shell">
+  <section class="section" id="atividade">
+    <p class="eyebrow">Serviços e comércio</p>
+    <h2 class="section-title">Qual é a sua atividade?</h2>
+    <p class="section-sub">Digite o nome da profissão ou do negócio. O resultado mostra o ISS (imposto sobre serviços) e a taxa de licença (alvará) quando estão previstos na lei.</p>
+
+    <div class="filter-box">
+      <div class="field">
+        <label for="busca">Buscar atividade ou profissão</label>
+        <input id="busca" type="search" placeholder="ex.: cabeleireiro, advogado, restaurante, obra, táxi" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="categoria">Ou escolha um grupo de serviços (ISS)</label>
+        <select id="categoria">
+          <option value="">Todos os grupos</option>
+        </select>
+      </div>
+      <div class="chips" aria-label="Exemplos de busca">
+        <button class="chip" type="button" data-q="cabeleireiro">cabeleireiro</button>
+        <button class="chip" type="button" data-q="advogado">advogado</button>
+        <button class="chip" type="button" data-q="restaurante">restaurante</button>
+        <button class="chip" type="button" data-q="obra">obra</button>
+        <button class="chip" type="button" data-q="táxi">táxi</button>
+        <button class="chip" type="button" data-q="dentista">dentista</button>
+        <button class="chip" type="button" data-q="padaria">padaria</button>
+        <button class="chip" type="button" data-q="academia">academia</button>
+      </div>
+      <p class="result-status" id="resultado-status" role="status" aria-live="polite">Digite sua profissão ou atividade, ou escolha um grupo de serviços para ver a lista.</p>
+    </div>
+
+    <div id="resultados"></div>
+
+    <div class="auto-box" id="autonomo">
+      <h3>Trabalha por conta própria?</h3>
+      <p class="section-sub" style="margin:6px 0 0;">O profissional autônomo (trabalho pessoal do próprio contribuinte, sem empregados) paga o ISS por valor fixo mensal (art. 101, I):</p>
+      <div class="auto-grid">
+        <div class="auto-cell"><div class="auto-val">R$ 15,00</div><div class="auto-label">nível elementar, por mês</div></div>
+        <div class="auto-cell"><div class="auto-val">R$ 53,00</div><div class="auto-label">nível médio, por mês</div></div>
+        <div class="auto-cell"><div class="auto-val">R$ 156,00</div><div class="auto-label">nível superior, por mês</div></div>
+      </div>
+      <p class="tax-meta">A lei não traz a lista de quais profissões ficam em cada nível; confirme seu enquadramento na Secretaria Municipal da Fazenda. Perde o valor fixo e passa a pagar 5% sobre o preço do serviço quem trabalha com empregados ou outros profissionais da mesma ou de outra habilitação, ou quem atua como empresa (art. 101, § 2º).</p>
+      <p class="tax-meta" style="margin-top:10px;"><strong>Sociedade de profissionais habilitados:</strong> R$ 156,00 por mês por profissional habilitado, sócio ou empregado que preste serviço em nome da sociedade (art. 102). Vale para sociedades formadas exclusivamente por médico, enfermeiro, obstetra, ortóptico, fonoaudiólogo, protético, médico veterinário, contador, auditor, técnico em contabilidade, agente da propriedade industrial, advogado, engenheiro, arquiteto, urbanista, agrônomo, dentista, economista ou psicólogo, desde que não tenha sócio pessoa jurídica ou não habilitado, filial nem característica de empresa (art. 102, § 1º). O enquadramento é pedido pela sociedade e vale a partir do mês seguinte ao deferimento (art. 102, § 2º).</p>
+      <p class="tax-meta" style="margin-top:10px;"><strong>Alvará do autônomo</strong> (Tabela V.1, item 129): R$ 283,33/ano no nível superior, R$ 101,71/ano no nível médio e R$ 56,90/ano no nível fundamental. <strong>Simples Nacional e MEI:</strong> o ISS segue a Lei Complementar nº 123/2006 (art. 101, § 5º), e o MEI é isento do alvará e da TVS (art. 117, I; art. 132, IV).</p>
+    </div>
+  </section>
+</div>
+
+<!-- ── IPTU E ITBI ── -->
+<div class="shell">
+  <section class="section" id="imovel">
+    <p class="eyebrow">Imóvel e compra e venda</p>
+    <h2 class="section-title">IPTU e ITBI</h2>
+
+    <div class="two-col" style="margin-top:8px;">
+      <div class="panel">
+        <h3 style="font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;">IPTU</h3>
+        <div class="table-scroll">
+          <table class="data-table" style="min-width:0;">
+            <thead><tr><th>Situação do imóvel</th><th style="text-align:right;">Alíquota</th></tr></thead>
+            <tbody>
+              <tr><td class="td-name">Edificado</td><td class="td-val">0,5%</td></tr>
+              <tr><td class="td-name">Não edificado</td><td class="td-val">0,7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tax-meta" style="margin-top:12px;">Anexo IV e art. 75. Base: valor venal do terreno e da edificação, pela nova Planta Genérica de Valores (Anexos II e III).</p>
+        <ul style="margin:12px 0 0 18px;font-size:13px;color:var(--text);display:grid;gap:8px;">
+          <li>Imóvel não edificado em área definida em decreto, sem muro e calçada, tem acréscimo de 50% no imposto enquanto não fizer as obras (art. 75, § 1º).</li>
+          <li>Obra com licença paga como não edificada até o exercício seguinte ao habite-se ou à ocupação (art. 75, § 2º).</li>
+          <li>IPTU progressivo no tempo: 5 anos, alíquota podendo dobrar por ano até o máximo de 15%, em área do Plano Diretor e depois de notificado (art. 76).</li>
+          <li>Pagamento em cota única ou parcelas, com desconto de até 10% na cota única, conforme decreto (art. 78).</li>
+          <li>Na entrada da planta nova, o imposto não passa do anterior corrigido pelo IPCA-E mais 30% (edificado) ou 50% (não edificado), repetido nos anos seguintes até chegar ao valor integral (art. 214).</li>
+          <li>Isenções mediante requerimento (art. 80): aposentado ou pensionista ou pessoa com deficiência com renda familiar de até 1 salário mínimo, único imóvel e nele morando; imóvel residencial de até 26 m² em terreno de até 52 m², único imóvel; entre outras dos incisos I a IX.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3 style="font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;">ITBI</h3>
+        <div class="table-scroll">
+          <table class="data-table" style="min-width:0;">
+            <thead><tr><th>Transmissão</th><th style="text-align:right;">Alíquota</th></tr></thead>
+            <tbody>
+              <tr><td class="td-name">Demais transmissões e cessões</td><td class="td-val">3%</td></tr>
+              <tr><td class="td-name">Permuta, arrematação e adjudicação judicial</td><td class="td-val">2%</td></tr>
+              <tr><td class="td-name">SFH, Minha Casa Minha Vida ou programa sucessor</td><td class="td-val">0,5% do financiado + 4% do restante</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tax-meta" style="margin-top:12px;">Art. 89. Base: valor de mercado do bem ou direito; presume-se correto o valor declarado, que só é afastado com procedimento administrativo próprio (art. 87).</p>
+        <ul style="margin:12px 0 0 18px;font-size:13px;color:var(--text);display:grid;gap:8px;">
+          <li>Fato gerador na data do registro do título no Registro de Imóveis (art. 81, § 2º). Pode ser pago antes, na escritura, como antecipação, com devolução se não se concluir (art. 81, § 3º).</li>
+          <li>Pago antes do registro; a guia vale 90 dias (art. 90, § 3º). Em decisão judicial, 30 dias do trânsito em julgado ou da carta, antes do registro (art. 90, § 2º).</li>
+          <li>Isenções (art. 84): primeira transmissão de unidade de programa habitacional de interesse social para família com renda até 3 salários mínimos; habitação popular de até 40 m² em terreno de até 200 m² em zona carente; transmissões da Reurb-S que não sejam aquisição originária.</li>
+          <li>Não incide (art. 83): transmissão para pessoa imune, aquisição originária (usucapião, legitimação fundiária), entre outras.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── TAXAS ── -->
+<div class="shell">
+  <section class="section" id="taxas">
+    <p class="eyebrow">Taxas e contribuições</p>
+    <h2 class="section-title">Alvará, vigilância sanitária e outras taxas</h2>
+
+    <div class="card-list">
+      <div class="tax-card">
+        <div class="tax-card-top">
+          <div><span class="tax-code">Anexo V · art. 111</span><div class="tax-desc" style="margin-bottom:0;"><strong>Taxa de Licença e Verificação Fiscal de Localização e Funcionamento (alvará)</strong></div></div>
+          <div class="tax-rate" id="alvara-faixa">Tabela V.1</div>
+        </div>
+        <p class="tax-meta" style="margin-top:8px;">O licenciamento inicial e as alterações seguem a Tabela V.1 (procure sua atividade acima). Atividades de baixo risco não pagam a taxa (art. 111, § 4º); o MEI é isento (art. 117, I). O valor do licenciamento inicial é proporcional aos meses restantes do ano (art. 113, § 1º).</p>
+        <details class="panel" style="margin-top:12px;">
+          <summary>Incidência anual (médio e alto risco): Tabela V.2</summary>
+          <div class="panel-body">
+            <p class="tax-meta" style="margin:8px 0 12px;">Valor anual = faixa de área utilizada × fator de risco (médio 1,00; alto 1,50). Não incide sobre baixo risco nem no ano do licenciamento inicial; pode ser paga em até 4 parcelas mensais (arts. 114 a 116).</p>
+            <div class="table-scroll"><table class="data-table" id="tabela-v2" style="min-width:0;"></table></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="tax-card">
+        <div class="tax-card-top">
+          <div><span class="tax-code">Anexo XVI · art. 129</span><div class="tax-desc" style="margin-bottom:0;"><strong>Taxa do Serviço de Vigilância Sanitária (TVS)</strong></div></div>
+          <div class="tax-rate">Por área/ano</div>
+        </div>
+        <p class="tax-meta" style="margin-top:8px;">Cobrada à parte do alvará (art. 131, § 3º). Isentos: baixo risco e MEI (art. 132). Vistoria de veículo: R$ 15,00 (produtos de interesse da saúde) e R$ 20,00 (transporte de pacientes).</p>
+        <details class="panel" style="margin-top:12px;">
+          <summary>Licença sanitária por área do estabelecimento (Tabela I)</summary>
+          <div class="panel-body">
+            <div class="table-scroll"><table class="data-table" id="tabela-tvs" style="min-width:0;"></table></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="tax-card">
+        <p class="tax-desc" style="margin-top:0;"><strong>Certidão Municipal de Conformidade de Uso e Ocupação do Solo</strong> — R$ 886,40 por certidão (art. 128). Validade de 1 ano; o pedido é decidido em 30 dias e, passado o prazo sem decisão, considera-se aprovado tacitamente (art. 127). Isentos: MEI e Reurb-S (art. 128, § 3º).</p>
+      </div>
+
+      <div class="tax-card">
+        <p class="tax-desc" style="margin-top:0;"><strong>Taxa de Manejo de Resíduos Sólidos Urbanos (TMRSU)</strong> — TMRSU anual = VB × FU × FA × FF (art. 137). O Anexo XI traz VB de R$ 120,00 por unidade edificada e fatores de referência, <em>a confirmar por estudo de custo do serviço</em> (art. 137, § 4º). Tarifa social: isenção para imóvel de até 50 m² do CadÚnico com único imóvel; redução de 50% para demais famílias do CadÚnico com renda per capita de até meio salário mínimo (art. 139).</p>
+        <details class="panel" style="margin-top:12px;">
+          <summary>Fatores de referência do Anexo XI</summary>
+          <div class="panel-body">
+            <table class="kv-table">
+              <tr><td>Fator de uso (FU)</td><td>Residencial 1,00 · misto 1,30 · comércio e serviços 1,60 · indústria 2,00 · templos, entidades sem fins lucrativos e órgãos públicos 1,00</td></tr>
+              <tr><td>Fator de área (FA)</td><td>Até 50 m²: 0,60 · 50,01 a 100 m²: 1,00 · 100,01 a 200 m²: 1,40 · 200,01 a 400 m²: 1,80 · acima de 400 m²: 2,50</td></tr>
+              <tr><td>Fator de frequência (FF)</td><td>Coleta diária (6 ou mais vezes por semana): 1,00 · alternada (3 a 5 vezes): 0,80 · 1 a 2 vezes ou ponto de coleta: 0,60</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="tax-card">
+        <p class="tax-desc" style="margin-top:0;"><strong>COSIP</strong> (iluminação pública e monitoramento) — três formas de cobrança (art. 149):</p>
+        <ul style="margin:0 0 0 18px;font-size:13px;color:var(--text);display:grid;gap:6px;">
+          <li><strong>Conta de energia:</strong> percentual por classe e faixa de consumo sobre a tarifa, conforme o Anexo XIII (art. 149, I), cobrado na fatura e repassado ao Município (art. 150).</li>
+          <li><strong>Imóvel não edificado ou sem ligação regular</strong> em logradouro com iluminação: testada em metros × R$ 0,16 por ano (art. 149, II).</li>
+          <li><strong>Evento em logradouro público:</strong> área em m² × dias do evento × R$ 0,50, com mínimo de R$ 200,00 por evento (art. 149, III).</li>
+        </ul>
+        <p class="tax-meta" style="margin-top:8px;">Isentos: consumidor residencial até 50 kWh/mês e Tarifa Social até 100 kWh/mês (art. 149, § 1º). Novos contribuintes da COSIP só a partir do início dos efeitos da lei (art. 220, I).</p>
+      </div>
+
+      <div class="tax-card">
+        <p class="tax-desc" style="margin-top:0;"><strong>Outras taxas previstas</strong></p>
+        <ul style="margin:0 0 0 18px;font-size:13px;color:var(--text);display:grid;gap:6px;">
+          <li>Licença para funcionamento em <strong>horário especial</strong> (Anexo VI): prorrogação até 22h R$ 4,00/dia, R$ 16,00/mês ou R$ 80,00/ano; além das 22h R$ 6,00/dia, R$ 24,00/mês ou R$ 120,00/ano; antecipação R$ 8,00/dia; domingos e feriados R$ 16,00/dia.</li>
+          <li>Licença para <strong>exploração de publicidade</strong> (Anexo VII): R$ 16,00/mês por anúncio no interior de veículos; R$ 24,00/mês no exterior.</li>
+          <li><strong>Obras, arruamentos e loteamentos</strong> (Anexo VIII); <strong>ocupação de vias e comércio ambulante</strong> (Anexo IX: ambulante R$ 20,00 por semana ou evento); <strong>expediente e serviços diversos</strong> (Anexo X); <strong>TCFA</strong> trimestral (Anexo XII).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── REGULARIZAÇÃO ── -->
+<div class="shell">
+  <section class="section" id="regularizar">
+    <p class="eyebrow">Como ficar em dia</p>
+    <h2 class="section-title">Passo a passo da regularização</h2>
+    <p class="section-sub">O que a lei pede de quem presta serviço ou tem comércio, e o que fazer se já houver débito.</p>
+
+    <ol class="reg-list">
+      <li class="reg-item"><div class="reg-num">1</div><div><strong>Inscreva-se no Cadastro Econômico Municipal</strong> antes de começar (art. 107, I). Comunique alteração de endereço, atividade ou área em 30 dias (art. 118) e o encerramento em 30 dias (art. 107, VI). Multas: R$ 50,00 (pessoa natural) ou R$ 200,00 (pessoa jurídica) por não se inscrever; R$ 150,00 por não comunicar alteração (Anexo XIV).</div></li>
+      <li class="reg-item"><div class="reg-num">2</div><div><strong>Ative o DTE</strong> (Domicílio Tributário Eletrônico): obrigatório para pessoas jurídicas e equiparadas inscritas no Cadastro Econômico, facultativo para pessoa natural. A ciência de uma comunicação vale no dia da consulta ou, se não houver consulta, no 15º dia da disponibilização (art. 23).</div></li>
+      <li class="reg-item"><div class="reg-num">3</div><div><strong>Emita NFS-e em toda prestação</strong>, inclusive nas imunes ou isentas (art. 59 e art. 107, II), e faça a declaração mensal de serviços prestados e tomados (art. 107, III). O ISS é pago até o dia 10 do mês seguinte (art. 106). No regime de valor fixo o lançamento é anual e pode ser pago em parcelas mensais (art. 106, I).</div></li>
+      <li class="reg-item"><div class="reg-num">4</div><div><strong>Atrasou o pagamento?</strong> Multa de mora de 0,33% por dia de atraso, limitada a 20%, mais juros de mora pela Selic (art. 39 e art. 175). O débito não pago no vencimento pode ser inscrito em dívida ativa.</div></li>
+      <li class="reg-item"><div class="reg-num">5</div><div><strong>Recebeu lançamento de ofício?</strong> Multa de 75% sobre o tributo; 100% em fraude, sonegação ou conluio; 150% na reincidência (art. 176). Há redução de 50% pagando no prazo da impugnação, 40% parcelando nesse prazo, 30% pagando depois e antes da dívida ativa, e 20% parcelando antes da dívida ativa; mais 10 pontos percentuais em caso de atenuante (art. 179).</div></li>
+      <li class="reg-item"><div class="reg-num">6</div><div><strong>Parcelamento ordinário:</strong> até 60 parcelas mensais, com mínimo de R$ 100,00 por parcela para pessoa natural e R$ 250,00 para pessoa jurídica; 3 parcelas atrasadas rescindem o parcelamento (art. 36).</div></li>
+      <li class="reg-item"><div class="reg-num">7</div><div><strong>Transação:</strong> descontos sobre multas, juros e encargos, até o limite de 50% do valor total do crédito, com prazo de até 60 meses, sem reduzir o valor principal do tributo; pode incluir créditos em disputa administrativa ou judicial e dívida ativa (art. 42).</div></li>
+      <li class="reg-item"><div class="reg-num">8</div><div><strong>Programa Municipal de Conformidade Tributária:</strong> quem tem débitos de fatos geradores dos 5 anos anteriores, somados por CPF ou CNPJ, até R$ 5.500,00, pode pedir remissão do tributo e anistia de multas e juros, mantendo 24 meses de adimplência (arts. 62 e 63). A adesão é feita em até 180 dias do decreto que iniciar o programa. O ISS não entra na remissão: nele há só anistia das multas, com pagamento à vista ou em até 12 parcelas sem multa, mantidos os juros Selic (art. 62, §§ 2º e 3º).</div></li>
+      <li class="reg-item"><div class="reg-num">9</div><div><strong>Dívida pequena é cancelada de ofício:</strong> abaixo de R$ 1.200,00 por CPF ou CNPJ (valor do custo de cobrança até a publicação do decreto), depois de esgotadas a cobrança administrativa e o protesto (art. 44).</div></li>
+      <li class="reg-item"><div class="reg-num">10</div><div><strong>REFIS reaberto:</strong> de 1º de janeiro a 31 de dezembro de 2027, para débitos vencidos até 31/12/2026, nas condições da Lei Complementar nº 2.965/2025 (art. 218).</div></li>
+    </ol>
+    <p class="fonte">A lei ainda depende de sanção e de regulamento em até 180 dias (art. 216). O Programa de Conformidade e os demais benefícios do Título VI só produzem efeitos a partir do decreto que declarar o início (art. 61, § 4º).</p>
+  </section>
+</div>
+</div>
+<script>
+let DATA = null;
+const $ = id => document.getElementById(id);
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[ch]);
+}
+function norm(v) {
+  return String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+function money(v) {
+  const s = String(v == null ? '' : v);
+  return 'R$ ' + s;
+}
+
+function includesAll(hay, tokens) {
+  return tokens.every(t => hay.includes(t));
+}
+function issHay(x) {
+  return norm([x.item, x.descricao, x.categoria, (x.aliases || []).join(' ')].join(' '));
+}
+function alvHay(x) {
+  return norm([x.item, x.atividade, (x.aliases || []).join(' ')].join(' '));
+}
+
+function fillStaticTables() {
+  const v2 = $('tabela-v2');
+  if (v2) {
+    v2.innerHTML = '<thead><tr><th>Área utilizada</th><th style="text-align:right;">Médio risco</th><th style="text-align:right;">Alto risco</th></tr></thead><tbody>' +
+      DATA.alvara_anual.map(x => '<tr><td>' + esc(x.faixa.replace(/^[a-o]\)\s*/, '')) + '</td><td class="td-val">R$ ' + esc(x.medio) + '</td><td class="td-val">R$ ' + esc(x.alto) + '</td></tr>').join('') +
+      '</tbody>';
+  }
+  const tvs = $('tabela-tvs');
+  if (tvs) {
+    tvs.innerHTML = '<thead><tr><th>Área do estabelecimento</th><th style="text-align:right;">Valor anual</th></tr></thead><tbody>' +
+      DATA.tvs_area.map(x => '<tr><td>' + esc(x.faixa) + '</td><td class="td-val">R$ ' + esc(x.valor) + '</td></tr>').join('') +
+      '</tbody>';
+  }
+}
+
+function render() {
+  const status = $('resultado-status');
+  const out = $('resultados');
+  if (!DATA) return;
+
+  const raw = $('busca').value.trim();
+  const tokens = norm(raw).split(/\s+/).filter(Boolean);
+  const catSel = $('categoria');
+  const cat = catSel.value;
+
+  if (!tokens.length && !cat) {
+    out.innerHTML = '';
+    status.textContent = 'Digite sua profissão ou atividade, ou escolha um grupo de serviços para ver a lista.';
+    return;
+  }
+
+  const iss = DATA.iss.filter(x => (!cat || x.categoria === cat) && (!tokens.length || includesAll(issHay(x), tokens)));
+  const alv = tokens.length ? DATA.alvara.filter(x => includesAll(alvHay(x), tokens)) : [];
+  const LIMIT = 60;
+  const issShown = iss.slice(0, LIMIT);
+  const alvShown = alv.slice(0, LIMIT);
+
+  const parts = [];
+  if (tokens.length) {
+    let msg = iss.length + (iss.length === 1 ? ' serviço de ISS' : ' serviços de ISS') + ' e ' +
+              alv.length + (alv.length === 1 ? ' atividade de alvará' : ' atividades de alvará') + ' encontrados para “' + raw + '”.';
+    if (iss.length > LIMIT || alv.length > LIMIT) msg += ' Mostrando os primeiros ' + LIMIT + '; refine a busca.';
+    status.textContent = msg;
+  } else {
+    status.textContent = iss.length + (iss.length === 1 ? ' serviço' : ' serviços') + ' no grupo escolhido.';
+  }
+
+  if (issShown.length) {
+    parts.push(
+      '<div class="result-block"><h3>ISS — Imposto sobre serviços</h3>' +
+      '<p class="result-sub">5% sobre o preço do serviço (art. 101, II). No regime de valor fixo do profissional autônomo, veja o quadro abaixo. Local de incidência: em regra, o estabelecimento prestador; nos itens indicados, o local do serviço (art. 95). Quando aparece “tomador retém”, a empresa que contrata é responsável pela retenção (art. 98, II).</p>' +
+      '<div class="card-list">' +
+      issShown.map(x =>
+        '<article class="tax-card"><div class="tax-card-top"><div><span class="tax-code">Item ' + esc(x.item) + '</span>' +
+        (x.resp ? '<span class="pill">tomador retém o ISS</span>' : '') +
+        '</div><div class="tax-rate">5%</div></div>' +
+        '<p class="tax-desc">' + esc(x.descricao) + '</p>' +
+        '<p class="tax-meta">' + esc(x.categoria) + ' · Onde incide: ' + esc(x.local) + '</p></article>'
+      ).join('') +
+      '</div></div>'
+    );
+  }
+
+  if (alvShown.length) {
+    parts.push(
+      '<div class="result-block"><h3>Alvará — Taxa de Licença e Verificação Fiscal</h3>' +
+      '<p class="result-sub">Tabela V.1 do Anexo V (licenciamento inicial e alterações). Valores de 2027. Comércio e indústria não pagam ISS: pagam ICMS; aqui aparece a taxa municipal de licença.</p>' +
+      '<div class="table-scroll"><table class="data-table"><thead><tr><th>Item</th><th>Atividade</th><th style="text-align:right;">Valor anual</th></tr></thead><tbody>' +
+      alvShown.map(x =>
+        '<tr><td>' + esc(x.item) + '</td><td class="td-name">' + esc(x.atividade) + '</td><td class="td-val">' + esc(money(x.valor)) + '</td></tr>'
+      ).join('') +
+      '</tbody></table></div></div>'
+    );
+  }
+
+  if (!parts.length) {
+    parts.push('<div class="result-block"><p class="result-sub">Nada encontrado com esses termos. Tente o nome da profissão (ex.: “advogado”, “dentista”) ou da atividade (ex.: “restaurante”, “oficina”). Para comércio, procure pelo ramo (ex.: “padaria”, “loja de roupas”).</p></div>');
+  }
+  out.innerHTML = parts.join('');
+}
+
+async function loadData() {
+  const status = $('resultado-status');
+  try {
+    const [issRes, alvRes] = await Promise.all([
+      fetch('/data/tributos/iss.json'),
+      fetch('/data/tributos/alvara.json')
+    ]);
+    if (!issRes.ok || !alvRes.ok) throw new Error('dados indisponíveis');
+    const iss = await issRes.json();
+    const alv = await alvRes.json();
+    const cats = iss.c || [];
+    const locs = iss.l || [];
+    const catSel = $('categoria');
+    cats.forEach(c => {
+      const o = document.createElement('option');
+      o.value = c;
+      o.textContent = c.replace(/\.$/, '');
+      catSel.appendChild(o);
+    });
+    DATA = {
+      categorias: cats,
+      iss: (iss.i || []).map(r => ({ item: r[0], descricao: r[1], local: locs[r[2]] || '', resp: !!r[3], categoria: cats[r[4]] || '', aliases: r[5] ? r[5].split(';') : [] })),
+      alvara: (alv.i || []).map(r => ({ item: r[0], atividade: r[1], valor: r[2], aliases: r[3] ? r[3].split(';') : [] })),
+      alvara_anual: (alv.a || []).map(r => ({ faixa: r[0], medio: r[1], alto: r[2] })),
+      tvs_area: (alv.t || []).map(r => ({ faixa: r[0], valor: r[1] }))
+    };
+    fillStaticTables();
+    status.textContent = 'Digite sua profissão ou atividade, ou escolha um grupo de serviços para ver a lista.';
+    render();
+  } catch (_) {
+    status.textContent = 'Não foi possível carregar os dados de tributos agora. Atualize a página para tentar de novo.';
+    status.setAttribute('role', 'alert');
+  }
+}
+
+$('busca').addEventListener('input', render);
+$('categoria').addEventListener('change', render);
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  $('busca').value = b.dataset.q;
+  $('categoria').value = '';
+  render();
+  $('busca').focus();
+}));
+
+loadData();
+</script>
+{{ end }}

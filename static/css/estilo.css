@@ -259,3 +259,84 @@ a.plist-id:hover{text-decoration:underline}
   .plist-head{display:none}
   .plist-row{grid-template-columns:1fr;gap:4px}
 }
+
+/* contas públicas e tributos: Orçamento 2027 e Quanto eu pago */
+.contas{--surface2:var(--surface-2);--green-xl:var(--green-l);--font:var(--sans)}
+.contas .shell{display:block}
+.contas .section{border-top:1px solid var(--line-soft);padding:34px 0 20px}
+.contas .section-title{margin:0 0 6px}
+.contas .section-sub{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:78ch;margin:0 0 18px}
+.contas .small a,.contas .section-sub a{color:var(--green-l);font-weight:600}
+.contas .data-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.contas .data-table th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.contas .data-table td{padding:12px 14px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.contas .data-table tr:last-child td{border-bottom:none}
+.contas .data-table tr:hover td{background:var(--surface-2)}
+.contas .table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface)}
+.contas .table-scroll:focus-visible{outline:2px solid var(--green-l);outline-offset:3px}
+.contas .td-name{font-weight:600;color:var(--text)}
+.contas .td-val{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.contas .fonte{margin-top:12px;color:var(--muted);font-size:11.5px;line-height:1.55}
+.contas .fonte a{color:var(--green-l)}
+.contas .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.contas .kpi{border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);padding:16px 18px}
+.contas .kpi-val{font-size:25px;font-weight:800;letter-spacing:-.04em;color:var(--green-l);line-height:1.15}
+.contas .kpi-val.neg{color:var(--red-l)}
+.contas .kpi-label{font-size:12px;color:var(--muted);margin-top:4px}
+.contas .notice{border:1px solid var(--line-soft);border-left:3px solid var(--yellow);border-radius:0 12px 12px 0;background:var(--surface);padding:16px 18px;font-size:13.5px;line-height:1.65;margin-top:18px}
+.contas .notice strong{color:var(--yellow)}
+.contas .notice.red{border-left-color:var(--red)}
+.contas .notice.red strong{color:var(--red-l)}
+.contas .toc{border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);padding:18px 20px;margin-top:22px;max-width:720px}
+.contas .toc strong{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.contas .toc ol{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13.5px;color:var(--muted)}
+.contas .toc a{color:var(--green-xl)}
+.contas .toc a:hover{text-decoration:underline}
+.contas ul.plain{display:grid;gap:8px;padding-left:20px;font-size:14.5px;color:var(--text-2);margin:0 0 4px}
+.contas ul.plain li::marker{color:var(--green-l)}
+.contas .art{color:var(--green-l);font-weight:600;white-space:nowrap}
+.contas .card{border:1px solid var(--line-soft);border-radius:14px;background:var(--surface);padding:18px 20px;margin:0 0 12px;display:block;transform:none}
+.contas .card:hover{border-color:var(--line-soft);transform:none}
+.contas .card h3{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.contas .card p,.contas .card .meta{font-size:13px;color:var(--muted);line-height:1.65;margin-top:6px}
+.contas .card a{color:var(--green-l)}
+.contas .filter-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:20px;display:grid;gap:14px}
+.contas .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.contas .field input,.contas .field select{width:100%;background:#141815;border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:15px;padding:12px 14px;font-family:inherit}
+.contas .field input:focus-visible,.contas .field select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.contas .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.contas .chip{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--green-l);padding:6px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
+.contas .chip:hover{border-color:var(--green-l);color:var(--text)}
+.contas .result-status{font-size:12.5px;color:var(--muted);margin:0}
+.contas .result-block{margin-top:28px}
+.contas .result-block h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 4px}
+.contas .result-sub{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+.contas .card-list{display:grid;gap:10px}
+.contas .tax-card{border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);padding:16px 18px}
+.contas .tax-card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.contas .tax-code{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.contas .tax-rate{font-size:20px;font-weight:800;color:var(--green-l);letter-spacing:-.03em;white-space:nowrap}
+.contas .tax-desc{font-size:14.5px;margin:6px 0 8px;color:var(--text-2)}
+.contas .tax-meta{font-size:12.5px;color:var(--muted);line-height:1.6}
+.contas .pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(240,200,30,.15);color:var(--yellow);margin-left:6px;vertical-align:middle}
+.contas .auto-box{border:1px solid var(--line-soft);border-radius:14px;background:var(--surface);padding:20px;margin-top:20px}
+.contas .auto-box h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 4px}
+.contas .auto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;margin:14px 0}
+.contas .auto-cell{background:var(--surface);padding:14px}
+.contas .auto-val{font-size:24px;font-weight:800;color:var(--green-l);letter-spacing:-.04em}
+.contas .auto-label{font-size:12px;color:var(--muted)}
+.contas details.panel{border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);margin-top:10px}
+.contas details.panel summary{padding:14px 18px;cursor:pointer;font-size:14.5px;font-weight:700;list-style-position:inside}
+.contas details.panel summary:hover{color:var(--green-l)}
+.contas details.panel .panel-body{padding:0 18px 18px}
+.contas .reg-list{list-style:none;display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;margin-top:8px}
+.contas .reg-item{background:var(--surface);padding:16px 18px;display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:14.5px;color:var(--text-2)}
+.contas .reg-num{width:28px;height:28px;border-radius:50%;background:var(--green-m);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.contas .reg-item strong{color:var(--text)}
+.contas .kv-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.contas .kv-table td{padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.contas .kv-table tr:last-child td{border-bottom:none}
+.contas .kv-table td:first-child{color:var(--muted);width:45%}
+.contas .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:900px){.contas .kpi-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.contas .kpi-grid{grid-template-columns:1fr}.contas .auto-grid{grid-template-columns:1fr}.contas .two-col{grid-template-columns:1fr}.contas .reg-item{grid-template-columns:28px 1fr}.contas .data-table{min-width:620px}}

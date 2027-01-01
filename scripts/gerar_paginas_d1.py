@@ -356,6 +356,17 @@ PROP_TIPO_LABEL = {
 }
 
 
+PROP_SITUACAO_LABEL = {
+    "nao_informada": "Sem registro",
+}
+
+def rotulo_situacao_prop(v):
+    v = clean_ws(v)
+    if not v:
+        return ""
+    return PROP_SITUACAO_LABEL.get(v.lower().replace(" ", "_"), v)
+
+
 def rotulo_tse(v):
     v = clean_ws(v)
     return TSE_LABEL.get(v.upper(), v.title()) if v else ""
@@ -668,7 +679,7 @@ def gerar_vereadores(camara, out_root):
                 body.append(
                     f'<div class="plist-row"><div><span class="plist-id">{esc(ident)}</span></div>'
                     f'<div><span class="clamp2">{esc(clamp(p.get("ementa"), 220))}</span></div>'
-                    f'<div class="small">{esc(s(p.get("situacao")) or "—")}</div></div>')
+                    f'<div class="small">{esc(rotulo_situacao_prop(p.get("situacao")) or "—")}</div></div>')
             body.append("</div>")
             if len(ps) > 15:
                 body.append(f'<p class="small">Mostrando as 15 mais recentes de {len(ps)} proposições registradas no acervo.</p>')

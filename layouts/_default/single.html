@@ -5,6 +5,6 @@
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </header>
-  <div class="prose">{{ .Content }}</div>
+  <div class="prose">{{ .Content | replaceRE ">nao_informada<" ">Sem registro<" | safeHTML }}</div>
 </article>
 {{ end }}
