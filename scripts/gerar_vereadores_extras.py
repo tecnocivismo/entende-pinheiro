@@ -19,6 +19,10 @@ Critérios (explicados em content/vereadores/_index.md):
     percentual é a favor dividido pelo total de votos registrados nessas
     votações.
 
+O script tolera export incompleto: se camara.json faltar, estiver vazio ou vier
+sem alguma tabela, grava o que existe e termina com sucesso (o build.sh roda com
+set -eu e não pode parar por causa de uma tabela ausente).
+
 Uso (na raiz do repositório):
   python3 scripts/gerar_vereadores_extras.py --data tmp/d1 --repo .
 """
@@ -59,6 +63,24 @@ def data_normalizada(v) -> str:
     return d
 
 
+def leg_int(v):
+    """Legislatura como inteiro (o export pode trazer número ou texto)."""
+    try:
+        return int(str(v).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def tabela(camara, chave):
+    """Lista de linhas da tabela; tabela ausente ou com formato estranho vira []."""
+    if not isinstance(camara, dict):
+        return []
+    v = camara.get(chave)
+    if not isinstance(v, list):
+        return []
+    return [r for r in v if isinstance(r, dict)]
+
+
 LEG_PERIODO = {39: "2025–2028", 38: "2021–2024"}
 
 
@@ -72,39 +94,45 @@ def leg_num_mandato(m):
 
 
 def calcular(camara):
-    autores = camara.get("autores", [])
-    autor_por_vereador = {va["vereador_id"]: va["autor_id"] for va in camara.get("vereador_autor", [])}
+    autores = tabela(camara, "autores")
+    autor_por_vereador = {}
+    for va in tabela(camara, "vereador_autor"):
+        if va.get("vereador_id") is not None and va.get("autor_id") is not None:
+            autor_por_vereador[va["vereador_id"]] = va["autor_id"]
     vereadores_por_autor = defaultdict(list)
     for vid, aid in autor_por_vereador.items():
         vereadores_por_autor[aid].append(vid)
 
     mandatos_por_autor = defaultdict(list)
-    for m in camara.get("autor_mandato", []):
-        mandatos_por_autor[m["autor_id"]].append(m)
+    for m in tabela(camara, "autor_mandato"):
+        if m.get("autor_id") is not None:
+            mandatos_por_autor[m["autor_id"]].append(m)
 
-    sessoes = camara.get("sessao", [])
-    sessao_info = {x["id"]: x for x in sessoes}
+    sessoes = tabela(camara, "sessao")
+    sessao_info = {x["id"]: x for x in sessoes if x.get("id") is not None}
     presencas_por_vereador = defaultdict(set)
-    for r in camara.get("presenca", []):
-        presencas_por_vereador[r["vereador_id"]].add(r["sessao_id"])
+    for r in tabela(camara, "presenca"):
+        if r.get("vereador_id") is not None and r.get("sessao_id") is not None:
+            presencas_por_vereador[r["vereador_id"]].add(r["sessao_id"])
     votos_por_vereador = defaultdict(list)
-    for v in camara.get("voto", []):
-        votos_por_vereador[v["vereador_id"]].append(v)
+    for v in tabela(camara, "voto"):
+        if v.get("vereador_id") is not None and v.get("votacao_id") is not None:
+            votos_por_vereador[v["vereador_id"]].append(v)
 
-    materias = {m["id"]: m for m in camara.get("materia", [])}
-    votacoes = {v["id"]: v for v in camara.get("votacao", [])}
+    materias = {m["id"]: m for m in tabela(camara, "materia") if m.get("id") is not None}
+    votacoes = {v["id"]: v for v in tabela(camara, "votacao") if v.get("id") is not None}
     exec_votacao_ids = {
         vid for vid, v in votacoes.items()
         if (materias.get(v.get("materia_id")) or {}).get("origem") == "Executivo"
     }
 
     afastamentos_por_pessoa = defaultdict(list)
-    for af in camara.get("afastamentos", []):
+    for af in tabela(camara, "afastamentos"):
         if af.get("pessoa_id") is not None:
             afastamentos_por_pessoa[af["pessoa_id"]].append(af)
 
     mesa_por_pessoa = defaultdict(list)
-    for m in camara.get("mesa_diretora", []):
+    for m in tabela(camara, "mesa_diretora"):
         if m.get("pessoa_id") is not None:
             mesa_por_pessoa[m["pessoa_id"]].append(m)
 
@@ -112,41 +140,44 @@ def calcular(camara):
     mes_recente = max(datas_sessao)[:7] if datas_sessao else ""
     sessoes_recentes = {
         x["id"] for x in sessoes
-        if data_normalizada(x.get("data"))[:7] == mes_recente
+        if x.get("id") is not None and data_normalizada(x.get("data"))[:7] == mes_recente
     }
     presentes_recentes = set()
-    for r in camara.get("presenca", []):
-        if r["sessao_id"] in sessoes_recentes:
+    for r in tabela(camara, "presenca"):
+        if r.get("sessao_id") in sessoes_recentes and r.get("vereador_id") is not None:
             presentes_recentes.add(r["vereador_id"])
 
     extras = {}
     for a in autores:
-        if clean_ws(a["nome"]).lower() == "executivo municipal":
+        if clean_ws(a.get("nome")).lower() == "executivo municipal":
             continue
-        aid = a["id"]
+        aid = a.get("id")
+        if aid is None or not clean_ws(a.get("nome")):
+            continue
         vids = vereadores_por_autor.get(aid, [])
         ms = mandatos_por_autor.get(aid, [])
         if not vids and not ms:
             continue
-        slug = slugify(a["nome"])
+        slug = slugify(a.get("nome"))
 
         legs = set()
         for vid in vids:
             for sid in presencas_por_vereador.get(vid, set()):
                 se = sessao_info.get(sid)
-                if se and se.get("legislatura") in (38, 39):
-                    legs.add(int(se["legislatura"]))
+                ln = leg_int(se.get("legislatura")) if se else None
+                if ln in (38, 39):
+                    legs.add(ln)
             for x in votos_por_vereador.get(vid, []):
                 vv = votacoes.get(x["votacao_id"])
-                se = sessao_info.get(vv["sessao_id"]) if vv else None
-                if se and se.get("legislatura") in (38, 39):
-                    legs.add(int(se["legislatura"]))
+                se = sessao_info.get(vv.get("sessao_id")) if vv else None
+                ln = leg_int(se.get("legislatura")) if se else None
+                if ln in (38, 39):
+                    legs.add(ln)
         for m in ms:
             if m.get("eleito"):
                 ln = leg_num_mandato(m)
                 if ln in (38, 39):
                     legs.add(ln)
-        legs_ordem = sorted(legs, reverse=True)
         legs_ordem = sorted(legs, reverse=True)
         if legs_ordem == [39, 38]:
             legs_label = "39ª e 38ª legislaturas"
@@ -197,9 +228,9 @@ def calcular(camara):
                 for x in votos_por_vereador.get(vid, []):
                     if x["votacao_id"] in exec_votacao_ids:
                         vv = votacoes.get(x["votacao_id"])
-                        se = sessao_info.get(vv["sessao_id"]) if vv else None
-                        if se and s(se.get("legislatura")) == str(leg_al):
-                            votos_exec[x["votacao_id"]] = x["voto"]
+                        se = sessao_info.get(vv.get("sessao_id")) if vv else None
+                        if se and leg_int(se.get("legislatura")) == leg_al:
+                            votos_exec[x["votacao_id"]] = x.get("voto")
         ce = Counter(votos_exec.values())
         e_favor = ce.get("A Favor", 0)
         e_contra = ce.get("Contra", 0)
@@ -249,10 +280,20 @@ def main() -> int:
     args = ap.parse_args()
 
     caminho = os.path.join(args.data, "camara.json")
-    if not os.path.exists(caminho):
-        raise SystemExit(f"não achei {caminho}")
-    with open(caminho, encoding="utf-8") as fh:
-        camara = json.load(fh)
+    camara = {}
+    if os.path.exists(caminho):
+        try:
+            with open(caminho, encoding="utf-8") as fh:
+                carregado = json.load(fh)
+            if isinstance(carregado, dict):
+                camara = carregado
+            else:
+                print(f"aviso: {caminho} não é um objeto JSON; sigo com dados vazios")
+        except (OSError, ValueError) as exc:
+            print(f"aviso: não li {caminho} ({exc}); sigo com dados vazios")
+    else:
+        print(f"aviso: não achei {caminho}; gero data/vereadores.json vazio")
+
     extras, resumo = calcular(camara)
 
     destino = os.path.join(args.repo, "data")
