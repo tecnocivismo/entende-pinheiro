@@ -8,6 +8,10 @@
     <p class="eyebrow">Câmara Municipal · Diário Oficial · Povo</p>
     <h1>O que <em>Pinheiro</em> decide, explicado.</h1>
     <p class="lead">Leis e normas, sessões e votações da Câmara, o Diário Oficial do Executivo e os problemas que o povo aponta. Tudo num lugar só, com a fonte.</p>
+    <form class="busca-form" action="/busca/" method="get" role="search" style="margin-top:22px;max-width:620px">
+      <input type="search" name="q" placeholder="Buscar lei, ato do Diário, assunto..." aria-label="Buscar no site">
+      <button class="btn" type="submit">Buscar</button>
+    </form>
     {{- if or $normas $sessoes $edicoes }}
     <div class="updated">
       <span class="dot" aria-hidden="true"></span>

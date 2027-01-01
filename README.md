@@ -12,11 +12,11 @@
 
 > **Site independente: não é órgão oficial** da Prefeitura, da Câmara Municipal nem do Diário Oficial de Pinheiro. Cada página aponta a fonte oficial.
 
-Este repositório é a base do site novo (Hugo + Cloudflare Pages): marca, tema, menu, páginas editoriais e os blocos vazios das seções que vão receber dados. Nenhum dado foi copiado do D1 ou do PocketBase: os dados entram depois, lidos direto do D1.
+Este repositório é a parte estática do site novo (Hugo + Cloudflare Pages): marca, tema, menu, páginas editoriais e os blocos vazios das seções que vão receber dados. **Nada aqui foi publicado no domínio ainda** e nenhum dado foi copiado do D1 ou do PocketBase.
 
 ## O que tem agora
 
-- **Marca**: o escudo do brasão de Pinheiro (recortado da foto oficial, palmeira à direita) como logo e favicon — `static/brand/escudo.svg` (logo e favicon) e `static/brand/apple-touch-icon.png`.
+- **Marca**: o escudo do brasão de Pinheiro (recortado da foto oficial, palmeira à direita) como logo e favicon — `static/brand/escudo.svg`, `favicon.ico`, `apple-touch-icon.png`.
 - **Tema escuro** com a paleta do brasão (verde, amarelo, vermelho), tipografia Inter + Merriweather e cards — `static/css/estilo.css`.
 - **Aviso de site independente** no topo e no rodapé de todas as páginas.
 - **Menu**: Leis (`/normas/`) · Câmara (`/camara/`) · Diário Oficial (`/diario/`) · Problemas do povo (`/problemas/`) · Como ler (`/como-ler/`) · Newsletter (`/newsletter/`).

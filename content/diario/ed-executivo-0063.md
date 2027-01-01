@@ -1,0 +1,21 @@
+---
+title: "Diário Oficial nº 0063"
+date: 2026-04-20T00:00:00-03:00
+numero: "0063"
+volume: "02"
+categoria: "EXECUTIVO"
+categoria_label: "Executivo"
+data_fmt: "20/04/2026"
+url_pdf: "https://administracaopublica.com.br/downloads?n=06200745000180&a=dr-a_6cd92e23-6c48-4955-9384-5bcf655b79f0.pdf"
+arquivo: "dr-a_6cd92e23-6c48-4955-9384-5bcf655b79f0.pdf"
+n_atos: 1
+description: "Diário Oficial nº 0063 de 20/04/2026 — Executivo: 1 atos."
+---
+
+<div class="ato-bloco" id="ato-1">
+<span class="tag">AVISO</span>
+<h3>PREFEITURA MUNICIPAL DE PINHEIRO – MA. AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 011/2026. PROCESSO ADMINISTRATIVO Nº 005/2026.</h3>
+<p class="org">Secretaria Municipal de Administração, Planejamento e Finanças · 011/2026 · p. 3</p>
+<p class="txt">AVISO DE LICITAÇÃO. PREGÃO ELETRÔNICO Nº 011/2026. PROCESSO ADMINISTRATIVO Nº 005/2026. A Prefeitura Municipal de Pinheiro/MA, através da Secretaria Municipal de Administração, Planejamento e Finanças, torna público para conhecimento dos interessados, que realizará, no dia 11 de maio de 2026, às 09h00min (Nove horas), licitação na modalidade Pregão Eletrônico, objetivando o Registro de preços para futura e eventual contratação de empresa especializada no fornecimento, operação e manutenção de Link Dedicado de Internet Banda Larga em Fibra Óptica, para atender as necessidades das diversas Secretarias Municipais da Prefeitura de Pinheiro/MA. A presente Licitação será processada e julgada conforme as Leis vigentes e condições estabelecidas no edital, em sessão pública on-line por meio de recursos de tecnologia da informação – INTERNET através da Plataforma LICITANET. O Edital e seus anexos estão à disposição dos interessados por intermédio de sistema eletrônico, através do link https://www.licitanet.com.br, bem como no Portal da Transparência do Município de Pinheiro/MA ou no Portal Nacional de Contratações Públicas (PNCP), ou pelo e-mail: cplpinheiro25@gmail.com. Pinheiro/MA, 17 de abril de 2026. Carlos Alberto Costa da Luz. Secretário Municipal de Administração, Planejamento e Finanças.</p>
+</div>
+<p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_6cd92e23-6c48-4955-9384-5bcf655b79f0.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>

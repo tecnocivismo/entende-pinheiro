@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{- $pages := where .Site.RegularPages "Section" "normas" -}}
+{{- $modo := .Params.agrupamento | default "ano" -}}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Leis e normas</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.description }}<p class="lead">{{ . }}</p>{{ end }}
+    <p class="ed-voltar" style="margin-top:12px">
+      <a href="/normas/">← Índice geral de normas</a>
+      {{- if eq $modo "ano" }} · <a href="/normas/tipo/">Ver por tipo</a>
+      {{- else }} · <a href="/normas/ano/">Ver por ano</a>{{ end }}
+    </p>
+  </header>
+
+  {{- if eq $modo "ano" }}
+    {{- $groups := $pages.GroupByParam "ano" }}
+    {{- range $i, $_ := $groups }}
+      {{- $g := index $groups (sub (len $groups) 1 $i) }}
+      <div class="sec-head">
+        <h2>{{ $g.Key }}</h2>
+        <span class="small">{{ len $g.Pages }} norma{{ if ne (len $g.Pages) 1 }}s{{ end }}</span>
+      </div>
+      <div class="plist" style="--cols:220px minmax(0,1fr) 130px">
+        <div class="plist-head"><span>Ato</span><span>Ementa</span><span>Situação</span></div>
+        {{- range sort $g.Pages "Params.data" "desc" }}
+        <div class="plist-row">
+          <div><a class="plist-id" href="{{ .RelPermalink }}">{{ with .Params.tipo_label }}{{ . }} {{ end }}{{ .Params.numero }}</a></div>
+          <div><span class="clamp2">{{ .Params.ementa | default .Title }}</span></div>
+          <div><span class="chip ok">{{ .Params.situacao_label }}</span></div>
+        </div>
+        {{- end }}
+      </div>
+    {{- end }}
+  {{- else }}
+    {{- range $pages.GroupByParam "tipo" }}
+      <div class="sec-head">
+        <h2>{{ (index .Pages 0).Params.tipo_label | default .Key }}</h2>
+        <span class="small">{{ len .Pages }} norma{{ if ne (len .Pages) 1 }}s{{ end }}</span>
+      </div>
+      <div class="plist" style="--cols:220px minmax(0,1fr) 90px 130px">
+        <div class="plist-head"><span>Ato</span><span>Ementa</span><span>Ano</span><span>Situação</span></div>
+        {{- range sort .Pages "Params.data" "desc" }}
+        <div class="plist-row">
+          <div><a class="plist-id" href="{{ .RelPermalink }}">{{ .Params.numero }}</a></div>
+          <div><span class="clamp2">{{ .Params.ementa | default .Title }}</span></div>
+          <div class="small">{{ .Params.ano }}</div>
+          <div><span class="chip ok">{{ .Params.situacao_label }}</span></div>
+        </div>
+        {{- end }}
+      </div>
+    {{- end }}
+  {{- end }}
+</div>
+{{ end }}

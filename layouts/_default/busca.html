@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Busca</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <form class="busca-form" action="/busca/" method="get" role="search">
+    <input type="search" name="q" id="busca-q" placeholder="Ex.: alvará, REURB, merenda, contrato..." aria-label="Buscar no site" autofocus>
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+  <p class="small" id="busca-status" aria-live="polite"></p>
+  <div id="busca-resultados"></div>
+</div>
+<script src="/js/busca.js" defer></script>
+{{ end }}

@@ -5,8 +5,15 @@
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </header>
-  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{- $pages := .Pages }}
+  {{- if $pages }}
+  <p class="small" style="margin:0 0 16px">
+    {{ len $pages }} normas · <a href="/normas/ano/" style="color:var(--green-l);font-weight:700">Ver por ano</a> ·
+    <a href="/normas/tipo/" style="color:var(--green-l);font-weight:700">Ver por tipo</a> ·
+    <a href="/busca/" style="color:var(--green-l);font-weight:700">Buscar no texto</a>
+  </p>
+  {{- end }}
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{- if $pages }}
   <div class="cards">
     {{- range sort $pages "Params.data" "desc" }}

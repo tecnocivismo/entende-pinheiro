@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{- $sessoes := sort .Pages "Params.data" "desc" }}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Câmara Municipal</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- if $sessoes }}
+  <div class="cards">
+    {{- range $sessoes }}
+    <a class="card" href="{{ .RelPermalink }}">
+      <span class="date">{{ with .Params.data }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ end }}</span>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Params.n_presentes }} presentes · {{ .Params.n_pauta }} matérias na pauta · {{ .Params.n_votacoes }} votações</p>
+      <span class="more">Ver sessão →</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
+  {{- end }}
+</div>
+{{ end }}

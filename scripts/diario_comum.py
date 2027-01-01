@@ -89,6 +89,7 @@ CATEGORIAS = ("EXECUTIVO", "LEGISLATIVO")
 
 def normaliza_edicao(rec: dict) -> dict:
     return {
+        "id": rec.get("id"),
         "numero": s(rec.get("numero")),
         "volume": s(rec.get("volume")),
         "data": s(rec.get("data"))[:10],
@@ -100,6 +101,8 @@ def normaliza_edicao(rec: dict) -> dict:
 
 def normaliza_ato(rec: dict) -> dict:
     return {
+        "id": rec.get("id"),
+        "edicao_id": rec.get("edicao_id"),
         "edicao_numero": s(rec.get("edicao_numero")),
         "ordem": inteiro(rec.get("ordem")),
         "tipo": s(rec.get("tipo")).upper(),
@@ -123,6 +126,10 @@ def resolver_edicao(ato: dict, edicoes: list[dict]) -> dict | None:
     categorias (0057, 0062, 0084, 0085): nesses casos o órgão decide — ato da Câmara
     Municipal de Pinheiro vai para a edição LEGISLATIVO; o resto, para a EXECUTIVO.
     """
+    if ato.get("edicao_id") is not None:
+        for e in edicoes:
+            if e.get("id") == ato["edicao_id"]:
+                return e
     candidatas = [e for e in edicoes if e["numero"] == ato["edicao_numero"]]
     if not candidatas:
         return None

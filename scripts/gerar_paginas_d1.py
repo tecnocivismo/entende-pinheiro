@@ -1,0 +1,812 @@
+#!/usr/bin/env python3
+"""Gera as páginas de dados do entende-pinheiro (Hugo) a partir dos JSON do D1 pinheiro-dados.
+
+Entrada: uma pasta (--data) com os exports JSON feitos por consulta ao D1:
+  normas.json   {"normas": [...], "dispositivos": [...], "partes": [...],
+                 "relacoes": [...], "alteracoes": [...], "fontes": [...]}
+  camara.json   {"sessao", "presenca", "cargo_mesa", "pauta", "votacao", "voto",
+                 "materia", "materia_proposicao", "vereador", "vereador_autor",
+                 "vereador_partido", "autores", "autor_mandato", "proposicoes",
+                 "proposicao_autor", ...}
+  diario.json   {"edicoes": [...], "atos": [...]}  (colunas do D1, com edicao_id)
+  links.json    (opcional) lista de vínculos ato↔norma com ato_id, norma_id, relacao, rotulo, url
+
+Saída (no --repo, padrão '.'):
+  content/normas/*.md            uma página por norma
+  content/sessoes/*.md           uma página por sessão
+  content/vereadores/*.md        um perfil por vereador/autor
+  content/diario/ed-*.md         uma página por edição do Diário Oficial
+  content/normas-por-ano.md      índice (layout normas-indice, agrupamento ano)
+  content/normas-por-tipo.md     índice (layout normas-indice, agrupamento tipo)
+
+Não toca nos _index.md nem nos arquivos editoriais. Os HTML usam as classes do
+tema (estilo.css): texto-legal, dispositivo, ato-bloco, plist, chips, stats-strip.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import re
+import unicodedata
+from collections import Counter, defaultdict
+
+TIPO_LABEL = {
+    "lei_organica": "Lei Orgânica",
+    "codigo_posturas": "Código de Posturas",
+    "decreto_legislativo": "Decreto Legislativo",
+    "resolucao": "Resolução",
+    "portaria": "Portaria",
+    "lei_ordinaria": "Lei Ordinária",
+    "regimento_interno": "Regimento Interno",
+    "decreto": "Decreto",
+}
+
+SITUACAO_LABEL = {
+    "vigente": "Em vigor",
+    "projeto_em_tramitacao": "Projeto em tramitação",
+    "prazo_expirado": "Prazo expirado",
+    "apresentada": "Apresentada",
+    "apresentado": "Apresentado",
+    "a_verificar": "A verificar",
+}
+
+RELACAO_LABEL = {
+    "altera": "Altera",
+    "revoga": "Revoga",
+    "fundamenta": "Fundamenta-se em",
+    "alterada_por": "Alterada por",
+    "suspende": "Suspende",
+    "depende_de": "Depende de",
+    "publica": "Publicada também como",
+    "regulamenta": "Regulamenta",
+    "cita": "Cita",
+}
+
+TSE_LABEL = {
+    "ELEITO POR QP": "Eleito por quociente partidário",
+    "ELEITO POR MÉDIA": "Eleito por média",
+    "SUPLENTE": "Suplente",
+    "#NULO": "",
+}
+
+TSE_AJUDA = {
+    "ELEITO POR QP": "O partido conquistou a vaga pelo quociente partidário: divide-se o total de votos válidos pelo quociente eleitoral para saber quantas cadeiras cada partido ou federação preenche. A vaga fica com os mais votados da lista.",
+    "ELEITO POR MÉDIA": "A vaga veio na distribuição das sobras, pela média: divide-se a votação do partido pelo número de cadeiras que ele já obteve mais um. Quem tiver a maior média fica com a vaga.",
+    "SUPLENTE": "Não assumiu a cadeira na eleição, mas ficou na suplência da coligação ou do partido e pode ser convocado.",
+}
+
+ESPACOS_RE = re.compile(r"\s+")
+
+
+def s(v) -> str:
+    if v is None:
+        return ""
+    return str(v).strip()
+
+
+def clean_ws(v) -> str:
+    return ESPACOS_RE.sub(" ", s(v)).strip()
+
+
+def yq(v) -> str:
+    """String para front matter YAML (JSON é YAML válido)."""
+    return json.dumps(s(v), ensure_ascii=False)
+
+
+def slugify(v) -> str:
+    v = unicodedata.normalize("NFKD", clean_ws(v).lower())
+    v = "".join(ch for ch in v if not unicodedata.combining(ch))
+    v = re.sub(r"[^a-z0-9]+", "-", v).strip("-")
+    return v or "x"
+
+
+def br(iso) -> str:
+    iso = s(iso)[:10]
+    try:
+        return dt.date.fromisoformat(iso).strftime("%d/%m/%Y")
+    except ValueError:
+        return iso
+
+
+def esc(v) -> str:
+    return html.escape(s(v), quote=True)
+
+
+def clamp(v, limite):
+    v = clean_ws(v)
+    if len(v) <= limite:
+        return v
+    corte = v[:limite]
+    pos = corte.rfind(" ")
+    if pos > limite * 0.6:
+        corte = corte[:pos]
+    return corte.rstrip(" ,;:.") + "…"
+
+
+def html_texto(texto: str) -> str:
+    return esc(texto).replace("\r\n", "\n").replace("\n", "<br>")
+
+
+# ----------------------------------------------------------------------------- normas
+
+def render_norma(n, disp_by_norma, partes_by_disp, rels_por_norma, alts_por_norma, pdf_base):
+    nid = n["id"]
+    slug = nid.lower()
+    tipo = s(n.get("tipo"))
+    tipo_lbl = TIPO_LABEL.get(tipo, tipo or "Norma")
+    numero = s(n.get("numero"))
+    ementa = clean_ws(n.get("ementa"))
+    obs = clean_ws(n.get("observacao"))
+    sit = s(n.get("situacao"))
+    sit_lbl = SITUACAO_LABEL.get(sit, sit or "")
+    data = s(n.get("data"))[:10]
+    pdf_url = ""
+    if n.get("arquivo_pdf"):
+        pdf_url = f"{pdf_base.rstrip('/')}/{s(n['arquivo_pdf']).lstrip('/')}"
+
+    titulo = ementa or f"{tipo_lbl} {numero}".strip()
+    fm = [
+        "---",
+        f"title: {yq(titulo)}",
+        f"norma_id: {yq(nid)}",
+        f"slug: {yq(slug)}",
+        f"tipo: {yq(tipo)}",
+        f"tipo_label: {yq(tipo_lbl)}",
+        f"numero: {yq(numero)}",
+        f"data: {yq(data)}",
+        f"ano: {yq(data[:4] if len(data) >= 4 else '')}",
+        f"situacao: {yq(sit)}",
+        f"situacao_label: {yq(sit_lbl)}",
+        f"ementa: {yq(ementa)}",
+        f"pdf_url: {yq(pdf_url)}",
+        f"description: {yq(clamp(ementa or titulo, 160))}",
+        "---",
+        "",
+    ]
+
+    body = ['<article class="texto-legal">']
+    body.append('<header class="texto-cabecalho">')
+    body.append(f'<p class="texto-ato">{esc(tipo_lbl)} nº {esc(numero)}</p>')
+    body.append(f'<p class="texto-ementa">{esc(ementa or titulo)}</p>')
+    meta = []
+    if data:
+        meta.append(f"Data: {br(data)}")
+    if sit_lbl:
+        meta.append(f"Situação: {sit_lbl}")
+    if pdf_url:
+        meta.append(f'<a href="{esc(pdf_url)}" target="_blank" rel="noopener">PDF oficial ↗</a>')
+    body.append(f'<p class="texto-meta">{" · ".join(meta)}</p>')
+    body.append("</header>")
+
+    if obs:
+        body.append(f"<blockquote>{esc(obs)}</blockquote>")
+
+    rels = rels_por_norma.get(nid, [])
+    if rels:
+        itens = []
+        for r in rels:
+            alvo = r["destino_norma"]
+            if alvo:
+                alvo_txt = f'<a href="/normas/{esc(alvo["slug"])}/">{esc(alvo["rotulo"])}</a>'
+            else:
+                alvo_txt = esc(r["destino"])
+            txt = f'<li><strong>{esc(r["tipo_label"])}</strong> {alvo_txt}'
+            if r["observacao"]:
+                txt += f' — {esc(r["observacao"])}'
+            itens.append(txt + "</li>")
+        body.append('<h3>Relações com outras normas</h3><ul>' + "".join(itens) + "</ul>")
+
+    alts = alts_por_norma.get(nid, [])
+    if alts:
+        itens = []
+        for a in alts:
+            partes = [p for p in (clean_ws(a.get("rotulo")), clean_ws(a.get("paragrafo")),
+                                  ("Emenda " + s(a.get("emenda"))) if a.get("emenda") else "",
+                                  clean_ws(a.get("data_texto"))) if p]
+            if a.get("trecho"):
+                partes.append(f"“{clean_ws(a['trecho'])}”")
+            itens.append("<li>" + esc(" · ".join(partes)) + "</li>")
+        body.append('<h3>Alterações registradas</h3><ul>' + "".join(itens) + "</ul>")
+
+    dsps = disp_by_norma.get(nid, [])
+    texto_integral = s(n.get("texto_integral"))
+    if dsps:
+        if len(dsps) >= 10:
+            itens = "".join(
+                f'<li><a href="#disp-{d["id"]}">{esc(clean_ws(d.get("rotulo")) or "Art. " + str(d.get("ordem") or ""))}</a></li>'
+                for d in dsps
+            )
+            body.append('<nav class="sumario-legislativo" aria-label="Índice da norma">'
+                        '<details><summary>Índice de artigos e dispositivos</summary><ol>'
+                        + itens + "</ol></details></nav>")
+        for d in dsps:
+            rot = clean_ws(d.get("rotulo"))
+            tit = clean_ws(d.get("titulo"))
+            cap = clean_ws(d.get("capitulo"))
+            partes = partes_by_disp.get(d["id"], [])
+            body.append(f'<section class="dispositivo" id="disp-{d["id"]}">')
+            if cap and cap not in (rot, tit):
+                body.append(f'<p class="dispositivo-capitulo">{esc(cap)}</p>')
+            if tit and tit != rot:
+                body.append(f'<p class="dispositivo-titulo">{esc(tit)}</p>')
+            if partes:
+                first = True
+                for p in partes:
+                    txt = clean_ws(p.get("texto"))
+                    tipo_p = s(p.get("tipo"))
+                    ident = clean_ws(p.get("identificador"))
+                    rotulo_html = ""
+                    if first or tipo_p == "caput":
+                        rotulo_html = f'<span class="dispositivo-rotulo">{esc(rot or "Art. " + str(d.get("ordem") or ""))}</span> '
+                        first = False
+                    elif ident:
+                        rotulo_html = f'<span class="dispositivo-rotulo-sub">{esc(ident)}</span> '
+                    body.append(f'<p class="texto-paragrafo">{rotulo_html}{esc(txt)}</p>')
+            else:
+                rotulo_html = f'<span class="dispositivo-rotulo">{esc(rot or "Art. " + str(d.get("ordem") or ""))}</span> '
+                body.append(f'<p class="texto-paragrafo">{rotulo_html}{esc(clean_ws(d.get("texto")))}</p>')
+            body.append("</section>")
+    elif texto_integral:
+        body.append('<div class="texto-integral">')
+        for bloco in re.split(r"\n\s*\n", texto_integral):
+            for linha in [l.strip() for l in bloco.split("\n") if l.strip()]:
+                body.append(f"<p>{esc(linha)}</p>")
+        body.append("</div>")
+    else:
+        body.append('<p class="texto-indisponivel">O texto integral ainda não está neste acervo. '
+                    'Consulte a publicação oficial.</p>')
+    if pdf_url:
+        body.append(f'<p class="ed-voltar"><a href="{esc(pdf_url)}" target="_blank" rel="noopener">'
+                    'PDF oficial da norma ↗</a></p>')
+    body.append("</article>")
+
+    return "\n".join(fm) + "\n" + "\n".join(body) + "\n"
+
+
+def gerar_normas(normas_data, out_root, pdf_base):
+    normas = normas_data.get("normas", [])
+    disps = sorted(normas_data.get("dispositivos", []), key=lambda d: (d.get("ordem") or 0, d.get("id") or 0))
+    partes = sorted(normas_data.get("partes", []), key=lambda p: (p.get("ordem") or 0, p.get("id") or 0))
+    disp_by_norma = defaultdict(list)
+    for d in disps:
+        disp_by_norma[d["norma_id"]].append(d)
+    partes_by_disp = defaultdict(list)
+    for p in partes:
+        partes_by_disp[p["dispositivo_id"]].append(p)
+
+    normas_por_id = {}
+    for n in normas:
+        normas_por_id[n["id"]] = {
+            "id": n["id"],
+            "slug": n["id"].lower(),
+            "rotulo": f'{TIPO_LABEL.get(s(n.get("tipo")), s(n.get("tipo")))} {s(n.get("numero"))}'.strip(),
+        }
+    rels_por_norma = defaultdict(list)
+    for r in normas_data.get("relacoes", []):
+        origem, destino = r.get("origem"), r.get("destino")
+        if origem:
+            alvo = normas_por_id.get(destino) if r.get("destino_no_banco") else None
+            rels_por_norma[origem].append({
+                "tipo_label": RELACAO_LABEL.get(r.get("tipo"), s(r.get("tipo"))),
+                "destino": destino or "",
+                "destino_norma": alvo,
+                "observacao": clean_ws(r.get("observacao")),
+            })
+        if destino and r.get("destino_no_banco") and origem:
+            alvo = normas_por_id.get(origem)
+            rels_por_norma[destino].append({
+                "tipo_label": RELACAO_LABEL.get(r.get("tipo"), s(r.get("tipo"))),
+                "destino": origem or "",
+                "destino_norma": alvo,
+                "observacao": clean_ws(r.get("observacao")),
+            })
+    alts_por_norma = defaultdict(list)
+    for a in normas_data.get("alteracoes", []):
+        alts_por_norma[a.get("norma_id")].append(a)
+
+    destino = os.path.join(out_root, "content", "normas")
+    os.makedirs(destino, exist_ok=True)
+    for f in os.listdir(destino):
+        if f.endswith(".md") and f != "_index.md":
+            os.remove(os.path.join(destino, f))
+
+    geradas = 0
+    for n in normas:
+        md = render_norma(n, disp_by_norma, partes_by_disp, rels_por_norma, alts_por_norma, pdf_base)
+        open(os.path.join(destino, n["id"].lower() + ".md"), "w", encoding="utf-8").write(md)
+        geradas += 1
+
+    open(os.path.join(out_root, "content", "normas-por-ano.md"), "w", encoding="utf-8").write(
+        "---\n"
+        'title: "Normas por ano"\n'
+        'layout: "normas-indice"\n'
+        'agrupamento: "ano"\n'
+        'url: "/normas/ano/"\n'
+        'description: "Todas as normas do acervo de Pinheiro agrupadas pelo ano."\n'
+        "---\n")
+    open(os.path.join(out_root, "content", "normas-por-tipo.md"), "w", encoding="utf-8").write(
+        "---\n"
+        'title: "Normas por tipo"\n'
+        'layout: "normas-indice"\n'
+        'agrupamento: "tipo"\n'
+        'url: "/normas/tipo/"\n'
+        'description: "Normas de Pinheiro agrupadas por espécie normativa."\n'
+        "---\n")
+    return geradas
+
+
+# ----------------------------------------------------------------------------- câmara: sessões e vereadores
+
+PROP_TIPO_LABEL = {
+    "indicacao": "Indicação",
+    "mocao": "Moção",
+    "requerimento": "Requerimento",
+    "projeto_lei_ordinaria": "Projeto de Lei Ordinária",
+    "projeto_lei_legislativo": "Projeto de Lei do Legislativo",
+    "projeto_decreto_legislativo": "Projeto de Decreto Legislativo",
+    "projeto_resolucao": "Projeto de Resolução",
+    "emenda_lei_organica": "Emenda à Lei Orgânica",
+    "emenda_projeto_lei_legislativo": "Emenda ao Projeto de Lei do Legislativo",
+    "emenda_projeto_lei_ordinaria": "Emenda ao Projeto de Lei Ordinária",
+    "prestacao_contas_executivo": "Prestação de Contas do Executivo",
+}
+
+
+def rotulo_tse(v):
+    v = clean_ws(v)
+    return TSE_LABEL.get(v.upper(), v.title()) if v else ""
+
+
+def gerar_sessoes(camara, out_root):
+    sessoes = camara.get("sessao", [])
+    vereadores = {v["id"]: v for v in camara.get("vereador", [])}
+    autores = {a["id"]: a for a in camara.get("autores", [])}
+    autor_por_vereador = {va["vereador_id"]: va["autor_id"] for va in camara.get("vereador_autor", [])}
+
+    def vereador_info(vid):
+        aid = autor_por_vereador.get(vid)
+        if aid and aid in autores:
+            nome = autores[aid]["nome"]
+            return nome, slugify(nome)
+        v = vereadores.get(vid, {})
+        nome = v.get("nome") or "Vereador"
+        return nome, slugify(nome)
+
+    materias = {m["id"]: m for m in camara.get("materia", [])}
+    props = {p["id"]: p for p in camara.get("proposicoes", [])}
+    mp = {r["materia_id"]: r["proposicao_id"] for r in camara.get("materia_proposicao", [])}
+
+    def ident_materia(mid):
+        pid = mp.get(mid)
+        p = props.get(pid) if pid else None
+        m = materias.get(mid) or {}
+        if p and s(p.get("identificacao")):
+            return s(p.get("identificacao")), clean_ws(p.get("ementa") or m.get("ementa"))
+        tipo = s(m.get("tipo")) or "Matéria"
+        num = m.get("numero") or 0
+        ano = m.get("ano") or ""
+        return f"{tipo} {int(num):03d}/{ano}", clean_ws(m.get("ementa"))
+
+    presencas = defaultdict(list)
+    for r in camara.get("presenca", []):
+        presencas[r["sessao_id"]].append(r["vereador_id"])
+    mesas = defaultdict(dict)
+    for r in camara.get("cargo_mesa", []):
+        mesas[r["sessao_id"]][r["cargo"]] = r["vereador_id"]
+    pautas = defaultdict(list)
+    for r in camara.get("pauta", []):
+        pautas[r["sessao_id"]].append(r)
+    votacoes = defaultdict(list)
+    for v in camara.get("votacao", []):
+        votacoes[v["sessao_id"]].append(v)
+    votos_por_votacao = defaultdict(list)
+    for v in camara.get("voto", []):
+        votos_por_votacao[v["votacao_id"]].append(v)
+
+    destino = os.path.join(out_root, "content", "sessoes")
+    os.makedirs(destino, exist_ok=True)
+    for f in os.listdir(destino):
+        if f.endswith(".md") and f != "_index.md":
+            os.remove(os.path.join(destino, f))
+
+    geradas = 0
+    for sess in sorted(sessoes, key=lambda x: (x.get("data") or "", x.get("id") or 0)):
+        sid = sess["id"]
+        data = s(sess.get("data"))[:10]
+        tipo = s(sess.get("tipo")) or "Sessão"
+        numero = sess.get("numero") or 0
+        slug = f"{data}-{slugify(tipo)}-{int(numero):03d}"
+        presentes = []
+        vistos = set()
+        for vid in presencas.get(sid, []):
+            nome, vslug = vereador_info(vid)
+            if vslug in vistos:
+                continue
+            vistos.add(vslug)
+            presentes.append({"nome": nome, "slug": vslug})
+        pauta_itens = []
+        for r in sorted(pautas.get(sid, []), key=lambda x: (0 if x.get("secao") == "Indicações" else 1, x.get("id") or 0)):
+            ident, ementa = ident_materia(r["materia_id"])
+            pauta_itens.append({"ident": ident, "ementa": ementa, "secao": s(r.get("secao"))})
+        vts = []
+        for v in sorted(votacoes.get(sid, []), key=lambda x: x.get("id") or 0):
+            ident, ementa = ident_materia(v["materia_id"])
+            nominal = []
+            vistos_v = set()
+            for vv in votos_por_votacao.get(v["id"], []):
+                nome, vslug = vereador_info(vv["vereador_id"])
+                if vslug in vistos_v:
+                    continue
+                vistos_v.add(vslug)
+                nominal.append({"nome": nome, "slug": vslug, "voto": s(vv.get("voto"))})
+            vts.append({
+                "ident": ident, "ementa": ementa, "fase": s(v.get("fase")),
+                "resultado": s(v.get("resultado")) or "Sem resultado",
+                "favor": v.get("votos_favor") or 0, "contra": v.get("votos_contra") or 0,
+                "abst": v.get("abstencoes") or 0, "nominal": nominal,
+            })
+        titulo = f"Sessão {tipo} {numero}/{data[:4] if data else ''}".strip()
+        resumo = (f"Sessão {tipo} {numero}/{data[:4] if data else ''}, em {br(data)}, com "
+                  f"{len(presentes)} presentes, {len(pauta_itens)} matérias na pauta e {len(vts)} votações.")
+        fm = [
+            "---",
+            f"title: {yq(titulo)}",
+            f"data: {yq(data)}",
+            f"tipo: {yq(tipo)}",
+            f"numero: {numero}",
+            f"n_presentes: {len(presentes)}",
+            f"n_pauta: {len(pauta_itens)}",
+            f"n_votacoes: {len(vts)}",
+            f"resumo: {yq(resumo)}",
+            f"description: {yq(resumo)}",
+            "---",
+            "",
+        ]
+        body = ['<div class="pmeta">']
+        if data:
+            body.append(f"<span>{br(data)}</span>")
+        if sess.get("hora_inicio"):
+            body.append(f"<span>Início {esc(sess.get('hora_inicio'))[:5]}</span>")
+        if sess.get("local"):
+            body.append(f"<span>{esc(sess.get('local'))}</span>")
+        if vts:
+            res = sorted({v['resultado'] for v in vts if v['resultado']})
+            body.append(f"<span>{esc(' · '.join(res))}</span>")
+        body.append("</div>")
+
+        if mesas.get(sid):
+            body.append('<p class="small"><strong>Mesa diretora:</strong> ')
+            itens = []
+            for cargo, vid in mesas[sid].items():
+                nome, vslug = vereador_info(vid)
+                itens.append(f'{esc(cargo)}: <a href="/vereadores/{vslug}/">{esc(nome)}</a>')
+            body.append(" · ".join(itens) + "</p>")
+
+        body.append(f"<h2>Presença ({len(presentes)})</h2>")
+        if presentes:
+            body.append('<div class="chips">' + "".join(
+                f'<a class="chip" href="/vereadores/{v["slug"]}/">{esc(v["nome"])}</a>' for v in presentes
+            ) + "</div>")
+        else:
+            body.append('<p class="empty">Presença não registrada nesta sessão.</p>')
+
+        body.append(f"<h2>Pauta ({len(pauta_itens)})</h2>")
+        if pauta_itens:
+            body.append('<div class="plist" style="--cols:190px minmax(0,1fr) 150px">')
+            body.append('<div class="plist-head"><span>Matéria</span><span>Ementa</span><span>Seção</span></div>')
+            for item in pauta_itens:
+                body.append(
+                    f'<div class="plist-row"><div><span class="plist-id">{esc(item["ident"])}</span></div>'
+                    f'<div><span class="clamp2">{esc(item["ementa"])}</span></div>'
+                    f'<div class="small">{esc(item["secao"])}</div></div>')
+            body.append("</div>")
+        else:
+            body.append('<p class="empty">Pauta não registrada nesta sessão.</p>')
+
+        body.append(f"<h2>Votações ({len(vts)})</h2>")
+        if vts:
+            for v in vts:
+                body.append('<div class="ato-bloco">')
+                body.append(f'<h3>{esc(v["ident"])}</h3>')
+                if v["ementa"]:
+                    body.append(f'<p class="org">{esc(clamp(v["ementa"], 260))}</p>')
+                body.append(f'<p><strong>{esc(v["resultado"])}</strong> · {v["favor"]} a favor · '
+                            f'{v["contra"]} contra · {v["abst"]} abstenções'
+                            + (f' · {esc(v["fase"])}' if v["fase"] else "") + "</p>")
+                if v["nominal"]:
+                    body.append('<div class="chips">' + "".join(
+                        f'<a class="chip" href="/vereadores/{x["slug"]}/">{esc(x["nome"])}: {esc(x["voto"])}</a>'
+                        for x in v["nominal"]) + '</div>')
+                body.append("</div>")
+        else:
+            body.append('<p class="empty">Nenhuma votação registrada nesta sessão.</p>')
+
+        body.append('<p class="ed-voltar"><a href="/sessoes/">← Todas as sessões</a></p>')
+        open(os.path.join(destino, slug + ".md"), "w", encoding="utf-8").write(
+            "\n".join(fm) + "\n" + "\n".join(body) + "\n")
+        geradas += 1
+    return geradas
+
+
+def gerar_vereadores(camara, out_root):
+    autores = camara.get("autores", [])
+    vereador_por_id = {v["id"]: v for v in camara.get("vereador", [])}
+    autor_por_vereador = {va["vereador_id"]: va["autor_id"] for va in camara.get("vereador_autor", [])}
+    vereadores_por_autor = defaultdict(list)
+    for vid, aid in autor_por_vereador.items():
+        vereadores_por_autor[aid].append(vid)
+
+    mandatos_por_autor = defaultdict(list)
+    for m in camara.get("autor_mandato", []):
+        mandatos_por_autor[m["autor_id"]].append(m)
+
+    sessoes = camara.get("sessao", [])
+    sessao_info = {x["id"]: x for x in sessoes}
+    presencas_por_vereador = defaultdict(set)
+    for r in camara.get("presenca", []):
+        presencas_por_vereador[r["vereador_id"]].add(r["sessao_id"])
+    votos_por_vereador = defaultdict(list)
+    for v in camara.get("voto", []):
+        votos_por_vereador[v["vereador_id"]].append(v)
+
+    partido_por_vereador = {r["vereador_id"]: r.get("partido_final") for r in camara.get("vereador_partido", []) if r.get("partido_final")}
+
+    props = {p["id"]: p for p in camara.get("proposicoes", [])}
+    props_por_autor = defaultdict(list)
+    for pa in camara.get("proposicao_autor", []):
+        props_por_autor[pa["autor_id"]].append(props.get(pa["proposicao_id"]))
+
+    destino = os.path.join(out_root, "content", "vereadores")
+    os.makedirs(destino, exist_ok=True)
+    for f in os.listdir(destino):
+        if f.endswith(".md") and f != "_index.md":
+            os.remove(os.path.join(destino, f))
+
+    geradas = 0
+    for a in autores:
+        if clean_ws(a["nome"]).lower() == "executivo municipal":
+            continue
+        aid = a["id"]
+        vids = vereadores_por_autor.get(aid, [])
+        ms = sorted(mandatos_por_autor.get(aid, []), key=lambda m: m.get("ano_eleicao") or 0, reverse=True)
+        if not vids and not ms:
+            continue
+        nome = a["nome"]
+        slug = slugify(nome)
+        sessoes_presentes = set()
+        for vid in vids:
+            sessoes_presentes |= presencas_por_vereador.get(vid, set())
+        presencas = len(sessoes_presentes)
+        pct = round(100 * presencas / len(sessoes)) if sessoes else 0
+        votos_set = set()
+        for vid in vids:
+            for x in votos_por_vereador.get(vid, []):
+                votos_set.add((x["votacao_id"], x["voto"]))
+        favor = sum(1 for _, vv in votos_set if vv == "A Favor")
+        contra = sum(1 for _, vv in votos_set if vv == "Contra")
+        abst = sum(1 for _, vv in votos_set if vv == "Abstenção")
+        ps = [p for p in props_por_autor.get(aid, []) if p]
+        latest = ms[0] if ms else {}
+        partido = s(latest.get("partido")) or next((partido_por_vereador.get(vid, "") for vid in vids if partido_por_vereador.get(vid)), "")
+        atual = any((m.get("ano_eleicao") == 2024 and m.get("eleito")) for m in ms)
+        anterior = any((m.get("ano_eleicao") == 2020 and m.get("eleito")) for m in ms)
+
+        fm = [
+            "---",
+            f"title: {yq(nome)}",
+            f"slug: {yq(slug)}",
+            'tipo_pagina: "vereador"',
+            f"partido: {yq(partido)}",
+            f"presencas: {presencas}",
+            f"pct_presenca: {pct}",
+            f"votos_favor: {favor}",
+            f"votos_contra: {contra}",
+            f"abstencoes: {abst}",
+            f"n_proposicoes: {len(ps)}",
+            f"atual: {'true' if atual else 'false'}",
+            f"anterior: {'true' if anterior else 'false'}",
+            f"description: {yq(f'{nome} — vereador(a) da Câmara Municipal de Pinheiro: mandato, partido, presença, votações e proposições.')}",
+            "---",
+            "",
+        ]
+        body = ['<div class="pmeta">']
+        if partido:
+            body.append(f'<span class="chip ok">{esc(partido)}</span>')
+        if atual:
+            body.append('<span class="chip vig">Legislatura 2025–2028</span>')
+        if anterior:
+            body.append('<span class="chip ver">Legislatura 2021–2024</span>')
+        if latest.get("situacao_tse"):
+            sit = rotulo_tse(latest.get("situacao_tse"))
+            body.append(f'<span class="chip ok">{esc(sit)}</span>')
+        body.append("</div>")
+        if latest.get("votos"):
+            body.append(f'<p class="small">{int(latest["votos"])} votos em {esc(latest.get("ano_eleicao"))}'
+                        + (f' · {esc(rotulo_tse(latest.get("situacao_tse")))}' if latest.get("situacao_tse") else "")
+                        + "</p>")
+
+        body.append('<div class="stats-strip">')
+        body.append(f'<div class="stat"><span class="n">{len(ps)}</span><span class="l">proposições</span></div>')
+        body.append(f'<div class="stat"><span class="n">{presencas}</span><span class="l">presenças ({pct}%)</span></div>')
+        body.append(f'<div class="stat"><span class="n">{favor}</span><span class="l">votos a favor</span></div>')
+        body.append(f'<div class="stat"><span class="n">{contra}</span><span class="l">contra</span></div>')
+        body.append(f'<div class="stat"><span class="n">{abst}</span><span class="l">abstenções</span></div>')
+        body.append('</div>')
+
+        body.append("<h2>Mandatos e candidaturas</h2>")
+        if ms:
+            body.append('<div class="plist" style="--cols:170px minmax(0,1fr) 200px">')
+            body.append('<div class="plist-head"><span>Legislatura</span><span>Partido e votos</span><span>Situação no TSE</span></div>')
+            for m in ms:
+                leg = m.get("legislatura") or str(m.get("ano_eleicao") or "")
+                if not m.get("eleito"):
+                    leg = f"Candidatura {m.get('ano_eleicao') or ''}".strip()
+                sit = rotulo_tse(m.get("situacao_tse")) or ("Eleito(a)" if m.get("eleito") else "")
+                body.append(
+                    f'<div class="plist-row"><div><strong>{esc(leg)}</strong></div>'
+                    f'<div>{esc(m.get("partido") or "")} · {int(m.get("votos") or 0)} votos</div>'
+                    f'<div class="small">{esc(sit)}</div></div>')
+            body.append("</div>")
+        else:
+            body.append('<p class="empty">Sem mandato ou candidatura localizada no TSE.</p>')
+
+        if ps:
+            body.append(f"<h2>Proposições ({len(ps)})</h2>")
+            by_year = Counter(str(p.get("ano") or "") for p in ps if re.fullmatch(r"\d{4}", str(p.get("ano") or "")))
+            if by_year:
+                body.append('<p class="small">' + " · ".join(f"{ano}: {n}" for ano, n in sorted(by_year.items(), reverse=True)) + "</p>")
+            by_tipo = Counter(PROP_TIPO_LABEL.get(p.get("tipo"), p.get("tipo") or "Outro") for p in ps)
+            body.append('<p class="small">' + " · ".join(f"{k}: {n}" for k, n in by_tipo.most_common(5)) + "</p>")
+            body.append('<div class="plist" style="--cols:190px minmax(0,1fr) 120px">')
+            body.append('<div class="plist-head"><span>Proposição</span><span>Ementa</span><span>Situação</span></div>')
+            for p in sorted(ps, key=lambda x: (str(x.get("ano") or ""), x.get("id") or 0), reverse=True)[:15]:
+                ident = s(p.get("identificacao")) or f'{PROP_TIPO_LABEL.get(p.get("tipo"), p.get("tipo") or "Proposição")} {p.get("numero") or ""}'
+                body.append(
+                    f'<div class="plist-row"><div><span class="plist-id">{esc(ident)}</span></div>'
+                    f'<div><span class="clamp2">{esc(clamp(p.get("ementa"), 220))}</span></div>'
+                    f'<div class="small">{esc(s(p.get("situacao")) or "—")}</div></div>')
+            body.append("</div>")
+            if len(ps) > 15:
+                body.append(f'<p class="small">Mostrando as 15 mais recentes de {len(ps)} proposições registradas no acervo.</p>')
+
+        if sessoes_presentes:
+            body.append("<h2>Últimas sessões com presença</h2>")
+            body.append('<div class="plist" style="--cols:minmax(0,1fr) 120px">')
+            body.append('<div class="plist-head"><span>Sessão</span><span>Data</span></div>')
+            ult = sorted(sessoes_presentes, key=lambda sid: (sessao_info.get(sid, {}).get("data") or ""), reverse=True)[:5]
+            for sid in ult:
+                se = sessao_info[sid]
+                data = s(se.get("data"))[:10]
+                slug_s = f"{data}-{slugify(s(se.get('tipo')))}-{int(se.get('numero') or 0):03d}"
+                body.append(
+                    f'<div class="plist-row"><div><a class="plist-id" href="/sessoes/{slug_s}/">'
+                    f'Sessão {esc(se.get("tipo"))} {se.get("numero")}/{esc(data[:4])}</a></div>'
+                    f'<div class="small">{esc(br(data))}</div></div>')
+            body.append("</div>")
+
+        body.append('<p class="ed-voltar"><a href="/vereadores/">← Todos os vereadores</a> · <a href="/sessoes/">Sessões</a></p>')
+        open(os.path.join(destino, slug + ".md"), "w", encoding="utf-8").write(
+            "\n".join(fm) + "\n" + "\n".join(body) + "\n")
+        geradas += 1
+    return geradas
+
+
+# ----------------------------------------------------------------------------- diário oficial
+
+def gerar_diario(diario, links, out_root):
+    edicoes = sorted(diario.get("edicoes", []), key=lambda e: (s(e.get("data")), s(e.get("categoria")), s(e.get("numero"))))
+    atos = sorted(diario.get("atos", []), key=lambda a: (a.get("edicao_id"), a.get("ordem") or 0))
+    links_por_ato = defaultdict(list)
+    for l in links:
+        if l.get("ato_id"):
+            links_por_ato[l["ato_id"]].append(l)
+
+    por_edicao = defaultdict(list)
+    for a in atos:
+        por_edicao[a["edicao_id"]].append(a)
+
+    destino = os.path.join(out_root, "content", "diario")
+    os.makedirs(destino, exist_ok=True)
+    for f in os.listdir(destino):
+        if f.startswith("ed-") and f.endswith(".md"):
+            os.remove(os.path.join(destino, f))
+
+    geradas = 0
+    for e in edicoes:
+        numero = s(e["numero"])
+        categoria = (s(e.get("categoria")) or "EXECUTIVO").upper()
+        volume = s(e.get("volume"))
+        data = s(e["data"])[:10]
+        lista = sorted(por_edicao.get(e["id"], []), key=lambda a: a.get("ordem") or 0)
+        slug = "ed-" + categoria.lower() + "-" + re.sub(r"[^a-z0-9]+", "-", numero.lower()).strip("-")
+        cat_lbl = "Executivo" if categoria == "EXECUTIVO" else "Legislativo (Câmara)"
+        titulo = f"Diário Oficial nº {numero}"
+        desc = f"Diário Oficial nº {numero} de {br(data)} — {cat_lbl}: {len(lista)} atos."
+        fm = [
+            "---",
+            f"title: {yq(titulo)}",
+            f"date: {data}T00:00:00-03:00",
+            f"numero: {yq(numero)}",
+            f"volume: {yq(volume)}",
+            f"categoria: {yq(categoria)}",
+            f"categoria_label: {yq(cat_lbl)}",
+            f"data_fmt: {yq(br(data))}",
+            f"url_pdf: {yq(e.get('url_pdf'))}",
+            f"arquivo: {yq(e.get('arquivo'))}",
+            f"n_atos: {len(lista)}",
+            f"description: {yq(desc)}",
+            "---",
+            "",
+        ]
+        corpo = []
+        if lista:
+            for a in lista:
+                tag = esc(s(a.get("tipo")) or "ATO")
+                titulo_a = esc(clean_ws(a.get("titulo")) or s(a.get("numero_ato")) or "Ato")
+                partes = [f'<div class="ato-bloco" id="ato-{a.get("ordem") or 0}">',
+                          f'<span class="tag">{tag}</span>',
+                          f"<h3>{titulo_a}</h3>"]
+                meta = []
+                if a.get("orgao"):
+                    meta.append(esc(a["orgao"]))
+                if a.get("numero_ato"):
+                    meta.append(esc(a["numero_ato"]))
+                if a.get("pagina") is not None:
+                    meta.append(f"p. {a['pagina']}")
+                if meta:
+                    partes.append(f'<p class="org">{" · ".join(meta)}</p>')
+                partes.append(f'<p class="txt">{html_texto(a.get("texto") or "")}</p>')
+                lks = links_por_ato.get(a["id"], [])
+                if lks:
+                    itens = []
+                    for l in lks:
+                        rot = RELACAO_LABEL.get(l.get("relacao"), "Cita")
+                        itens.append(f'{esc(rot)}: <a href="{esc(l.get("url"))}">{esc(l.get("rotulo"))}</a>')
+                    partes.append(f'<p class="fonte">{" · ".join(itens)}</p>')
+                partes.append("</div>")
+                corpo.append("\n".join(partes))
+        else:
+            corpo.append('<p class="vazio">Esta edição não tem atos registrados no acervo.</p>')
+        if e.get("url_pdf"):
+            corpo.append(f'<p class="ed-voltar"><a href="{esc(e["url_pdf"])}" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>')
+        open(os.path.join(destino, slug + ".md"), "w", encoding="utf-8").write(
+            "\n".join(fm) + "\n" + "\n".join(corpo) + "\n")
+        geradas += 1
+    return geradas
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", default="tmp/d1", help="pasta com normas.json, camara.json, diario.json (e links.json)")
+    ap.add_argument("--repo", default=".", help="raiz do repositório entende-pinheiro")
+    ap.add_argument("--pdf-base", default="https://pub-3eda2201bb394590866d3cf4542e982c.r2.dev/documentos")
+    args = ap.parse_args()
+
+    def carrega(nome, padrao):
+        caminho = os.path.join(args.data, nome)
+        if not os.path.exists(caminho):
+            return padrao
+        with open(caminho, encoding="utf-8") as fh:
+            return json.load(fh)
+
+    normas_data = carrega("normas.json", {})
+    camara = carrega("camara.json", {})
+    diario = carrega("diario.json", {})
+    links = carrega("links.json", [])
+
+    rel = {
+        "normas": gerar_normas(normas_data, args.repo, args.pdf_base) if normas_data else 0,
+        "sessoes": gerar_sessoes(camara, args.repo) if camara else 0,
+        "vereadores": gerar_vereadores(camara, args.repo) if camara else 0,
+        "diario": gerar_diario(diario, links, args.repo) if diario else 0,
+    }
+    print(json.dumps(rel, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

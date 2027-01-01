@@ -96,6 +96,7 @@ def rodar_json(args):
             por_tipo.setdefault(x["tipo_citado"], {"citacoes": 0, "casadas": 0})["casadas"] += 1
             pares.append((e["categoria"], e["numero"], e["volume"], a["ordem"], x))
             links_json.append({
+                "ato_id": a.get("id"),
                 "categoria": e["categoria"], "numero_edicao": e["numero"], "volume": e["volume"],
                 "ordem": a["ordem"], "norma_id": dc.s(x["norma"].get("id")),
                 "rotulo": dc.rotulo_norma(x["norma"]), "url": dc.url_norma(x["norma"].get("id")),
@@ -155,6 +156,7 @@ def rodar_sqlite(args):
             )
             inseridos += cur.rowcount
             links_json.append({
+                "ato_id": r["id"],
                 "categoria": r["categoria"], "numero_edicao": r["edicao_numero"], "volume": r["volume"],
                 "ordem": r["ordem"], "norma_id": dc.s(x["norma"].get("id")),
                 "rotulo": dc.rotulo_norma(x["norma"]), "url": dc.url_norma(x["norma"].get("id")),
