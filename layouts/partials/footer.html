@@ -1,3 +1,12 @@
+{{- $datas := slice -}}
+{{- range where .Site.RegularPages "Section" "sessoes" -}}{{ with .Params.data }}{{ $datas = $datas | append (printf "%v" .) }}{{ end }}{{ end -}}
+{{- range first 1 ((where .Site.RegularPages "Section" "diario").ByDate.Reverse) -}}{{ $datas = $datas | append (.Date.Format "2006-01-02") }}{{ end -}}
+{{- $atualizado := now.Format "02/01/2006" -}}
+{{- if $datas -}}
+{{- $ord := sort $datas -}}
+{{- $max := printf "%v" (index $ord (sub (len $ord) 1)) -}}
+{{- if ge (len $max) 10 -}}{{- $atualizado = printf "%s/%s/%s" (substr $max 8 2) (substr $max 5 2) (substr $max 0 4) -}}{{- end -}}
+{{- end -}}
 <footer class="site">
   <div class="wrap">
     <div class="nletter">
@@ -36,7 +45,7 @@
     </div>
     <div class="fnote">
       <span>Site independente: <strong>não é órgão oficial</strong> da Prefeitura, da Câmara Municipal ou do Diário Oficial de Pinheiro. Cada página aponta a fonte oficial.</span>
-      <span>Feito por Sivaldo Davi · tecnocivismo · atualizado em {{ now.Format "02/01/2006" }}</span>
+      <span>Feito por Sivaldo Davi · tecnocivismo · atualizado em {{ $atualizado }}</span>
     </div>
   </div>
 </footer>
