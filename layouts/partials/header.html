@@ -15,8 +15,7 @@
       <a href="/normas/"{{ if or (hasPrefix $p "/normas/") (hasPrefix $p "/busca/") }} class="on"{{ end }}>Leis</a>
       <a href="/diario/"{{ if hasPrefix $p "/diario/" }} class="on"{{ end }}>Diário Oficial</a>
       <a href="/problemas/"{{ if hasPrefix $p "/problemas/" }} class="on"{{ end }}>Povo</a>
-      <a href="/indicadores/"{{ if hasPrefix $p "/indicadores/" }} class="on"{{ end }}>Indicadores</a>
-      <a href="/contas/"{{ if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") }} class="on"{{ end }}>Contas</a>
+      <a href="/contas/"{{ if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") }} class="on"{{ end }}>Contas</a>
     </nav>
   </div>
   {{- partial "subnav.html" . -}}
