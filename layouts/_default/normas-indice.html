@@ -23,11 +23,12 @@
       </div>
       <div class="plist" style="--cols:220px minmax(0,1fr) 130px">
         <div class="plist-head"><span>Ato</span><span>Ementa</span><span>Situação</span></div>
-        {{- range sort $g.Pages "Params.data" "desc" }}
+        {{- range partial "normas-ordenadas-grupo.html" $g.Pages }}
+        {{- $n := .p }}
         <div class="plist-row">
-          <div><a class="plist-id" href="{{ .RelPermalink }}">{{ partial "nome-norma.html" . }}</a></div>
-          <div><span>{{ partial "ementa-norma.html" . | truncate 150 }}</span></div>
-          <div><span class="chip ok">{{ .Params.situacao_label }}</span></div>
+          <div><a class="plist-id" href="{{ $n.RelPermalink }}">{{ partial "nome-norma.html" $n }}</a></div>
+          <div><span>{{ partial "ementa-norma.html" $n | truncate 150 }}</span></div>
+          <div><span class="chip ok">{{ $n.Params.situacao_label }}</span></div>
         </div>
         {{- end }}
       </div>
@@ -40,12 +41,13 @@
       </div>
       <div class="plist" style="--cols:220px minmax(0,1fr) 90px 130px">
         <div class="plist-head"><span>Ato</span><span>Ementa</span><span>Ano</span><span>Situação</span></div>
-        {{- range sort .Pages "Params.data" "desc" }}
+        {{- range partial "normas-ordenadas-grupo.html" .Pages }}
+        {{- $n := .p }}
         <div class="plist-row">
-          <div><a class="plist-id" href="{{ .RelPermalink }}">{{ partial "nome-norma.html" . }}</a></div>
-          <div><span>{{ partial "ementa-norma.html" . | truncate 150 }}</span></div>
-          <div class="small">{{ .Params.ano }}</div>
-          <div><span class="chip ok">{{ .Params.situacao_label }}</span></div>
+          <div><a class="plist-id" href="{{ $n.RelPermalink }}">{{ partial "nome-norma.html" $n }}</a></div>
+          <div><span>{{ partial "ementa-norma.html" $n | truncate 150 }}</span></div>
+          <div class="small">{{ $n.Params.ano }}</div>
+          <div><span class="chip ok">{{ $n.Params.situacao_label }}</span></div>
         </div>
         {{- end }}
       </div>

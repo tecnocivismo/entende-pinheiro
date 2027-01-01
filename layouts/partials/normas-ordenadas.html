@@ -1,0 +1,7 @@
+{{- $lista := slice -}}
+{{- range where .Site.RegularPages "Section" "normas" -}}
+{{- $d := printf "%v" .Params.data -}}
+{{- if eq (len $d) 4 -}}{{- $d = printf "%s-01-01" $d -}}{{- end -}}
+{{- $lista = $lista | append (dict "p" . "d" $d) -}}
+{{- end -}}
+{{- return (sort $lista "d" "desc") -}}

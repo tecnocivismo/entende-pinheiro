@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $normas := sort (where .Site.RegularPages "Section" "normas") "Params.data" "desc" -}}
+{{- $normas := partial "normas-ordenadas.html" . -}}
 {{- $sessoes := sort (where .Site.RegularPages "Section" "sessoes") "Params.data" "desc" -}}
 {{- $edicoes := where .Site.RegularPages "Section" "diario" -}}
 {{- $veread := where .Site.RegularPages "Section" "vereadores" -}}
@@ -73,9 +73,10 @@
     {{- if $normas }}
     <div class="cards">
       {{- range first 3 $normas }}
-      <a class="card norm" href="{{ .RelPermalink }}">
-        <span class="date">{{ partial "nome-norma.html" . }}</span>
-        <h3>{{ partial "ementa-norma.html" . | truncate 110 }}</h3>
+      {{- $n := .p }}
+      <a class="card norm" href="{{ $n.RelPermalink }}">
+        <span class="date">{{ partial "nome-norma.html" $n }}</span>
+        <h3>{{ partial "ementa-norma.html" $n | truncate 110 }}</h3>
         <span class="more">Ler a norma →</span>
       </a>
       {{- end }}
