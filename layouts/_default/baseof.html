@@ -33,7 +33,7 @@
 <meta property="og:image:alt" content="Entende Pinheiro · Pinheiro (MA)">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" cleansorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/estilo.css">
 <link rel="stylesheet" href="/css/polimento.css">
@@ -41,13 +41,14 @@
 <link rel="stylesheet" href="/css/secoes.css">
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<a class="skip" href="#conteudo">Pular para o conteído</a>
 {{ partial "header.html" . }}
 <main id="conteudo">
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
 <button class="totop" type="button" aria-label="Voltar ao topo">↑ Topo</button>
+<script src="/js/atos.js" defer></script>
 <script src="/js/pagina.js" defer></script>
 </body>
 </html>
