@@ -219,7 +219,7 @@
       aplicar();
     });
   }
-  window.addEventListener("popstate", function () { lerURL(); aplicar(); });
+  window.addEventListener("popstate", function () { lerURL(); estado.tipo = estado.tipo; aplicar(); });
 
   lerURL();
   aplicar();
