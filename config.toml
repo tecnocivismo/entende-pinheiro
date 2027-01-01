@@ -1,7 +1,7 @@
 baseURL = "https://pinheiro.tecnocivismo.com.br/"
 languageCode = "pt-br"
 defaultContentLanguage = "pt-br"
-title = "entende-pinheiro"
+title = "Entende Pinheiro"
 timeZone = "America/Fortaleza"
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true

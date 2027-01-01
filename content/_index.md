@@ -1,4 +1,4 @@
 ---
-title: "entende-pinheiro"
+title: "Entende Pinheiro"
 n_acoes: 31
 ---
