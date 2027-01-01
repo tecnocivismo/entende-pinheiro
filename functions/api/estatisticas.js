@@ -46,6 +46,10 @@ export async function onRequestGet({ env }) {
     votosPartido,
     aprovacaoVotacoes,
     destinatarios,
+    localAutor,
+    temaAno,
+    votosPartidoTipo,
+    autoresVereador,
   ] = await Promise.all([
     env.DB.prepare("SELECT COUNT(*) AS n FROM normas").first(),
     env.DB.prepare(
@@ -181,6 +185,40 @@ export async function onRequestGet({ env }) {
         ORDER BY n DESC
         LIMIT 15`,
     ).all(),
+    env.DB.prepare(
+      `SELECT p.local AS local, a.nome AS autor, COUNT(*) AS n
+         FROM proposicoes p
+         JOIN proposicao_autor pa ON pa.proposicao_id = p.id
+         JOIN autores a ON a.id = pa.autor_id
+         JOIN vereador_autor va ON va.autor_id = a.id
+        WHERE p.local IS NOT NULL AND p.local <> ''
+        GROUP BY p.local, a.nome`,
+    ).all(),
+    env.DB.prepare(
+      `SELECT tema AS chave, ano, COUNT(*) AS n
+         FROM proposicoes
+        WHERE tema IS NOT NULL AND tema <> ''
+          AND length(ano) = 4 AND ano GLOB '[0-9][0-9][0-9][0-9]'
+          AND CAST(ano AS INTEGER) BETWEEN 2000 AND 2030
+        GROUP BY tema, ano`,
+    ).all(),
+    env.DB.prepare(
+      `SELECT COALESCE(ultimo.partido, vp.partido_final, 'Sem partido') AS partido,
+              p.tipo AS tipo, vo.voto AS voto, COUNT(*) AS n
+         FROM voto vo
+         JOIN vereador vd ON vd.id = vo.vereador_id
+         LEFT JOIN vereador_autor va ON va.vereador_id = vd.id
+         LEFT JOIN autor_mandato ultimo ON ultimo.autor_id = va.autor_id
+              AND ultimo.ano_eleicao = (SELECT MAX(m.ano_eleicao)
+                                          FROM autor_mandato m
+                                         WHERE m.autor_id = va.autor_id)
+         LEFT JOIN vereador_partido vp ON vp.vereador_id = vd.id
+         JOIN votacao v ON v.id = vo.votacao_id
+         JOIN materia_proposicao mp ON mp.materia_id = v.materia_id
+         JOIN proposicoes p ON p.id = mp.proposicao_id
+        GROUP BY partido, p.tipo, vo.voto`,
+    ).all(),
+    env.DB.prepare("SELECT DISTINCT autor_id FROM vereador_autor").all(),
   ]);
 
   const totalSessoes = camaraResumo?.sessoes || 0;
@@ -237,6 +275,138 @@ export async function onRequestGet({ env }) {
     votosMap.set(v.partido, d);
   }
 
+  // Cruzamentos: local x autor vereador
+  const chaveLocal = (valor) =>
+    String(valor)
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  const locMap = new Map();
+  for (const r of localAutor.results || []) {
+    const k = chaveLocal(r.local);
+    const d = locMap.get(k) || {
+      chave: k,
+      total: 0,
+      autores: new Map(),
+      variantes: new Map(),
+    };
+    d.total += r.n;
+    d.autores.set(r.autor, (d.autores.get(r.autor) || 0) + r.n);
+    const rotulo = localRotulo(r.local);
+    d.variantes.set(rotulo, (d.variantes.get(rotulo) || 0) + r.n);
+    locMap.set(k, d);
+  }
+  const autorLocalTotal = new Map();
+  for (const d of locMap.values()) {
+    for (const [autor, n] of d.autores) {
+      autorLocalTotal.set(autor, (autorLocalTotal.get(autor) || 0) + n);
+    }
+  }
+  const autoresLocalTop = [...autorLocalTotal.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 8)
+    .map((x) => x[0]);
+  let propsComLocal = 0;
+  const locaisTop = [...locMap.values()]
+    .sort((a, b) => b.total - a.total || a.chave.localeCompare(b.chave))
+    .slice(0, 10)
+    .map((d) => {
+      const rotulo = [...d.variantes.entries()].sort(
+        (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+      )[0][0];
+      const por_autor = {};
+      let soma = 0;
+      for (const autor of autoresLocalTop) {
+        const n = d.autores.get(autor) || 0;
+        por_autor[autor] = n;
+        soma += n;
+      }
+      return { local: rotulo, total: d.total, por_autor, outros: d.total - soma };
+    });
+  for (const d of locMap.values()) propsComLocal += d.total;
+
+  // Cruzamento: tema x ano
+  const temaAnoMap = new Map();
+  const anosTemaSet = new Set();
+  for (const r of temaAno.results || []) {
+    const tema = rotuloTema(r.chave) || "Sem tema";
+    const ano = String(r.ano);
+    anosTemaSet.add(ano);
+    const d = temaAnoMap.get(tema) || { tema, total: 0, por_ano: {} };
+    d.total += r.n;
+    d.por_ano[ano] = (d.por_ano[ano] || 0) + r.n;
+    temaAnoMap.set(tema, d);
+  }
+  const anosTema = [...anosTemaSet].sort();
+  const temasAno = [...temaAnoMap.values()].sort(
+    (a, b) => b.total - a.total || a.tema.localeCompare(b.tema),
+  );
+
+  // Cruzamento: presença x proposições, por vereador
+  const autoresVereadorSet = new Set(
+    (autoresVereador.results || []).map((x) => x.autor_id),
+  );
+  const autorPorId = new Map(
+    (autoresPartidos.results || []).map((a) => [a.id, a]),
+  );
+  const presencaProposicoes = [...autoresVereadorSet]
+    .map((id) => {
+      const a = autorPorId.get(id) || {};
+      const presencas = presencasPorAutor.get(id) || 0;
+      return {
+        nome: a.nome || "",
+        partido: a.partido || "Sem partido",
+        presencas,
+        pct_presenca: totalSessoes
+          ? Math.round((100 * presencas) / totalSessoes)
+          : 0,
+        proposicoes: a.props || 0,
+      };
+    })
+    .filter((x) => x.nome)
+    .sort(
+      (a, b) =>
+        b.proposicoes - a.proposicoes ||
+        b.presencas - a.presencas ||
+        a.nome.localeCompare(b.nome),
+    );
+
+  // Cruzamento: votos por partido x tipo de proposição
+  const votosTipoMap = new Map();
+  const tipoVotoTotal = new Map();
+  for (const r of votosPartidoTipo.results || []) {
+    const partido = r.partido || "Sem partido";
+    const tipo = PROP_TIPO_LABEL[r.tipo] || r.tipo || "Outro";
+    const d = votosTipoMap.get(partido) || {
+      partido,
+      total: 0,
+      por_tipo: {},
+    };
+    const c = d.por_tipo[tipo] || { favor: 0, contra: 0, abstencao: 0 };
+    if (r.voto === "A Favor") c.favor += r.n;
+    else if (r.voto === "Contra") c.contra += r.n;
+    else if (r.voto === "Abstenção") c.abstencao += r.n;
+    d.por_tipo[tipo] = c;
+    d.total += r.n;
+    votosTipoMap.set(partido, d);
+    tipoVotoTotal.set(tipo, (tipoVotoTotal.get(tipo) || 0) + r.n);
+  }
+  const tiposVoto = [...tipoVotoTotal.entries()]
+    .filter(([, n]) => n >= 50)
+    .sort((a, b) => b[1] - a[1])
+    .map((x) => x[0]);
+  const votosPorTipoPartido = [...votosTipoMap.values()]
+    .sort((a, b) => b.total - a.total)
+    .map((d) => {
+      const por_tipo = {};
+      for (const tipo of tiposVoto) {
+        por_tipo[tipo] = d.por_tipo[tipo] || { favor: 0, contra: 0, abstencao: 0 };
+      }
+      return { partido: d.partido, total: d.total, por_tipo };
+    });
+
   const cruzadas = new Map();
   for (const linha of normasCruzadas.results || []) {
     const d = cruzadas.get(linha.tipo) || { tipo: linha.tipo, total: 0 };
@@ -279,6 +449,7 @@ export async function onRequestGet({ env }) {
         .map((x) => ({
           tipo: PROP_TIPO_LABEL[x.tipo] || x.tipo,
           total: x.total,
+          aprovadas: x.aprovadas,
           pct: Math.round((100 * x.aprovadas) / x.total),
         })),
     },
@@ -315,9 +486,20 @@ export async function onRequestGet({ env }) {
         .map((x) => ({
           tipo: PROP_TIPO_LABEL[x.tipo] || x.tipo,
           total: x.total,
+          aprovadas: x.aprovadas,
           pct: Math.round((100 * x.aprovadas) / x.total),
         })),
       destinatarios: destinatarios.results || [],
+    },
+    cruzamentos: {
+      local_autor: {
+        autores: autoresLocalTop,
+        locais: locaisTop,
+        com_local: propsComLocal,
+      },
+      tema_ano: { anos: anosTema, linhas: temasAno },
+      presenca_proposicoes: presencaProposicoes,
+      votos_partido_tipo: { tipos: tiposVoto, partidos: votosPorTipoPartido },
     },
   });
 }
