@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $d := .Site.Data.diario_camara -}}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Diário Oficial · Câmara Municipal</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Content }}{{ . }}{{ end }}
+  {{- with $d }}
+  {{- range .meses }}
+  <section class="mes" id="mes-{{ .id }}">
+    <div class="mes-head"><h2>{{ .rotulo }}</h2><span class="small">{{ .n }}{{ if eq (int .n) 1 }} edição{{ else }} edições{{ end }}</span></div>
+    {{- range .edicoes }}
+    <a class="ed" href="{{ .url_pdf }}" target="_blank" rel="noopener"><span class="ednum">nº {{ .numero }}</span><span class="edinfo"><p>Diário Oficial Eletrônico da Câmara</p><span class="edview">Abrir o PDF oficial ↗</span></span><span class="edday">{{ .data_fmt }}</span></a>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{- end }}
+  <p class="ed-voltar"><a href="/diario/">← Diário Oficial do Executivo e do Legislativo</a></p>
+</div>
+{{ end }}

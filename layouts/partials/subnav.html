@@ -15,6 +15,12 @@
   <a href="/orcamento-2027/"{{ if hasPrefix $p "/orcamento-2027/" }} class="on"{{ end }}>Orçamento 2027</a>
   <a href="/quanto-eu-pago/"{{ if hasPrefix $p "/quanto-eu-pago/" }} class="on"{{ end }}>Quanto eu pago</a>
 </div></div>
+{{- else if hasPrefix $p "/diario/" -}}
+<div class="subnav"><div class="wrap">
+  <span class="snav-label">Diário Oficial</span>
+  <a href="/diario/"{{ if eq $p "/diario/" }} class="on"{{ end }}>Executivo e Legislativo</a>
+  <a href="/diario/camara/"{{ if hasPrefix $p "/diario/camara/" }} class="on"{{ end }}>Câmara</a>
+</div></div>
 {{- else if hasPrefix $p "/normas/" -}}
 <div class="subnav"><div class="wrap">
   <span class="snav-label">Leis</span>
