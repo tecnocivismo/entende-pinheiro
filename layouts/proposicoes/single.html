@@ -1,9 +1,8 @@
 {{ define "main" }}
 {{- $aut := partial "autoria-proposicao.html" . -}}
 {{- $corpo := printf "%s" .Content -}}
-{{- if ne $aut "Sem autoria registrada" -}}
-  {{- $corpo = replace $corpo "<dd>Sem autoria registrada</dd>" (printf "<dd>%s</dd>" $aut) -}}
-{{- end -}}
+{{- $corpo = replace $corpo "<dd>Sem autoria registrada</dd>" (printf "<dd>%s</dd>" $aut) -}}
+{{- $corpo = replace $corpo "<dd>Executivo Municipal</dd>" (printf "<dd>%s</dd>" $aut) -}}
 <article class="wrap page">
   <header class="prop-hero">
     <p class="idline">{{ with .Params.tipo_label }}{{ . }}{{ end }}{{ with .Params.ano }} · {{ . }}{{ end }}</p>
