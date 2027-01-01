@@ -1,5 +1,7 @@
 # Virada de 21:00 — o que este repositório já tem e o que falta
 
+> **Nota de 01/01/2027:** documento histórico do planejamento de 31/12/2026. Depois dele: o relato de problemas foi removido e `/problemas/` virou `/prefeitos/acoes/` (301); o tema claro e a revisão de layout foram aplicados; a arquitetura atual está em [ARQUITETURA.md](ARQUITETURA.md) e a migração dos sites antigos em [MIGRACAO-SITES-ANTIGOS.md](MIGRACAO-SITES-ANTIGOS.md).
+
 Feito em 31/12/2026, antes das 21:00, só com o que não toca no D1 nem no PocketBase.
 
 ## Contrato de caminhos
