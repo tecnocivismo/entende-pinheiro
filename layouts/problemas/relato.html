@@ -1,0 +1,65 @@
+{{ define "main" }}
+<style>
+.relato-form{display:grid;gap:14px;max-width:640px;background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;margin:18px 0}
+.relato-form .field{display:grid;gap:6px}
+.relato-form label{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.relato-form input,.relato-form select,.relato-form textarea{width:100%;padding:12px 14px;font-size:16px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:inherit}
+.relato-form textarea{min-height:140px;resize:vertical}
+.relato-form .btn{justify-self:start}
+.relato-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.relato-form .nstatus{margin:0;min-height:1.4em;font-size:15px;font-weight:600}
+.relato-form .nstatus.ok{color:var(--accent)}
+.relato-form .nstatus.error{color:var(--red-l)}
+@media(max-width:720px){.relato-form{padding:18px}}
+</style>
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow"><a href="/problemas/" style="color:inherit">Problemas do povo</a></p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="prose">{{ .Content }}</div>
+
+  <form class="relato-form" id="relato-form" method="post" action="/api/relato" novalidate>
+    <div class="field">
+      <label for="tipo">Tipo de problema</label>
+      <select id="tipo" name="tipo" required>
+        <option value="">Escolha...</option>
+        <option value="buraco">Buraco na rua</option>
+        <option value="lixo">Lixo</option>
+        <option value="iluminacao">Iluminação</option>
+        <option value="agua">Água</option>
+        <option value="esgoto">Esgoto</option>
+        <option value="outro">Outro</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="bairro">Bairro</label>
+      <input id="bairro" name="bairro" maxlength="80" required placeholder="Ex.: Matriz">
+    </div>
+    <div class="field">
+      <label for="descricao">O que acontece</label>
+      <textarea id="descricao" name="descricao" maxlength="1500" required placeholder="Ex.: buraco fundo na frente da escola, na Rua ..."></textarea>
+    </div>
+    <div class="field">
+      <label for="nome">Seu nome (opcional)</label>
+      <input id="nome" name="nome" maxlength="80" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="foto">Foto (opcional)</label>
+      <input id="foto" name="foto" type="file" accept="image/*">
+      <p class="small">A foto é reduzida antes do envio.</p>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label for="website">Não preencha este campo</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <button class="btn" type="submit">Enviar relato</button>
+    <p class="nstatus" id="relato-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <p class="small">Os envios são revisados antes de aparecer na lista. Suas informações (nome e foto) são opcionais. Este site não é um canal oficial da Prefeitura.</p>
+</div>
+<script src="/js/relato.js" defer></script>
+{{ end }}
