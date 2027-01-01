@@ -14,14 +14,14 @@
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{- if $pages }}
   <div class="cards">
-    {{- range sort $pages "Params.data_iso" "desc" }}
+    {{- range sort $pages "Params.data" "desc" }}
     <a class="card norm" href="{{ .RelPermalink }}">
       <div class="top">
-        <span class="tipo">{{ with .Params.tipo_label }}{{ . }} {{ end }}{{ .Params.numero }}</span>
+        <span class="tipo">{{ partial "nome-norma.html" . }}</span>
         {{- with .Params.situacao_label }}<span class="chip ok">{{ . }}</span>{{ end }}
         {{- with .Params.data }}<span class="when">{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
       </div>
-      <p class="ementa">{{ .Params.ementa | default .Title }}</p>
+      <p class="ementa">{{ partial "ementa-norma.html" . | truncate 160 }}</p>
       <span class="more">Ler a norma →</span>
     </a>
     {{- end }}

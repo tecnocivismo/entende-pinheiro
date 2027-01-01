@@ -1,0 +1,12 @@
+{{- $t := .Params.tipo_label | default "Norma" -}}
+{{- $n := .Params.numero | default "" -}}
+{{- $ano := .Params.ano | default "" -}}
+{{- $ns := printf "%v" $n -}}
+{{- $as := printf "%v" $ano -}}
+{{- if and (ne $ns "") (eq (len (findRE "^[0-9]+$" $ns)) 1) (ne $as "") -}}
+{{- printf "%s %s/%s" $t $ns $as -}}
+{{- else if ne $ns "" -}}
+{{- printf "%s %s" $t $ns -}}
+{{- else -}}
+{{- .Title -}}
+{{- end -}}

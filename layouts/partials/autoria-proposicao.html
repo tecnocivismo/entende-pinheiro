@@ -1,0 +1,12 @@
+{{- $a := .Params.autores_txt | default "" -}}
+{{- if or (eq $a "") (eq $a "Sem autoria registrada") -}}
+  {{- $e := .Params.ementa | default "" -}}
+  {{- $id := .Params.identificacao | default "" -}}
+  {{- if or (findRE "(?i)do executivo" $e) (in (slice "PLO-015/2026" "PLO-019/2026") $id) -}}
+    {{- "Poder Executivo" -}}
+  {{- else -}}
+    {{- "Sem autoria registrada" -}}
+  {{- end -}}
+{{- else -}}
+  {{- $a -}}
+{{- end -}}

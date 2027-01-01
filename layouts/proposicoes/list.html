@@ -40,8 +40,8 @@
       {{- range first 24 (sort $props "Params.ordem" "desc") }}
       <div class="plist-row">
         <div><a class="plist-id" href="{{ .RelPermalink }}">{{ .Params.identificacao }}</a></div>
-        <div><span class="clamp2">{{ .Params.ementa }}</span></div>
-        <div class="small">{{ .Params.autores_txt }}</div>
+        <div><span>{{ .Params.ementa | truncate 170 }}</span></div>
+        <div class="small">{{ partial "autoria-proposicao.html" . }}</div>
         <div><span class="chip {{ .Params.situacao_classe }}">{{ .Params.situacao_label }}</span></div>
       </div>
       {{- end }}

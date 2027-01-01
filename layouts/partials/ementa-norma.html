@@ -1,0 +1,14 @@
+{{- $e := .Params.ementa | default "" | strings.TrimSpace -}}
+{{- if eq $e "" -}}
+{{- "Ementa oficial ainda não registrada." -}}
+{{- else -}}
+{{- $teste := $e | lower | replaceRE "\\s+" " " -}}
+{{- with .Params.tipo_label -}}{{- $teste = replace $teste (. | lower) "" -}}{{- end -}}
+{{- $teste = replaceRE "(?i)\\bn[º°o]\\.?\\s*" "" $teste -}}
+{{- $teste = replaceRE "[0-9./()-]+" "" $teste -}}
+{{- if eq (strings.TrimSpace $teste) "" -}}
+{{- "Ementa oficial ainda não registrada." -}}
+{{- else -}}
+{{- $e -}}
+{{- end -}}
+{{- end -}}

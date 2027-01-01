@@ -38,16 +38,17 @@
     {{- if $sessoes }}
     <div class="cards">
       {{- range first 6 $sessoes }}
+      {{- $np := .Params.n_presentes | default 0 | int -}}
+      {{- $npa := .Params.n_pauta | default 0 | int -}}
+      {{- $nv := .Params.n_votacoes | default 0 | int -}}
       <a class="card" href="{{ .RelPermalink }}">
         <span class="date">{{ with .Params.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
         <h3>{{ .Title }}</h3>
-        <p>{{ .Params.n_presentes }} presentes · {{ .Params.n_pauta }} matérias na pauta · {{ .Params.n_votacoes }} votações</p>
+        <p>{{ $np }} {{ if eq $np 1 }}presente{{ else }}presentes{{ end }} · {{ $npa }} {{ if eq $npa 1 }}matéria na pauta{{ else }}matérias na pauta{{ end }} · {{ $nv }} {{ if eq $nv 1 }}votação{{ else }}votações{{ end }}</p>
         <span class="more">Ver sessão →</span>
       </a>
       {{- end }}
     </div>
-    {{- else }}
-    <p class="vazio">Nenhuma sessão carregada ainda. As sessões aparecem aqui em ordem de data, com o que foi discutido e votado em cada uma.</p>
     {{- end }}
   </section>
 </div>

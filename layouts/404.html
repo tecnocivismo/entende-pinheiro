@@ -3,8 +3,12 @@
   <header class="pagehead">
     <p class="eyebrow">Erro 404</p>
     <h1>Página não encontrada</h1>
-    <p class="lead">O endereço não existe ou mudou.</p>
+    <p class="lead">O endereço não existe ou mudou. Busque pelo que procura:</p>
   </header>
+  <form class="busca-form" action="/busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Ex.: alvará, REURB, merenda, contrato..." aria-label="Buscar no site">
+    <button class="btn" type="submit">Buscar</button>
+  </form>
   <div class="prose"><p><a href="/">Voltar para o início</a> · <a href="/normas/">Leis</a> · <a href="/camara/">Câmara</a> · <a href="/diario/">Diário Oficial</a></p></div>
 </div>
 {{ end }}

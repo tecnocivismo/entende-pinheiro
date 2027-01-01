@@ -1,7 +1,7 @@
 {{ define "main" }}
-{{- $normas := sort (where .Site.RegularPages "Section" "normas") "Params.data_iso" "desc" -}}
-{{- $sessoes := sort (where .Site.RegularPages "Section" "sessoes") "Params.data_iso" "desc" -}}
-{{- $edicoes := sort (where .Site.RegularPages "Section" "diario") "Date" "desc" -}}
+{{- $normas := sort (where .Site.RegularPages "Section" "normas") "Params.data" "desc" -}}
+{{- $sessoes := sort (where .Site.RegularPages "Section" "sessoes") "Params.data" "desc" -}}
+{{- $edicoes := where .Site.RegularPages "Section" "diario" -}}
 {{- $veread := where .Site.RegularPages "Section" "vereadores" -}}
 {{- $all := where .Site.RegularPages "Section" "proposicoes" -}}
 {{- $props := slice -}}
@@ -51,10 +51,13 @@
     {{- if $sessoes }}
     <div class="cards" style="margin-top:16px">
       {{- range first 3 $sessoes }}
+      {{- $np := .Params.n_presentes | default 0 | int -}}
+      {{- $npa := .Params.n_pauta | default 0 | int -}}
+      {{- $nv := .Params.n_votacoes | default 0 | int -}}
       <a class="card" href="{{ .RelPermalink }}">
-        <span class="date">{{ with .Params.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
+        <span class="date">{{ with .Params.data }}{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}{{ end }}{{ with .Params.resultados }} · {{ . }}{{ end }}</span>
         <h3>{{ .Title }}</h3>
-        <p>{{ .Params.n_presentes }} presentes · {{ .Params.n_pauta }} matérias na pauta · {{ .Params.n_votacoes }} votações</p>
+        <p>{{ $np }} {{ if eq $np 1 }}presente{{ else }}presentes{{ end }} · {{ $npa }} {{ if eq $npa 1 }}matéria na pauta{{ else }}matérias na pauta{{ end }} · {{ $nv }} {{ if eq $nv 1 }}votação{{ else }}votações{{ end }}</p>
         <span class="more">Ver sessão →</span>
       </a>
       {{- end }}
@@ -70,9 +73,9 @@
     {{- if $normas }}
     <div class="cards">
       {{- range first 3 $normas }}
-      <a class="card" href="{{ .RelPermalink }}">
-        <span class="date">{{ with .Params.tipo_label }}{{ . }} {{ end }}{{ .Params.numero }}</span>
-        <h3>{{ .Params.ementa | default .Title | truncate 120 }}</h3>
+      <a class="card norm" href="{{ .RelPermalink }}">
+        <span class="date">{{ partial "nome-norma.html" . }}</span>
+        <h3>{{ partial "ementa-norma.html" . | truncate 110 }}</h3>
         <span class="more">Ler a norma →</span>
       </a>
       {{- end }}
@@ -87,11 +90,12 @@
     </div>
     {{- if $edicoes }}
     <div class="cards">
-      {{- range first 3 $edicoes }}
+      {{- range first 3 (sort $edicoes "Date" "desc") }}
+      {{- $na := .Params.n_atos | default 0 | int -}}
       <a class="card" href="{{ .RelPermalink }}">
         <span class="date">{{ .Date.Format "02/01/2006" }} · {{ .Params.categoria_label }}</span>
         <h3>{{ .Title }}</h3>
-        <p>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</p>
+        <p>{{ $na }} {{ if eq $na 1 }}ato{{ else }}atos{{ end }}</p>
         <span class="more">Ver edição e PDF →</span>
       </a>
       {{- end }}
@@ -128,17 +132,14 @@
     <p class="vazio">Buraco, lixo, iluminação, água: o que os moradores apontam, por bairro e por situação. {{ if $acoes }}Hoje a página reúne {{ $acoes }} ações e anúncios da prefeitura com fonte.{{ else }}Ainda sem relatos publicados neste acervo.{{ end }}</p>
   </section>
 
-  <section class="section" id="como-ler">
-    <div class="sec-head">
-      <h2>Como ler</h2>
-      <a class="see" href="/como-ler/">Guia e glossário →</a>
+  <section class="section" id="newsletter">
+    <div class="nletter" style="margin-bottom:0">
+      <div>
+        <h3>Receba o resumo da semana</h3>
+        <p>Toda sexta, o resumo da Câmara de Pinheiro em linguagem simples. Às segundas, um artigo a cada duas semanas. É grátis e pode sair quando quiser.</p>
+      </div>
+      <a class="btn" href="/newsletter/">Assinar de graça →</a>
     </div>
-    <div class="howto">
-      <div class="h-item"><b>Sessões e votações</b><span>O que foi discutido e quem votou o quê em cada sessão da Câmara.</span></div>
-      <div class="h-item"><b>Proposições</b><span>Quem propôs cada indicação, moção ou projeto e em que pé está.</span></div>
-      <div class="h-item"><b>Diário Oficial</b><span>O que a prefeitura publicou: contratos, licitações, decretos e nomeações.</span></div>
-    </div>
-    <p class="howto-note">Linguagem simples. Cada página aponta a fonte: a lei, a sessão ou a edição do Diário.</p>
   </section>
 
 </div>

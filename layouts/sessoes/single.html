@@ -13,9 +13,12 @@
       {{- with .Params.resultados }}<span>{{ . }}</span>{{ end }}
     </div>
     <div class="stats-strip" style="margin-bottom:0">
-      <div class="stat"><span class="n">{{ $np }}</span><span class="l">presentes</span></div>
-      <div class="stat"><span class="n">{{ $npa }}</span><span class="l">matérias na pauta</span></div>
-      <div class="stat"><span class="n">{{ $nv }}</span><span class="l">votações</span></div>
+      <div class="stat"><span class="n">{{ $np }}</span><span class="l">{{ if eq $np 1 }}presente{{ else }}presentes{{ end }}</span></div>
+      <div class="stat"><span class="n">{{ $npa }}</span><span class="l">{{ if eq $npa 1 }}matéria na pauta{{ else }}matérias na pauta{{ end }}</span></div>
+      <div class="stat"><span class="n">{{ $nv }}</span><span class="l">{{ if eq $nv 1 }}votação{{ else }}votações{{ end }}</span></div>
+    </div>
+    <div class="pmeta" style="margin-top:12px;margin-bottom:0">
+      <a class="btn ghost" href="https://wa.me/?text={{ urlquery (printf "%s — %s" .Title .Permalink) }}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
     </div>
   </header>
   <div class="prose">{{ .Content }}</div>

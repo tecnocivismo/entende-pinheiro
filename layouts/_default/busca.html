@@ -9,6 +9,23 @@
     <input type="search" name="q" id="busca-q" placeholder="Ex.: alvará, REURB, merenda, contrato..." aria-label="Buscar no site" autofocus>
     <button class="btn" type="submit">Buscar</button>
   </form>
+  <div class="filtros">
+    <label for="busca-tipo">Tipo
+      <select id="busca-tipo" name="tipo">
+        <option value="">Tudo</option>
+        <option value="norma">Leis e normas</option>
+        <option value="sessao">Sessões</option>
+        <option value="proposicao">Proposições</option>
+        <option value="diario">Diário Oficial</option>
+      </select>
+    </label>
+    <label for="busca-ano">Ano
+      <select id="busca-ano" name="ano">
+        <option value="">Todos</option>
+        {{ range seq 2026 -1 2002 }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      </select>
+    </label>
+  </div>
   <p class="small" id="busca-status" aria-live="polite"></p>
   <div id="busca-resultados"></div>
 </div>
