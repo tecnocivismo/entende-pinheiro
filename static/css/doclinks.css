@@ -1,0 +1,8 @@
+/* links de documento (PDF): o ícone é o link; o texto fica no aria-label/title */
+a.doc-pdf{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--green);vertical-align:middle;transition:border-color .15s,background-color .15s}
+a.doc-pdf:hover{border-color:var(--green-m);background:var(--accent-soft)}
+a.doc-pdf svg{display:block;width:17px;height:17px}
+.pmeta a.doc-pdf{vertical-align:middle}
+.ed-pdf{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--green);margin-top:4px}
+.ed-pdf svg{display:block;width:17px;height:17px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

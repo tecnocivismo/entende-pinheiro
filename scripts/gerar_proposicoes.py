@@ -14,6 +14,21 @@ foi pautada ou votada (com link) e o link do PDF oficial quando existe.
 
 from __future__ import annotations
 
+
+_ICONE_PDF = (
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/></svg>'
+)
+
+
+def link_pdf(href: str, rotulo: str) -> str:
+    """Link de PDF como ícone de documento; o texto vai para aria-label/title."""
+    return (
+        f'<a class="doc-pdf" href="{href}" target="_blank" rel="noopener" '
+        f'aria-label="{rotulo}" title="{rotulo}">{_ICONE_PDF}</a>'
+    )
+
 import argparse
 import html
 import json
@@ -303,7 +318,7 @@ def main() -> int:
             corpo.append('<dt>Sessões</dt><dd>Não há registro desta proposição em pauta ou votação no acervo.</dd>')
 
         if pdf_url:
-            corpo.append(f'<dt>Documento</dt><dd><a href="{esc(pdf_url)}" target="_blank" rel="noopener">PDF do documento oficial ↗</a></dd>')
+            corpo.append(f'<dt>Documento</dt><dd>{link_pdf(esc(pdf_url), "PDF do documento oficial")}</dd>')
         else:
             corpo.append('<dt>Documento</dt><dd>Sem PDF no acervo.</dd>')
 

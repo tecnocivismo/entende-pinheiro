@@ -11,7 +11,7 @@
 <div class="wrap">
 
   <section class="hero">
-    <p class="eyebrow">Pinheiro (MA) · Câmara, Prefeitura e leis</p>
+    <p class="eyebrow">Pinheiro (MA) · Legislativo, Executivo e leis</p>
     <h1>O que <em>Pinheiro</em> decide, explicado.</h1>
     <p class="lead">Leis e normas, sessões e votações da Câmara, o Diário Oficial e as contas da Prefeitura. Tudo num lugar só, com a fonte.</p>
     <form class="busca-form" action="/busca/" method="get" role="search" style="margin-top:22px;max-width:620px">
@@ -21,64 +21,12 @@
   </section>
 
   <section class="secoes" aria-label="Seções do site">
-    <a class="secbanner" href="/camara/">
-      <img src="/brand/banner-camara.svg" alt="" width="1200" height="180" decoding="async">
-      <span class="sb-body">
-        <b class="sb-tit">Câmara Municipal</b>
-        <span class="sb-sub">Sessões, proposições, vereadores e votações</span>
-        <span class="sb-meta">{{ len $sessoes }} sessões · {{ len $props }} proposições · {{ len $veread }} vereadores</span>
-        <span class="go">Abrir a Câmara →</span>
-      </span>
-    </a>
-
-    <a class="secbanner" href="/normas/">
-      <img src="/brand/banner-leis.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
-      <span class="sb-body">
-        <b class="sb-tit">Leis e normas</b>
-        <span class="sb-sub">Leis, decretos, portarias e resoluções</span>
-        <span class="sb-meta">{{ len $normas }} normas no acervo</span>
-        <span class="go">Ver as leis →</span>
-      </span>
-    </a>
-
-    <a class="secbanner" href="/diario/">
-      <img src="/brand/banner-diario.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
-      <span class="sb-body">
-        <b class="sb-tit">Diário Oficial</b>
-        <span class="sb-sub">Edições do Executivo e da Câmara, com os atos de cada uma</span>
-        <span class="sb-meta">{{ len $edicoes }} edições do Executivo</span>
-        <span class="go">Abrir o Diário →</span>
-      </span>
-    </a>
-
-    <a class="secbanner" href="/prefeitos/">
-      <img src="/brand/banner-prefeitura.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
-      <span class="sb-body">
-        <b class="sb-tit">Prefeitura</b>
-        <span class="sb-sub">Prefeitos, ações e anúncios do Executivo</span>
-        <span class="sb-meta">{{ len $prefeitos }} prefeitos · {{ $acoes }} ações e anúncios</span>
-        <span class="go">Ver a Prefeitura →</span>
-      </span>
-    </a>
-
-    <a class="secbanner" href="/contas/">
-      <img src="/brand/banner-contas.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
-      <span class="sb-body">
-        <b class="sb-tit">Contas públicas</b>
-        <span class="sb-sub">Orçamento 2027, contratos, obras, emendas, TCE e tributos</span>
-        <span class="sb-meta">Quanto entra, quanto sai e para onde vai</span>
-        <span class="go">Ver as contas →</span>
-      </span>
-    </a>
-    <a class="secbanner" href="/quem-representa/">
-      <img src="/brand/banner-representa.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
-      <span class="sb-body">
-        <b class="sb-tit">Quem representa Pinheiro</b>
-        <span class="sb-sub">Senadores, deputados federais e estaduais do Maranhão</span>
-        <span class="sb-meta">Votos em Pinheiro, emendas e patrimônio declarado</span>
-        <span class="go">Ver quem representa →</span>
-      </span>
-    </a>
+    <a class="secbanner" href="/camara/"><img src="/brand/banner-legislativo.svg" alt="Legislativo — sessões, votações, proposições e os vereadores de Pinheiro" width="1200" height="320" decoding="async"></a>
+    <a class="secbanner" href="/prefeitos/"><img src="/brand/banner-executivo.svg" alt="Executivo — prefeitos, secretarias, Diário Oficial e o que a Prefeitura faz" width="1200" height="320" loading="lazy" decoding="async"></a>
+    <a class="secbanner" href="/normas/"><img src="/brand/banner-leis.svg" alt="Leis — normas do município com texto integral e link para o PDF oficial" width="1200" height="320" loading="lazy" decoding="async"></a>
+    <a class="secbanner" href="/diario/"><img src="/brand/banner-diario.svg" alt="Diário Oficial — edições do Executivo e da Câmara com os atos por tipo" width="1200" height="320" loading="lazy" decoding="async"></a>
+    <a class="secbanner" href="/contas/"><img src="/brand/banner-contas.svg" alt="Contas — orçamento, contratos, obras, emendas, TCE e transparência" width="1200" height="320" loading="lazy" decoding="async"></a>
+    <a class="secbanner" href="/quem-representa/"><img src="/brand/banner-representa.svg" alt="Quem representa — deputados federais, senadores e estaduais do Maranhão" width="1200" height="320" loading="lazy" decoding="async"></a>
   </section>
 
   <section class="section" id="numeros" style="padding-top:8px">

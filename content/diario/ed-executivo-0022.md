@@ -59,4 +59,4 @@ description: "Diário Oficial nº 0022 de 04/02/2026 — Executivo: 6 atos."
 <p class="fonte">Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
 </section>
-<p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_f1658fea-292e-4c76-97ad-836ee4ca1633.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>
+<p class="ed-voltar"><a class="doc-pdf" href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-m_f1658fea-292e-4c76-97ad-836ee4ca1633.pdf" target="_blank" rel="noopener" aria-label="PDF oficial da edição" title="PDF oficial da edição"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/></svg></a></p>

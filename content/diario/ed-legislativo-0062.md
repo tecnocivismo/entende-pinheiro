@@ -25,4 +25,4 @@ description: "Diário Oficial nº 0062 de 17/04/2026 — Legislativo (Câmara): 
 <p class="fonte">Publicada também como: <a href="/normas/site_dl_071_2026/">Decreto Legislativo 071/2026</a> · Cita: <a href="/normas/lom/">Lei Orgânica LOM</a></p>
 </div>
 </section>
-<p class="ed-voltar"><a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_df62c007-1799-4649-90d3-7ed8c54e12cc.pdf" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>
+<p class="ed-voltar"><a class="doc-pdf" href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_df62c007-1799-4649-90d3-7ed8c54e12cc.pdf" target="_blank" rel="noopener" aria-label="PDF oficial da edição" title="PDF oficial da edição"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/></svg></a></p>

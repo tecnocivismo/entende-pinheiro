@@ -8,7 +8,7 @@
     <div class="pmeta">
       {{- with .Params.data }}<span>{{ if ge (len .) 10 }}{{ substr . 8 2 }}/{{ substr . 5 2 }}/{{ substr . 0 4 }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
       {{- with .Params.situacao_label }}<span class="chip ok">{{ . }}</span>{{ end }}
-      {{- with .Params.pdf_url }}<a href="{{ . }}" target="_blank" rel="noopener">PDF oficial ↗</a>{{ end }}
+      {{- with .Params.pdf_url }}<a class="doc-pdf" href="{{ . }}" target="_blank" rel="noopener" aria-label="PDF oficial da norma" title="PDF oficial da norma">{{ partial "icone-pdf.html" . }}</a>{{ end }}
     </div>
     {{- with .Site.Data.diario_norma }}
     {{- $dn := index . $slug }}

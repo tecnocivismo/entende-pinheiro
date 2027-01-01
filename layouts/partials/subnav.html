@@ -1,7 +1,7 @@
 {{- $p := .RelPermalink -}}
 {{- if hasPrefix $p "/quem-representa/" -}}
 <div class="subnav"><div class="wrap">
-  <span class="snav-label">Política</span>
+  <span class="snav-label">Quem representa</span>
   <a href="/quem-representa/#senadores">Senadores</a>
   <a href="/quem-representa/#federais">Deputados federais</a>
   <a href="/quem-representa/#estaduais">Deputados estaduais</a>
@@ -13,7 +13,8 @@
 {{- range where .Site.RegularPages "Section" "proposicoes" -}}{{ if .Params.tipo_prop }}{{ $np = add $np 1 }}{{ end }}{{ end -}}
 {{- $nv := len (where .Site.RegularPages "Section" "vereadores") -}}
 <div class="subnav"><div class="wrap">
-  <span class="snav-label">Câmara</span>
+  <span class="snav-label">Legislativo</span>
+  <a href="/camara/"{{ if eq $p "/camara/" }} class="on"{{ end }}>Visão geral</a>
   <a href="/sessoes/"{{ if hasPrefix $p "/sessoes/" }} class="on"{{ end }}>Sessões<span class="cnt">{{ $ns }}</span></a>
   <a href="/votacoes/"{{ if hasPrefix $p "/votacoes/" }} class="on"{{ end }}>Votações</a>
   <a href="/proposicoes/"{{ if hasPrefix $p "/proposicoes/" }} class="on"{{ end }}>Proposições<span class="cnt">{{ $np }}</span></a>
@@ -22,7 +23,7 @@
 </div></div>
 {{- else if hasPrefix $p "/prefeitos/" -}}
 <div class="subnav"><div class="wrap">
-  <span class="snav-label">Prefeitura</span>
+  <span class="snav-label">Executivo</span>
   <a href="/prefeitos/"{{ if eq $p "/prefeitos/" }} class="on"{{ end }}>Prefeitos</a>
   <a href="/prefeitos/acoes/"{{ if hasPrefix $p "/prefeitos/acoes/" }} class="on"{{ end }}>Ações e anúncios</a>
 </div></div>

@@ -7,7 +7,7 @@
       <span>{{ .Date.Format "02/01/2006" }}</span>
       {{- with .Params.volume }}<span>Volume {{ . }}</span>{{ end }}
       <span>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</span>
-      {{- with .Params.url_pdf }}<a href="{{ . }}" target="_blank" rel="noopener">PDF oficial da edição ↗</a>{{ end }}
+      {{- with .Params.url_pdf }}<a class="doc-pdf" href="{{ . }}" target="_blank" rel="noopener" aria-label="PDF oficial da edição" title="PDF oficial da edição">{{ partial "icone-pdf.html" . }}</a>{{ end }}
     </div>
   </header>
   <div class="prose">

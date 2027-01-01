@@ -1,6 +1,6 @@
 ---
 title: "Quem representa Pinheiro"
-eyebrow: "Política · Representantes de Pinheiro no Legislativo"
+eyebrow: "Representantes de Pinheiro no Congresso e na Assembleia"
 lead: "Deputados federais, senadores e deputados estaduais eleitos em 2026 pelo Maranhão, com os votos que tiveram em Pinheiro, o patrimônio declarado e as emendas para o município."
 description: "Quem representa Pinheiro (MA) no Congresso e na Assembleia Legislativa do Maranhão: deputados federais, senadores e deputados estaduais eleitos em 2026, votos em Pinheiro, patrimônio declarado, contato e emendas."
 ---

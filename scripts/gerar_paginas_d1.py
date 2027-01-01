@@ -25,6 +25,21 @@ tema (estilo.css): texto-legal, dispositivo, ato-bloco, plist, chips, stats-stri
 
 from __future__ import annotations
 
+
+_ICONE_PDF = (
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/></svg>'
+)
+
+
+def link_pdf(href: str, rotulo: str) -> str:
+    """Link de PDF como ícone de documento; o texto vai para aria-label/title."""
+    return (
+        f'<a class="doc-pdf" href="{href}" target="_blank" rel="noopener" '
+        f'aria-label="{rotulo}" title="{rotulo}">{_ICONE_PDF}</a>'
+    )
+
 import argparse
 import datetime as dt
 import html
@@ -208,7 +223,7 @@ def render_norma(n, disp_by_norma, partes_by_disp, rels_por_norma, alts_por_norm
     if sit_lbl:
         meta.append(f"Situação: {sit_lbl}")
     if pdf_url:
-        meta.append(f'<a href="{esc(pdf_url)}" target="_blank" rel="noopener">PDF oficial ↗</a>')
+        meta.append(link_pdf(esc(pdf_url), "PDF oficial"))
     body.append(f'<p class="texto-meta">{" · ".join(meta)}</p>')
     body.append("</header>")
 
@@ -290,8 +305,7 @@ def render_norma(n, disp_by_norma, partes_by_disp, rels_por_norma, alts_por_norm
         body.append('<p class="texto-indisponivel">O texto integral ainda não está neste acervo. '
                     'Consulte a publicação oficial.</p>')
     if pdf_url:
-        body.append(f'<p class="ed-voltar"><a href="{esc(pdf_url)}" target="_blank" rel="noopener">'
-                    'PDF oficial da norma ↗</a></p>')
+        body.append(f'<p class="ed-voltar">{link_pdf(esc(pdf_url), "PDF oficial da norma")}</p>')
     body.append("</article>")
 
     return "\n".join(fm) + "\n" + "\n".join(body) + "\n"
@@ -799,7 +813,7 @@ def gerar_diario(diario, links, out_root):
         else:
             corpo.append('<p class="vazio">Esta edição não tem atos registrados no acervo.</p>')
         if e.get("url_pdf"):
-            corpo.append(f'<p class="ed-voltar"><a href="{esc(e["url_pdf"])}" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>')
+            corpo.append(f'<p class="ed-voltar">{link_pdf(esc(e["url_pdf"]), "PDF oficial da edição")}</p>')
         open(os.path.join(destino, slug + ".md"), "w", encoding="utf-8").write(
             "\n".join(fm) + "\n" + "\n".join(corpo) + "\n")
         geradas += 1

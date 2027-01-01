@@ -17,6 +17,21 @@ Não toca em content/diario/_index.md (o texto editorial da seção fica como es
 
 from __future__ import annotations
 
+
+_ICONE_PDF = (
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/></svg>'
+)
+
+
+def link_pdf(href: str, rotulo: str) -> str:
+    """Link de PDF como ícone de documento; o texto vai para aria-label/title."""
+    return (
+        f'<a class="doc-pdf" href="{href}" target="_blank" rel="noopener" '
+        f'aria-label="{rotulo}" title="{rotulo}">{_ICONE_PDF}</a>'
+    )
+
 import argparse
 import datetime as dt
 import html
@@ -155,7 +170,7 @@ def main() -> int:
         else:
             corpo.append('<p class="vazio">Esta edição não tem atos registrados no acervo.</p>')
         if e["url_pdf"]:
-            corpo.append(f'<p class="ed-voltar"><a href="{html.escape(e["url_pdf"])}" target="_blank" rel="noopener">PDF oficial da edição ↗</a></p>')
+            corpo.append(f'<p class="ed-voltar">{link_pdf(html.escape(e["url_pdf"]), "PDF oficial da edição")}</p>')
         caminho = os.path.join(args.out, slug + ".md")
         open(caminho, "w", encoding="utf-8").write("\n".join(fm) + "\n\n" + "\n".join(corpo) + "\n")
         geradas += 1

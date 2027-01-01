@@ -10,12 +10,12 @@
     </a>
     {{- $p := .RelPermalink -}}
     <nav class="main" aria-label="Menu principal">
-      <a href="/camara/"{{ if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/votacoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/estatisticas/") }} class="on"{{ end }}>Câmara</a>
-      <a href="/prefeitos/"{{ if hasPrefix $p "/prefeitos/" }} class="on"{{ end }}>Prefeitura</a>
+      <a href="/camara/"{{ if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/votacoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/estatisticas/") }} class="on"{{ end }}>Legislativo</a>
+      <a href="/prefeitos/"{{ if hasPrefix $p "/prefeitos/" }} class="on"{{ end }}>Executivo</a>
       <a href="/normas/"{{ if or (hasPrefix $p "/normas/") (hasPrefix $p "/busca/") }} class="on"{{ end }}>Leis</a>
       <a href="/diario/"{{ if hasPrefix $p "/diario/" }} class="on"{{ end }}>Diário Oficial</a>
       <a href="/contas/"{{ if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") (hasPrefix $p "/fazenda/") (hasPrefix $p "/contratos/") (hasPrefix $p "/obras/") (hasPrefix $p "/tce/") (hasPrefix $p "/transparencia/") }} class="on"{{ end }}>Contas</a>
-      <a href="/quem-representa/"{{ if hasPrefix $p "/quem-representa/" }} class="on"{{ end }}>Política</a>
+      <a href="/quem-representa/"{{ if hasPrefix $p "/quem-representa/" }} class="on"{{ end }}>Quem representa</a>
     </nav>
   </div>
   {{- partial "subnav.html" . -}}

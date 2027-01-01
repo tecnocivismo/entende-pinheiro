@@ -19,7 +19,7 @@ description: "Cria, no quadro permanente da Câmara, dois cargos em comissão: P
 <header class="texto-cabecalho">
 <p class="texto-ato">Resolução nº 004/2026</p>
 <p class="texto-ementa">Cria, no quadro permanente da Câmara, dois cargos em comissão: Procurador Legislativo (CC1) e Assessor de Engenharia (CC2).</p>
-<p class="texto-meta">Data: 01/04/2026 · Situação: Em vigor · <a href="https://pub-3eda2201bb394590866d3cf4542e982c.r2.dev/documentos/portarias/PORT_004_2026.pdf" target="_blank" rel="noopener">PDF oficial ↗</a></p>
+<p class="texto-meta">Data: 01/04/2026 · Situação: Em vigor · <a class="doc-pdf" href="https://pub-3eda2201bb394590866d3cf4542e982c.r2.dev/documentos/portarias/PORT_004_2026.pdf" target="_blank" rel="noopener" aria-label="PDF oficial" title="PDF oficial"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/></svg></a></p>
 </header>
 <blockquote>Arquivo chama-se PORT_004, mas o documento é a Resolução 004/2026. Nome do arquivo deve ser corrigido.</blockquote>
 <section class="dispositivo" id="disp-2407">
@@ -74,5 +74,5 @@ description: "Cria, no quadro permanente da Câmara, dois cargos em comissão: P
 <section class="dispositivo" id="disp-2411">
 <p class="texto-paragrafo"><span class="dispositivo-rotulo">Art. 5 P</span> Artigo 5°. PLENÁRIO DA CÂMARA “VER. JOSÉ DE ARIMATÉA NUNES”, MESA DIRETORA, EM 01 EM 01 DE DE ABRIL ABRIL DE DE 2026. 2026. Edinildo dos Santos Soares Rodrigues Presidente da Câmara 1º de Registrada e publicada na Secretaria da Câmara Municipal de Pinheiro-MA, em 1º abril de 2026. 3</p>
 </section>
-<p class="ed-voltar"><a href="https://pub-3eda2201bb394590866d3cf4542e982c.r2.dev/documentos/portarias/PORT_004_2026.pdf" target="_blank" rel="noopener">PDF oficial da norma ↗</a></p>
+<p class="ed-voltar"><a class="doc-pdf" href="https://pub-3eda2201bb394590866d3cf4542e982c.r2.dev/documentos/portarias/PORT_004_2026.pdf" target="_blank" rel="noopener" aria-label="PDF oficial da norma" title="PDF oficial da norma"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/></svg></a></p>
 </article>

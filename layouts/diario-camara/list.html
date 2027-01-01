@@ -16,7 +16,7 @@
     {{- range .edicoes }}
     <a class="edcard" href="{{ .url_pdf }}" target="_blank" rel="noopener">
       <span class="ecapa"><b class="enum">nº {{ .numero }}</b><span class="edia">{{ .data_fmt }}</span></span>
-      <span class="einfo"><b>Diário Oficial Eletrônico da Câmara</b><span class="go">Abrir o PDF oficial ↗</span></span>
+      <span class="einfo"><b>Diário Oficial Eletrônico da Câmara</b><span class="ed-pdf">{{ partial "icone-pdf.html" . }}<span class="sr">PDF oficial da edição</span></span></span>
     </a>
     {{- end }}
     </div>

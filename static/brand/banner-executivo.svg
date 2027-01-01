@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Executivo — Prefeitos, secretarias, Diário Oficial e o que a Prefeitura faz." font-family="Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="1200" height="320" fill="#2E5F6B"/>
+  <g fill="#F7F4EC"><rect x="92" y="104" width="46" height="104"/><rect x="78" y="208" width="74" height="9"/></g>
+  <text x="200" y="163" font-size="62" font-weight="700" fill="#F7F4EC">Executivo</text>
+  <text x="200" y="216" font-size="28" font-weight="400" fill="#F7F4EC" fill-opacity="0.66">Prefeitos, secretarias, Diário Oficial e o que a Prefeitura faz.</text>
+</svg>

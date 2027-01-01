@@ -1,0 +1,7 @@
+/* banners das seções aprovados em 01/01/2027 (cor sólida, 1200x320) */
+.secoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:14px 0 8px}
+a.secbanner{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface);line-height:0}
+a.secbanner:hover{border-color:var(--green-m)}
+a.secbanner img{display:block;width:100%;height:auto;aspect-ratio:1200/320;border:0;background:var(--bg-2)}
+.capa{display:block;width:100%;height:auto;aspect-ratio:1200/320;margin:0 0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg-2)}
+@media (max-width:640px){.secoes{grid-template-columns:1fr}}
