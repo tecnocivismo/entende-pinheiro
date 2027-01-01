@@ -1,7 +1,6 @@
 {{ define "main" }}
 <div class="wrap page">
   <header class="pagehead">
-    {{ partial "banner.html" "leis" }}
     <p class="eyebrow">Leis e normas</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -9,7 +8,7 @@
   {{- $pages := .Pages }}
   {{- if $pages }}
   <p class="small" style="margin:0 0 16px">
-    {{ len $pages }} normas · <a href="/normas/ano/">Por ano</a> · <a href="/normas/tipo/">Por tipo</a> · <a href="/busca/">Buscar no texto</a>
+    {{ len $pages }} normas · <a href="/normas/ano/">Por ano</a> · <a href="/ormas/tipo/">Por tipo</a> · <a href="/busca/">Buscar no texto</a>
   </p>
   {{- end }}
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}

@@ -1,7 +1,6 @@
 {{ define "main" }}
 <div class="wrap page">
   <header class="pagehead">
-    {{ partial "banner.html" "contas" }}
     <p class="eyebrow">Contas públicas</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -12,56 +11,48 @@
       <h2>O que a LDO planeja para 2027</h2>
       <p>Receita e despesa previstas, gasto por função (educação, saúde, urbanismo), maiores programas e os limites que a lei manda cumprir, com o número da página do PDF oficial.</p>
       <p class="small">Fonte: Lei nº 3.001/2026 (LDO 2027).</p>
-      <span class="go">Abrir o Orçamento 2027 →</span>
     </a>
     <a class="tool" href="/quanto-eu-pago/">
       <span class="tlabel">Tributos municipais</span>
       <h2>Quanto eu pago</h2>
       <p>Procure sua atividade e veja o ISS, o alvará e as taxas de Pinheiro no novo Código Tributário: alíquota, base de cálculo e como regularizar.</p>
       <p class="small">Fonte: Código Tributário de Pinheiro.</p>
-      <span class="go">Consultar o Quanto eu pago →</span>
     </a>
     <a class="tool" href="/emendas/">
       <span class="tlabel">Emendas parlamentares</span>
       <h2>Emendas 2026</h2>
       <p>Quanto deputados, senador e o governo do estado destinaram a Pinheiro em 2026, por autor, com objeto, função, situação de execução e a fonte de cada emenda.</p>
       <p class="small">Fonte: Portal da Transparência da Prefeitura e Transferegov</p>
-      <span class="go">Abrir as emendas 2026 →</span>
     </a>
     <a class="tool" href="/contratos/">
       <span class="tlabel">Contratos da Prefeitura</span>
       <h2>Contratos com busca</h2>
       <p>Os 469 contratos do Portal da Transparência, de 2022 a 2026, com busca por fornecedor, CNPJ, número ou objeto e totais por fornecedor e por ano.</p>
       <p class="small">Fonte: Portal da Transparência da Prefeitura, seção Contratos (CSV de 01/01/2027).</p>
-      <span class="go">Abrir os contratos →</span>
     </a>
     <a class="tool" href="/obras/">
       <span class="tlabel">Obras públicas</span>
       <h2>Obras e obras paralisadas</h2>
       <p>As 5 obras registradas no portal (valor, medido, percentual, empresa e situação) e as 3 declarações de obras paralisadas, com o link oficial de cada uma.</p>
       <p class="small">Fonte: Portal da Transparência da Prefeitura, seções Obras Públicas e Obras Paralisadas.</p>
-      <span class="go">Abrir as obras →</span>
     </a>
     <a class="tool" href="/tce/">
       <span class="tlabel">Tribunal de Contas</span>
       <h2>TCE-MA e as contas de Pinheiro</h2>
       <p>Pareceres prévios das contas do prefeito, contas da Câmara, multas, representações e os 123 precedentes do TCE-MA sobre o município.</p>
       <p class="small">Fonte: TCE-MA (Diário Oficial Eletrônico e Portal de Precedentes).</p>
-      <span class="go">Abrir o TCE →</span>
     </a>
     <a class="tool" href="/transparencia/">
       <span class="tlabel">Portal da Transparência</span>
       <h2>Os links oficiais, por seção</h2>
       <p>A lista dos links do Portal da Transparência da Prefeitura, seção por seção, com o que cada uma tem e filtro de busca. Os dados vivem no portal oficial.</p>
       <p class="small">Fonte: transparencia.pinheiro.ma.gov.br.</p>
-      <span class="go">Abrir a lista de seções →</span>
     </a>
     <a class="tool" href="/fazenda/">
       <span class="tlabel">Ajuda · tributos</span>
       <h2>Como usar o site da Fazenda</h2>
       <p>Onde clicar no site da Secretaria da Fazenda: IPTU, ISS e nota fiscal, ITBI, certidões, parcelamento, alvará, leis em PDF e contato, e o que está on-line de fato.</p>
       <p class="small">Fonte: fazenda.pinheiro.ma.gov.br.</p>
-      <span class="go">Abrir o guia do site da Fazenda →</span>
     </a>
   </div>
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
