@@ -10,7 +10,7 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 | `layouts/` | Templates Hugo (base, header, subnav, footer, parciais de cartão, páginas) |
 | `static/` | CSS (`css/estilo.css`, `css/polimento.css`), JS, marca (`brand/`), fotos dos vereadores, `data/tributos/`, `_redirects` |
 | `functions/api/` | Pages Functions (API JSON sobre o D1 e proxy da Plataforma Municipal) |
-| `data/` | Dados editoriais/estáticos usados nos templates: `mapa_acoes.json` (31 ações da Prefeitura), `camara_estrutura.json` (mesa e comissões), `diario_camara.json`, `diario_norma.json`, `tce_precedentes.json`, `transparencia.json` |
+| `data/` | Dados editoriais/estáticos usados nos templates: `mapa_acoes.json` (31 ações da Prefeitura), `camara_estrutura.json` (mesa e comissões), `diario_camara.json`, `diario_norma.json`, `tce_precedentes.json`, `transparencia.json`, `vereadores.json` e `vereadores_resumo.json` (derivados dos vereadores: legislatura, situação de mandato, mesa e votos em projetos do Executivo, para `/vereadores/`) |
 | `scripts/` | Geradores Python que produzem `content/` a partir do D1 / PocketBase |
 | `migrations/` | SQL das tabelas do D1 (`0001_diario.sql`, `0002_diario_camara.sql`; `0002_relato_problemas.sql` é só histórico) |
 | `tests/` | Teste da função da newsletter (`newsletter.test.cjs`) |
@@ -47,6 +47,7 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 | --- | --- |
 | `exportar_d1.py` | Exporta o D1 para `tmp/d1/*.json` (via API da Cloudflare com `CF_API_TOKEN`, ou baixa os JSON publicados em `pub-3eda2201bb394590866d3cf4542e982c.r2.dev/dados`) |
 | `gerar_paginas_d1.py` | Gera `content/normas/*.md`, `content/sessoes/*.md`, `content/vereadores/*.md`, `content/diario/ed-*.md`, `content/normas-por-ano.md`, `content/normas-por-tipo.md` a partir de `tmp/d1` |
+| `gerar_vereadores_extras.py` | Gera `data/vereadores.json` e `data/vereadores_resumo.json` (legislatura, situação de mandato, mesa e alinhamento com o Executivo) a partir de `tmp/d1/camara.json` |
 | `gerar_proposicoes.py` | Gera `content/proposicoes/**` (fichas e listas por tipo e ano) |
 | `gerar_paginas_emendas.py` | Gera `content/emendas/_index.md` a partir de `tmp/d1/emendas.json` |
 | `diario_para_d1.py`, `vincular_atos_normas.py` | Levam edições/atos do Diário (PocketBase) ao D1 e ligam atos a normas (`diario_ato_norma`) |
@@ -64,6 +65,7 @@ Os PDFs continuam no Cloudflare R2 (`pub-3eda2201bb394590866d3cf4542e982c.r2.dev
 export CF_API_TOKEN=...            # ou sem token: baixa a cópia publicada no R2
 python3 scripts/exportar_d1.py --out tmp/d1
 python3 scripts/gerar_paginas_d1.py --data tmp/d1 --repo .
+python3 scripts/gerar_vereadores_extras.py --data tmp/d1 --repo .
 python3 scripts/gerar_proposicoes.py --data tmp/d1 --repo .
 python3 scripts/gerar_paginas_emendas.py --data tmp/d1 --repo .
 ```

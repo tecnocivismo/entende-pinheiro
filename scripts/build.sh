@@ -20,6 +20,7 @@ python3 scripts/vincular_atos_normas.py \
   --links-json tmp/d1/links.json > /dev/null
 
 python3 scripts/gerar_paginas_d1.py --data tmp/d1 --repo .
+python3 scripts/gerar_vereadores_extras.py --data tmp/d1 --repo .
 
 python3 scripts/gerar_paginas_emendas.py --data tmp/d1 --repo .
 

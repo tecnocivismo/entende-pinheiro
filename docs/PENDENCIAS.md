@@ -13,7 +13,7 @@
 | Sessões | `/sessoes/` | 249 sessões (2023: 24, 2024: 61, 2025: 83, 2026: 81), com pauta, presença e votações |
 | Proposições | `/proposicoes/` | 1.933 proposições em fichas e listas por tipo e ano (indicações 1.520, moções 141, projetos de lei legislativo 87, projetos de lei ordinária 64, projetos de decreto legislativo 55, requerimentos 52, projetos de resolução 9, emendas 4, prestação de contas 1) |
 | Votações | `/votacoes/` | votações nominais por sessão e matéria, resultado e voto de cada vereador, com filtros (lê `/api/votacoes`) |
-| Vereadores | `/vereadores/` | 33 perfis (mandato, presença, votos) |
+| Vereadores | `/vereadores/` | 33 perfis com filtro por legislatura (39ª atual e 38ª anterior), partido, situação de mandato (em exercício, suplente, ex-vereador) e busca, agrupamento por legislatura/partido/situação e votos em projetos do Executivo (a favor, contra, abstenção e percentual); dados derivados em `data/vereadores.json` |
 | Estatísticas | `/estatisticas/` | cruzamentos da Câmara |
 | Prefeitura | `/prefeitos/` | 3 prefeitos |
 | Ações e anúncios da Prefeitura | `/prefeitos/acoes/` | 31 registros de `data/mapa_acoes.json`; `/problemas/*` redireciona para cá (301) |
