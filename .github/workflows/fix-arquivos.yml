@@ -1,0 +1,28 @@
+name: Corrigir baseof e vereadores
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Restaurar baseof e vereadores do commit 10754d1 e aplicar mudancas
+        run: |
+          git show 10754d1f3b570f388aefa6ef3f8da0da5a62b96c:layouts/_default/baseof.html > layouts/_default/baseof.html
+          sed -i 's|<script src="/js/pagina.js" defer></script>|<script src="/js/atos.js" defer></script>\n<script src="/js/pagina.js" defer></script>|' layouts/_default/baseof.html
+          git show 10754d1f3b570f388aefa6ef3f8da0da5a62b96c:layouts/vereadores/list.html > layouts/vereadores/list.html
+          sed -i '/partial "banner.html"/d' layouts/vereadores/list.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add layouts/_default/baseof.html layouts/vereadores/list.html
+          if git diff --cached --quiet; then echo "nada a mudar"; exit 0; fi
+          git commit -m "Corrige baseof.html e vereadores/list.html (restaurados do 10754d1 com as mudancas)"
+          git push origin HEAD:main
