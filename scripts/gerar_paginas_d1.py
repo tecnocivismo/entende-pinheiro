@@ -124,7 +124,36 @@ def clamp(v, limite):
     pos = corte.rfind(" ")
     if pos > limite * 0.6:
         corte = corte[:pos]
-    return corte.rstrip(" ,;:.") + "…"
+    return corte.rstrip(" ,;:.").rstrip("…") + "…"
+
+
+LIMITE_EMENTA_D1 = 500
+
+
+def ementa_exibicao(v, limite=LIMITE_EMENTA_D1):
+    """Ementa que o D1 guarda cortada no limite de 500 caracteres pode terminar no meio
+    de uma palavra: corta na última palavra inteira e marca com …."""
+    v = clean_ws(v)
+    if not (limite - 20 <= len(v) <= limite):
+        return v
+    if re.search(r"[.!?…)][\"'”’]?$", v):
+        return v
+    pos = v.rfind(" ")
+    if pos <= limite * 0.6:
+        return v
+    return v[:pos].rstrip(" ,;:.") + "…"
+
+
+def plural(n, um, varios):
+    return um if int(n or 0) == 1 else varios
+
+
+def data_normalizada(v) -> str:
+    """Data para ordem: AAAA-MM-DD; quando só há o ano, AAAA-01-01."""
+    d = s(v)[:10]
+    if len(d) == 4 and d.isdigit():
+        return d + "-01-01"
+    return d
 
 
 def html_texto(texto: str) -> str:
@@ -158,6 +187,7 @@ def render_norma(n, disp_by_norma, partes_by_disp, rels_por_norma, alts_por_norm
         f"tipo_label: {yq(tipo_lbl)}",
         f"numero: {yq(numero)}",
         f"data: {yq(data)}",
+        f"data_iso: {yq(data_normalizada(n.get('data')))}",
         f"ano: {yq(data[:4] if len(data) >= 4 else '')}",
         f"situacao: {yq(sit)}",
         f"situacao_label: {yq(sit_lbl)}",
@@ -434,7 +464,7 @@ def gerar_sessoes(camara, out_root):
             os.remove(os.path.join(destino, f))
 
     geradas = 0
-    for sess in sorted(sessoes, key=lambda x: (x.get("data") or "", x.get("id") or 0)):
+    for sess in sorted(sessoes, key=lambda x: (data_normalizada(x.get("data")), x.get("id") or 0)):
         sid = sess["id"]
         data = s(sess.get("data"))[:10]
         tipo = s(sess.get("tipo")) or "Sessão"
@@ -471,7 +501,9 @@ def gerar_sessoes(camara, out_root):
             })
         titulo = f"Sessão {tipo} {numero}/{data[:4] if data else ''}".strip()
         resumo = (f"Sessão {tipo} {numero}/{data[:4] if data else ''}, em {br(data)}, com "
-                  f"{len(presentes)} presentes, {len(pauta_itens)} matérias na pauta e {len(vts)} votações.")
+                  f"{len(presentes)} {plural(len(presentes), 'presente', 'presentes')}, "
+                  f"{len(pauta_itens)} {plural(len(pauta_itens), 'matéria na pauta', 'matérias na pauta')} e "
+                  f"{len(vts)} {plural(len(vts), 'votação', 'votações')}.")
         resultados = sorted({v["resultado"] for v in vts if v["resultado"]})
         fm = [
             "---",
@@ -516,7 +548,7 @@ def gerar_sessoes(camara, out_root):
             for item in pauta_itens:
                 body.append(
                     f'<div class="plist-row"><div>{ident_link(item["mid"])}</div>'
-                    f'<div><span class="clamp2">{esc(item["ementa"])}</span></div>'
+                    f'<div><span class="clamp2">{esc(ementa_exibicao(item["ementa"]))}</span></div>'
                     f'<div class="small">{esc(item["secao"])}</div></div>')
             body.append("</div>")
         else:
@@ -528,9 +560,9 @@ def gerar_sessoes(camara, out_root):
                 body.append('<div class="ato-bloco">')
                 body.append(f'<h3>{ident_link(v["mid"])}</h3>')
                 if v["ementa"]:
-                    body.append(f'<p class="org">{esc(clamp(v["ementa"], 260))}</p>')
+                    body.append(f'<p class="org">{esc(clamp(ementa_exibicao(v["ementa"]), 260))}</p>')
                 body.append(f'<p class="vres"><strong>{esc(v["resultado"])}</strong> · {v["favor"]} a favor · '
-                            f'{v["contra"]} contra · {v["abst"]} abstenções'
+                            f'{v["contra"]} contra · {v["abst"]} {plural(v["abst"], "abstenção", "abstenções")}'
                             + (f' · {esc(v["fase"])}' if v["fase"] else "") + "</p>")
                 if v["nominal"]:
                     body.append('<div class="chips">' + "".join(
@@ -644,7 +676,7 @@ def gerar_vereadores(camara, out_root):
                 sit = rotulo_tse(m.get("situacao_tse")) or ("Eleito(a)" if m.get("eleito") else "")
                 body.append(
                     f'<div class="plist-row"><div><strong>{esc(leg)}</strong></div>'
-                    f'<div>{esc(m.get("partido") or "")} · {int(m.get("votos") or 0)} votos</div>'
+                    f'<div>{esc(m.get("partido") or "")} · {int(m.get("votos") or 0)} {plural(int(m.get("votos") or 0), "voto", "votos")}</div>'
                     f'<div class="small">{esc(sit)}</div></div>')
             body.append("</div>")
         else:
@@ -673,7 +705,7 @@ def gerar_vereadores(camara, out_root):
             body.append('<h2 class="blk">Últimas sessões com presença</h2>')
             body.append('<div class="plist" style="--cols:minmax(0,1fr) 120px">')
             body.append('<div class="plist-head"><span>Sessão</span><span>Data</span></div>')
-            ult = sorted(sessoes_presentes, key=lambda sid: (sessao_info.get(sid, {}).get("data") or ""), reverse=True)[:5]
+            ult = sorted(sessoes_presentes, key=lambda sid: data_normalizada(sessao_info.get(sid, {}).get("data")), reverse=True)[:5]
             for sid in ult:
                 se = sessao_info[sid]
                 data = s(se.get("data"))[:10]
@@ -720,7 +752,7 @@ def gerar_diario(diario, links, out_root):
         slug = "ed-" + categoria.lower() + "-" + re.sub(r"[^a-z0-9]+", "-", numero.lower()).strip("-")
         cat_lbl = "Executivo" if categoria == "EXECUTIVO" else "Legislativo (Câmara)"
         titulo = f"Diário Oficial nº {numero}"
-        desc = f"Diário Oficial nº {numero} de {br(data)} — {cat_lbl}: {len(lista)} atos."
+        desc = f"Diário Oficial nº {numero} de {br(data)} — {cat_lbl}: {len(lista)} {plural(len(lista), 'ato', 'atos')}."
         fm = [
             "---",
             f"title: {yq(titulo)}",

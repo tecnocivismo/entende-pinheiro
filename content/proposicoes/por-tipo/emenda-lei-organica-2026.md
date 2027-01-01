@@ -6,5 +6,5 @@ tipo_slug: "emenda-lei-organica"
 tipo_label: "Emenda à Lei Orgânica"
 ano: "2026"
 total: 1
-description: "Emenda à Lei Orgânica de 2026 na Câmara de Pinheiro: 1 proposições."
+description: "Emenda à Lei Orgânica de 2026 na Câmara de Pinheiro: 1 proposição."
 ---

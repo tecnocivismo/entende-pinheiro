@@ -83,6 +83,35 @@ def esc(v):
     return html.escape(s(v), quote=True)
 
 
+LIMITE_EMENTA_D1 = 500
+
+
+def ementa_exibicao(v, limite=LIMITE_EMENTA_D1):
+    """Ementa que o D1 guarda cortada no limite de 500 caracteres pode terminar no meio
+    de uma palavra: corta na última palavra inteira e marca com …."""
+    v = clean_ws(v)
+    if not (limite - 20 <= len(v) <= limite):
+        return v
+    if re.search(r"[.!?…)][\"'”’]?$", v):
+        return v
+    pos = v.rfind(" ")
+    if pos <= limite * 0.6:
+        return v
+    return v[:pos].rstrip(" ,;:.") + "…"
+
+
+def plural(n, um, varios):
+    return um if int(n or 0) == 1 else varios
+
+
+def data_normalizada(v):
+    """Data para ordem: AAAA-MM-DD; quando só há o ano, AAAA-01-01."""
+    d = s(v)[:10]
+    if len(d) == 4 and d.isdigit():
+        return d + "-01-01"
+    return d
+
+
 def br(iso):
     iso = s(iso)[:10]
     if len(iso) == 10 and iso[4] == "-" and iso[7] == "-":
@@ -182,7 +211,8 @@ def main() -> int:
         ano = s(p.get("ano"))
         ident = s(p.get("identificacao")) or f"{tipo_label} {numero}/{ano}".strip()
         slug = slugify(ident)
-        ementa = clean_ws(p.get("ementa")) or "Sem ementa registrada."
+        ementa_bruta = clean_ws(p.get("ementa"))
+        ementa = ementa_exibicao(ementa_bruta) or "Sem ementa registrada."
         sit_lbl = situacao_label(p.get("situacao"))
         sit_cls = situacao_classe(p.get("situacao"))
         autores_p = autores_por_prop.get(pid, [])
@@ -197,6 +227,9 @@ def main() -> int:
                 autores_html.append(esc(nome))
         autores_str = ", ".join(autores_txt) if autores_txt else "Sem autoria registrada"
         autores_html_str = ", ".join(autores_html) if autores_html else "Sem autoria registrada"
+        if not autores_txt and (re.search(r"(?i)do executivo", ementa_bruta) or ident in ("PLO-015/2026", "PLO-019/2026")):
+            autores_str = "Poder Executivo"
+            autores_html_str = "Poder Executivo"
 
         pdf = s(p.get("arquivo_pdf"))
         pdf_url = f"{args.pdf_base.rstrip('/')}/{pdf.lstrip('/')}" if pdf else ""
@@ -244,12 +277,13 @@ def main() -> int:
                 vistas[chave] = {"sessao": se, "secoes": [], "votos": []}
             v = item["votacao"]
             res = s(v.get("resultado")) or "Sem resultado"
-            det = f"{res} ({v.get('votos_favor') or 0} a favor, {v.get('votos_contra') or 0} contra, {v.get('abstencoes') or 0} abstenções)"
+            abst = v.get('abstencoes') or 0
+            det = f"{res} ({v.get('votos_favor') or 0} a favor, {v.get('votos_contra') or 0} contra, {abst} {plural(abst, 'abstenção', 'abstenções')})"
             vistas[chave]["votos"].append(det)
 
         if vistas:
             linhas = []
-            for chave in sorted(vistas, key=lambda k: (s(sessoes[k].get("data")), k)):
+            for chave in sorted(vistas, key=lambda k: (data_normalizada(sessoes[k].get("data")), k)):
                 it = vistas[chave]
                 se = it["sessao"]
                 url = f"/sessoes/{sessao_slug(se)}/"
@@ -341,7 +375,7 @@ def main() -> int:
                   f'tipo_label: {yq(rotulo_tipo(tipo))}\n'
                   f'ano: {yq(ano)}\n'
                   f'total: {len(itens)}\n'
-                  f'description: {yq(f"{rotulo_tipo(tipo)} de {ano} na Câmara de Pinheiro: {len(itens)} proposições.")}\n'
+                  f'description: {yq(f"{rotulo_tipo(tipo)} de {ano} na Câmara de Pinheiro: {len(itens)} {plural(len(itens), "proposição", "proposições")}.")}\n'
                   "---\n")
             open(os.path.join(pasta_indice, f"{slug_t}-{ano}.md"), "w", encoding="utf-8").write(fm)
 

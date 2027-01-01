@@ -10,8 +10,8 @@ resultados: "Aprovado"
 n_presentes: 14
 n_pauta: 1
 n_votacoes: 1
-resumo: "Sessão Extraordinária 38/2024, em 16/07/2024, com 14 presentes, 1 matérias na pauta e 1 votações."
-description: "Sessão Extraordinária 38/2024, em 16/07/2024, com 14 presentes, 1 matérias na pauta e 1 votações."
+resumo: "Sessão Extraordinária 38/2024, em 16/07/2024, com 14 presentes, 1 matéria na pauta e 1 votação."
+description: "Sessão Extraordinária 38/2024, em 16/07/2024, com 14 presentes, 1 matéria na pauta e 1 votação."
 ---
 
 <p class="small"><strong>Mesa diretora:</strong> 
