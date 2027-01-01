@@ -1,0 +1,40 @@
+{{ define "main" }}
+<div class="wrap page contas">
+  <header class="pagehead">
+    <p class="eyebrow">Contas públicas · Contratos</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <p class="small">Veja também: <a href="/transparencia/">Portal da Transparência</a> · <a href="/obras/">Obras</a> · <a href="/tce/">TCE</a> · <a href="/emendas/">Emendas</a> · <a href="/contas/">Contas públicas</a>.</p>
+
+  <div class="notice" role="note">
+    <strong>Fonte oficial.</strong> Os contratos vêm do Portal da Transparência da Prefeitura de Pinheiro (<a href="https://transparencia.pinheiro.ma.gov.br/" target="_blank" rel="noopener">transparencia.pinheiro.ma.gov.br</a>), na seção Contratos, exportação em CSV de 01/01/2027. O Entende Pinheiro é independente e não é órgão oficial. O valor é o do contrato, não o pagamento; não há aditivos na lista do portal.
+  </div>
+
+  <div class="kpi-grid" id="con-totais" aria-live="polite"></div>
+
+  <div class="filter-box" style="margin-top:16px">
+    <div class="field">
+      <label for="con-q">Buscar fornecedor, CNPJ, número do contrato ou objeto</label>
+      <input id="con-q" type="search" placeholder="Ex.: transporte escolar, combustível, 045/2022" autocomplete="off">
+    </div>
+    <div class="chips" role="group" aria-label="Tipo de lista">
+      <button class="chip" type="button" data-vista="fornecedores" aria-pressed="true">Totais por fornecedor</button>
+      <button class="chip" type="button" data-vista="contratos" aria-pressed="false">Contratos</button>
+    </div>
+    <div class="field">
+      <label for="con-ano">Ano do exercício</label>
+      <select id="con-ano">
+        <option value="">Todos os anos</option>
+        {{ range seq 2026 -1 2022 }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      </select>
+    </div>
+  </div>
+
+  <p class="result-status" id="con-status" aria-live="polite" style="margin-top:14px"></p>
+  <div id="con-resultados" class="result-block"></div>
+
+  <p class="fonte">Conferido ao vivo em 01/01/2027: lista de Contratos do Portal da Transparência da Prefeitura (469 registros, R$ 648.139.729,39) e página de Aditivos de Contratos (0 registros). O portal pode mudar depois disso; o que vale é o que estiver publicado lá.</p>
+</div>
+<script src="/js/contratos.js" defer></script>
+{{ end }}

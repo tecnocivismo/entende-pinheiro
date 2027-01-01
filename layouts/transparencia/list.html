@@ -1,0 +1,53 @@
+{{ define "main" }}
+<div class="wrap page contas">
+  <header class="pagehead">
+    <p class="eyebrow">Contas públicas · Portal da Transparência</p>
+    <h1>Portal da Transparência da <em>Prefeitura</em></h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="notice" role="note">
+    <strong>Fonte oficial.</strong> Os dados, os valores e os documentos são da Prefeitura de Pinheiro e vivem no portal oficial (<a href="https://transparencia.pinheiro.ma.gov.br/" target="_blank" rel="noopener">transparencia.pinheiro.ma.gov.br</a>). Esta página só lista os links, seção por seção; o Entende Pinheiro é independente e não é órgão oficial. Algumas dessas páginas não abrem de forma automatizada (o portal pede um clique ou abre outro sistema); o link é o oficial. Onde os mesmos dados já aparecem organizados aqui: <a href="/contratos/">Contratos</a>, <a href="/obras/">Obras</a>, <a href="/tce/">TCE</a>.
+  </div>
+
+  <div class="filter-box" style="margin-top:16px">
+    <div class="field">
+      <label for="con-q">Buscar no nome ou no que tem</label>
+      <input id="con-q" type="search" placeholder="Ex.: contratos, folha, obras, emendas, e-SIC" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="con-secao">Seção do portal</label>
+      <select id="con-secao">
+        <option value="">Todas as seções ({{ len site.Data.transparencia.secoes }})</option>
+        {{ range site.Data.transparencia.secoes }}<option value="{{ .titulo }}">{{ .titulo }}</option>{{ end }}
+      </select>
+    </div>
+  </div>
+
+  <p class="result-status" id="con-status" aria-live="polite" style="margin-top:14px"></p>
+
+  <div id="con-resultados" class="result-block">
+    {{ range site.Data.transparencia.secoes }}
+    <div class="shell" data-secao="{{ .titulo }}">
+      <section class="section">
+        <p class="eyebrow">Seção do portal</p>
+        <h2 class="section-title">{{ .titulo }}</h2>
+        <p class="section-sub">{{ .resumo }}</p>
+        <div class="card-list">
+          <div class="card">
+            <ul class="plain">
+              {{ range .itens }}
+              <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .nome }}</a> — {{ .desc }}</li>
+              {{ end }}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    {{ end }}
+  </div>
+
+  <p class="fonte">Conferido ao vivo em {{ site.Data.transparencia.conferido_em }} no Portal da Transparência da Prefeitura (página inicial, menu e seções) e na página de transparência do site da Prefeitura. O portal pode mudar depois disso; o que vale é o que estiver publicado lá.</p>
+</div>
+<script src="/js/transparencia.js" defer></script>
+{{ end }}

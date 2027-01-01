@@ -1,7 +1,8 @@
 {{- $p := .RelPermalink -}}
 {{- if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/estatisticas/") -}}
 {{- $ns := len (where .Site.RegularPages "Section" "sessoes") -}}
-{{- $np := 0 -}}{{- range where .Site.RegularPages "Section" "proposicoes" -}}{{ if .Params.tipo_prop }}{{ $np = add $np 1 }}{{ end }}{{ end -}}
+{{- $np := 0 -}}
+{{- range where .Site.RegularPages "Section" "proposicoes" -}}{{ if .Params.tipo_prop }}{{ $np = add $np 1 }}{{ end }}{{ end -}}
 {{- $nv := len (where .Site.RegularPages "Section" "vereadores") -}}
 <div class="subnav"><div class="wrap">
   <span class="snav-label">Câmara</span>
@@ -10,12 +11,16 @@
   <a href="/vereadores/"{{ if hasPrefix $p "/vereadores/" }} class="on"{{ end }}>Vereadores<span class="cnt">{{ $nv }}</span></a>
   <a href="/estatisticas/"{{ if hasPrefix $p "/estatisticas/" }} class="on"{{ end }}>Estatísticas</a>
 </div></div>
-{{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") (hasPrefix $p "/fazenda/") -}}
+{{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") (hasPrefix $p "/fazenda/") (hasPrefix $p "/contratos/") (hasPrefix $p "/obras/") (hasPrefix $p "/tce/") (hasPrefix $p "/transparencia/") -}}
 <div class="subnav"><div class="wrap">
   <span class="snav-label">Contas</span>
   <a href="/orcamento-2027/"{{ if hasPrefix $p "/orcamento-2027/" }} class="on"{{ end }}>Orçamento 2027</a>
   <a href="/quanto-eu-pago/"{{ if hasPrefix $p "/quanto-eu-pago/" }} class="on"{{ end }}>Quanto eu pago</a>
   <a href="/emendas/"{{ if hasPrefix $p "/emendas/" }} class="on"{{ end }}>Emendas</a>
+  <a href="/contratos/"{{ if hasPrefix $p "/contratos/" }} class="on"{{ end }}>Contratos</a>
+  <a href="/obras/"{{ if hasPrefix $p "/obras/" }} class="on"{{ end }}>Obras</a>
+  <a href="/tce/"{{ if hasPrefix $p "/tce/" }} class="on"{{ end }}>TCE</a>
+  <a href="/transparencia/"{{ if hasPrefix $p "/transparencia/" }} class="on"{{ end }}>Transparência</a>
   <a href="/fazenda/"{{ if hasPrefix $p "/fazenda/" }} class="on"{{ end }}>Site da Fazenda</a>
 </div></div>
 {{- else if hasPrefix $p "/normas/" -}}
