@@ -8,14 +8,14 @@
 
 | Seção | Caminho | O que mostra |
 | --- | --- | --- |
-| Início | `/` | contadores (normas, sessões, proposições, edições), blocos da Câmara, das leis e do Diário, busca |
-| Câmara | `/camara/` | visão geral; subnavegação Sessões, Proposições, Vereadores, Votações, Estatísticas |
+| Início | `/` | banners das seis seções, contadores e busca |
+| Legislativo | `/camara/` | visão geral; subnavegação Sessões, Proposições, Vereadores, Votações, Estatísticas |
 | Sessões | `/sessoes/` | 249 sessões (2023: 24, 2024: 61, 2025: 83, 2026: 81), com pauta, presença e votações |
 | Proposições | `/proposicoes/` | 1.933 proposições em fichas e listas por tipo e ano (indicações 1.520, moções 141, projetos de lei legislativo 87, projetos de lei ordinária 64, projetos de decreto legislativo 55, requerimentos 52, projetos de resolução 9, emendas 4, prestação de contas 1) |
 | Votações | `/votacoes/` | votações nominais por sessão e matéria, resultado e voto de cada vereador, com filtros (lê `/api/votacoes`) |
 | Vereadores | `/vereadores/` | 33 perfis com filtro por legislatura (39ª atual e 38ª anterior), partido, situação de mandato (em exercício, suplente, ex-vereador) e busca, agrupamento por legislatura/partido/situação e votos em projetos do Executivo (a favor, contra, abstenção e percentual); dados derivados em `data/vereadores.json` |
 | Estatísticas | `/estatisticas/` | cruzamentos da Câmara |
-| Prefeitura | `/prefeitos/` | 3 prefeitos |
+| Executivo | `/prefeitos/` | 3 prefeitos |
 | Ações e anúncios da Prefeitura | `/prefeitos/acoes/` | 31 registros de `data/mapa_acoes.json`; `/problemas/*` redireciona para cá (301) |
 | Leis | `/normas/` | 111 normas; subnavegação Todas, Por ano (`/normas/ano/`), Por tipo (`/normas/tipo/`), Buscar (`/busca/`) |
 | Busca | `/busca/` | lê `/api/busca` |
@@ -43,6 +43,11 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - **Diário Oficial**: `diario_edicao` (165), `diario_ato` (709), `diario_ato_norma` (121 vínculos). **Diário da Câmara**: `diario_camara_edicao` (249).
 - **Transparência, emendas e documentos**: `transparencia_contratos` (469), `emendas_parlamentares`, `obras`, `documentos_origem`, `documentos_pendentes` (252), `arquivo_origem` (249), `sessao_video` (165), `sessao_transcricao` (3: as sessões 81ª, 82ª e 83ª), `triagem`.
 - **Removida em 01/01/2027**: `mapa_problemas` (o DROP está marcado para depois das 21:00 de 01/01; ver "Em aberto").
+
+## Dados a levar para o banco
+
+- **Classificação política dos vereadores**: o site ainda não guarda a posição política de cada vereador. Por enquanto, só Rodrigo Brasil está como oposição; criar um campo ou tabela editável pelo Sivaldo (por exemplo `vereador.posicao_politica` ou uma tabela `vereador_posicao`) para ele manter a classificação direto no banco, sem mexer em código.
+- **Bastante coisa ainda vai para o banco**: hoje muitos dados estão em `data/*.json` e em páginas geradas no repositório (vereadores, Diário da Câmara, emendas, TCE, indicadores, contratos etc.). A ideia é levá-los para o D1 `pinheiro-dados` depois, quando o teto diário de leitura permitir, deixando o banco como fonte única e o repositório só com o gerador e o layout.
 
 ## Em aberto agora (01/01/2027, manhã)
 
