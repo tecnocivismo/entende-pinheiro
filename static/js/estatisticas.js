@@ -195,7 +195,9 @@
     set("est-votos-partido-tipo", rowsVT.length ? table(colsVT, rowsVT) : '<p class="small">Sem dados de votos por tipo.</p>');
 
     // Ranking de autores
-    set("est-ranking-autores", bars(d.autores.ranking || []));
+    set("est-ranking-autores", bars((d.autores.ranking || []).map(function (a) {
+      return { label: a.nome, n: a.n };
+    })));
 
     // Partidos
     var rowsPart = (d.autores.partidos || []).map(function (p) {
