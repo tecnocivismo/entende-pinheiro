@@ -106,7 +106,7 @@
     var suf = partes.length > 1 ? "/" + partes.slice(1).join("/") : "";
     var ic = '<svg class="ic" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h13l5 5v19H7z"/><path d="M20 4v5h5"/><path d="M11 14h10M11 19h10M11 24h6"/></svg>';
     return '<a class="gcard ncard" href="' + esc(d.u) + '">' +
-      '<span class="gcapa">' + ic + '<b class="gnum">' + esc(num) + (suf ? '<small>' + esc(suf) + "</small>" : "") + "</b></span>" +
+      '<span class="gcapa">' + ic + '<b class="gnum">' + esc(num) + (suf ? '<small>' + esc(suf) + '</small>' : "") + "</b></span>" +
       '<b class="gtit">' + esc(d.tipo_label) + "</b>" +
       '<span class="ementa">' + esc(d.e) + "</span>" +
       '<span class="nmeta">' + esc(d.dd) + (d.s ? ' <span class="chip ' + esc(d.sc) + '">' + esc(d.s) + "</span>" : "") + "</span>" +
@@ -124,7 +124,7 @@
     var html = "";
     anos.forEach(function (a) {
       var itens = porAno[a].sort(function (x, y) {
-        return String(y.d).localeCompare(String(x.v)) || String(x.nome).localeCompare(String(y.nome));
+        return String(y.d).localeCompare(String(x.d)) || String(x.nome).localeCompare(String(y.nome));
       });
       html += '<section class="nano" data-ano="' + esc(a) + '"><div class="sec-head"><h2>' + esc(a || "Sem ano") +
         '</h2><span class="small">' + itens.length + " " + plural(itens.length, "norma", "normas") + "</span></div>" +
@@ -156,7 +156,7 @@
     var p = new URLSearchParams();
     if (estado.q) p.set("q", estado.q);
     if (estado.tipo) p.set("tipo", estado.tipo);
-    if (estado.ano) p.set("ano", estado.ano || "");
+    if (estado.ano) p.set("ano", estado.ano);
     if (estado.situacao) p.set("situacao", estado.situacao);
     var qs = p.toString();
     var nova = "/normas/" + (qs ? "?" + qs : "");
@@ -219,7 +219,7 @@
       aplicar();
     });
   }
-  window.addEventListener("popstate", function () { lerURL(); estado.tipo = estado.tipo; aplicar(); });
+  window.addEventListener("popstate", function () { lerURL(); aplicar(); });
 
   lerURL();
   aplicar();
