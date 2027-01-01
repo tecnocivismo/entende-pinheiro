@@ -1,0 +1,30 @@
+name: Aplicar correções dos geradores
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar e extrair o pacote
+        run: |
+          curl -fsSL -o /tmp/pacote.tar.gz https://github.com/tecnocivismo/entende-pinheiro/releases/download/correcoes-dados-20270101/ep-correcoes-2027-01-01.tar.gz
+          tar xzf /tmp/pacote.tar.gz -C .
+      - name: Commitar e empurrar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nada a commitar"
+          else
+            git commit -m "Correções nos geradores: data normalizada, ementa em limite de palavra, autoria do Executivo e pluralização; sessões e proposições regeradas do D1"
+            git push
+          fi
