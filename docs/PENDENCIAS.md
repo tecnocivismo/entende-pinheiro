@@ -50,6 +50,21 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - **Transparência, emendas e documentos**: `transparencia_contratos` (469), `transparencia_obras` (5), `transparencia_obras_paralisadas` (3), `tce_precedentes` (123), `orgao_dirigente` (27), `emendas_parlamentares`, `documentos_origem`, `documentos_pendentes` (252), `arquivo_origem` (249), `sessao_video` (165), `sessao_transcricao` (3: as sessões 81ª, 82ª e 83ª), `triagem`.
 - **Removida em 01/01/2027**: `mapa_problemas` (o DROP está na fila de hoje).
 
+## Números de 2026 (produção da Câmara)
+
+- Projetos de lei: 23 do Executivo e 30 do Legislativo.
+- Dos 30 aprovados, 12 criam data comemorativa, semana, campanha ou evento; o resto é utilidade pública, denominação, política e afins.
+- 1.520 indicações, que são pedido de obra/serviço, não legislam.
+- Sessões de todo tipo (ver contagem em "Números do acervo").
+- Ideia adiada (o dono não quis agora): comparar com câmaras de porte parecido (Santa Inês, Zé Doca, Viana, Santa Luzia) — "a Câmara que mais pede do que decide".
+
+## Regras de cuidado com a fonte
+
+- Confirmar sempre na transcrição e no texto oficial.
+- Em tributos, cada número com o artigo da lei.
+- Triagem só interna: nunca levar acusação ao site público.
+- As pérolas da Câmara são pauta interna, fora do site (coleção `perolas` no PocketBase).
+
 ## Dados a levar para o banco
 
 - **Pérolas da Câmara (uso interno)**: coleção `perolas` no PocketBase (data), fora do site público — pauta de conteúdo com estranhezas e achados conferidos da base. Campos: `titulo`, `descricao`, `categoria`, `fonte`, `link`, `data_achado` e `status` (novo, usado em conteúdo, descartado), com as mesmas regras de acesso das demais coleções (`social_users`). Criada em 01/01/2027 com 8 achados conferidos; se um dia for ao banco público, é só levar ao D1.
