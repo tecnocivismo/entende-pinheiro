@@ -4,6 +4,7 @@
 {{- range $all -}}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end -}}
 <div class="wrap page">
   <header class="pagehead">
+    {{ partial "banner.html" "camara" }}
     <p class="eyebrow">Câmara Municipal</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -21,9 +22,9 @@
       {{- $itens := where $props "Params.tipo_prop" $slug -}}
       {{- if $itens }}
         {{- $label := (index $itens 0).Params.tipo_label -}}
-  <a class="tile" href="/proposicoes/por-tipo/{{ $slug }}/">
+  <a class="tile tstat" href="/proposicoes/por-tipo/{{ $slug }}/">
+    <b class="tn">{{ len $itens }}</b>
     <b>{{ $label }}</b>
-    <span>{{ len $itens }} no acervo</span>
     <span class="go">Ver por ano →</span>
   </a>
       {{- end }}
@@ -35,18 +36,20 @@
       <h2>Últimas registradas</h2>
       <span class="small">as mais recentes do acervo</span>
     </div>
-    <div class="plist" style="--cols:150px minmax(0,1fr) 200px 140px">
-      <div class="plist-head"><span>Proposição</span><span>Ementa</span><span>Autoria</span><span>Situação</span></div>
+    <div class="pgrid">
       {{- range first 24 (sort $props "Params.ordem" "desc") }}
-      <div class="plist-row">
-        <div><a class="plist-id" href="{{ .RelPermalink }}">{{ .Params.identificacao }}</a></div>
-        <div><span>{{ .Params.ementa | truncate 170 }}</span></div>
-        <div class="small">{{ partial "autoria-proposicao.html" . }}</div>
-        <div><span class="chip {{ .Params.situacao_classe }}">{{ .Params.situacao_label }}</span></div>
-      </div>
+      <a class="pcard" href="{{ .RelPermalink }}">
+        <span class="pcapa">
+          <span class="ptipo">{{ .Params.tipo_label }}</span>
+          <b class="pid">{{ .Params.identificacao }}</b>
+        </span>
+        <p>{{ .Params.ementa | truncate 150 }}</p>
+        <span class="pautoria">{{ partial "autoria-proposicao.html" . }}</span>
+        <span class="chip {{ .Params.situacao_classe }}">{{ .Params.situacao_label }}</span>
+      </a>
       {{- end }}
     </div>
-    <p class="small">Para o histórico completo, escolha um tipo acima (por ano) ou use a <a href="/busca/">busca</a>.</p>
+    <p class="small" style="margin-top:14px">Para o histórico completo, escolha um tipo acima (por ano) ou use a <a href="/busca/">busca</a>.</p>
   </section>
   {{- else }}
   <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>

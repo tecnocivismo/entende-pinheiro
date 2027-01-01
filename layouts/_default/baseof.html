@@ -17,7 +17,17 @@
 <meta property="og:title" content="{{ if .IsHome }}Entende Pinheiro — o que Pinheiro decide, explicado{{ else }}{{ .Title }} · Entende Pinheiro{{ end }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:image" content="{{ "/brand/og-card.png" | absURL }}">
+{{- $og := "/brand/og-card.png" -}}
+{{- $p := .RelPermalink -}}
+{{- if .IsHome -}}
+{{- else if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/votacoes/") (hasPrefix $p "/estatisticas/") -}}{{- $og = "/brand/og/camara.png" -}}
+{{- else if or (hasPrefix $p "/normas/") (hasPrefix $p "/busca/") -}}{{- $og = "/brand/og/leis.png" -}}
+{{- else if or (hasPrefix $p "/diario/") (hasPrefix $p "/diario/camara/") -}}{{- $og = "/brand/og/diario.png" -}}
+{{- else if hasPrefix $p "/prefeitos/" -}}{{- $og = "/brand/og/prefeitura.png" -}}
+{{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/contratos/") (hasPrefix $p "/obras/") (hasPrefix $p "/tce/") (hasPrefix $p "/transparencia/") (hasPrefix $p "/emendas/") (hasPrefix $p "/fazenda/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/indicadores/") -}}{{- $og = "/brand/og/contas.png" -}}
+{{- else if hasPrefix $p "/quem-representa/" -}}{{- $og = "/brand/og/representa.png" -}}
+{{- end -}}
+<meta property="og:image" content="{{ $og | absURL }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Entende Pinheiro · Pinheiro (MA)">

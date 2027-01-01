@@ -1,0 +1,10 @@
+{{- /* retrato do prefeito: foto em static/img/prefeitos/<slug>.jpg; se não existir, o monograma */ -}}
+{{- $page := .page -}}
+{{- $class := .class | default "" -}}
+{{- $slug := $page.Params.slug | default $page.File.BaseFileName -}}
+{{- $rel := printf "img/prefeitos/%s.jpg" $slug -}}
+{{- if fileExists (printf "static/%s" $rel) -}}
+<img class="retrato{{ if $class }} {{ $class }}{{ end }}" src="{{ $rel | relURL }}" alt="" width="320" height="320" loading="lazy" decoding="async">
+{{- else -}}
+<span class="mono{{ if $class }} {{ $class }}{{ end }}" aria-hidden="true">{{ partial "mono.html" $page.Title }}</span>
+{{- end -}}

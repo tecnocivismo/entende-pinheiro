@@ -4,29 +4,42 @@
 {{- $all := where .Site.RegularPages "Section" "proposicoes" }}
 {{- $props := slice }}
 {{- range $all }}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end }}
+{{- $vmap := dict }}
+{{- range $veread }}{{ $vmap = merge $vmap (dict (.Params.slug | default .File.BaseFileName) .) }}{{ end }}
+{{- $estrutura := .Site.Data.camara_estrutura }}
 <div class="wrap page">
   <header class="pagehead">
+    {{ partial "banner.html" "camara" }}
     <p class="eyebrow">Câmara Municipal</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </header>
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 
-  <div class="tiles">
-    <a class="tile" href="/sessoes/">
-      <b>Sessões</b>
-      <span>{{ len $sessoes }} sessões · pauta, presença e votações</span>
+  <div class="galeria">
+    <a class="gcard" href="/sessoes/">
+      <span class="gcapa">{{ partial "icone.html" "sessoes" }}<b class="gnum">{{ len $sessoes }}</b></span>
+      <b class="gtit">Sessões</b>
+      <span class="gsub">pauta, presença e votações</span>
       <span class="go">Ver sessões →</span>
     </a>
-    <a class="tile" href="/proposicoes/">
-      <b>Proposições</b>
-      <span>{{ len $props }} proposições · autoria e tramitação</span>
+    <a class="gcard" href="/proposicoes/">
+      <span class="gcapa">{{ partial "icone.html" "proposicoes" }}<b class="gnum">{{ len $props }}</b></span>
+      <b class="gtit">Proposições</b>
+      <span class="gsub">indicações, moções, projetos</span>
       <span class="go">Ver proposições →</span>
     </a>
-    <a class="tile" href="/vereadores/">
-      <b>Vereadores</b>
-      <span>{{ len $veread }} perfis · mandato, presença e votos</span>
+    <a class="gcard" href="/vereadores/">
+      <span class="gcapa">{{ partial "icone.html" "vereadores" }}<b class="gnum">{{ len $veread }}</b></span>
+      <b class="gtit">Vereadores</b>
+      <span class="gsub">mandato, presença e votos</span>
       <span class="go">Ver vereadores →</span>
+    </a>
+    <a class="gcard" href="#comissoes">
+      <span class="gcapa">{{ partial "icone.html" "comissoes" }}<b class="gnum">{{ len $estrutura.comissoes }}</b></span>
+      <b class="gtit">Comissões</b>
+      <span class="gsub">permanentes, com composição atual</span>
+      <span class="go">Ver abaixo ↓</span>
     </a>
   </div>
 
@@ -43,7 +56,7 @@
     </div>
     {{- end }}
   </section>
-  {{- $estrutura := .Site.Data.camara_estrutura }}
+
   {{- with $estrutura.mesa_diretora }}
   <section class="section">
     <div class="sec-head">
@@ -52,12 +65,14 @@
     {{- with .eleicao }}
     <p class="small">{{ .nota }} <a href="{{ .fonte_url }}">Ver no site da Câmara →</a></p>
     {{- end }}
-    <div class="cards four">
+    <div class="mesagrid">
       {{- range .membros }}
-      <a class="card" href="/vereadores/{{ .slug }}/">
-        <span class="date">{{ .cargo }}</span>
+      {{- $vp := index $vmap .slug }}
+      <a class="mesacard" href="/vereadores/{{ .slug }}/">
+        {{- with $vp }}{{ partial "retrato.html" (dict "page" . "class" "lg") }}{{ else }}<span class="mono lg" aria-hidden="true">{{ partial "mono.html" .nome }}</span>{{ end }}
+        <span class="cargo">{{ .cargo }}</span>
         <h3>{{ .nome }}</h3>
-        <p>{{ with .partido }}{{ . }}{{ else }}Sem partido informado{{ end }}</p>
+        <span class="partido">{{ with .partido }}{{ . }}{{ else }}Sem partido informado{{ end }}</span>
         <span class="more">Ver perfil →</span>
       </a>
       {{- end }}
@@ -66,24 +81,34 @@
   {{- end }}
 
   {{- with $estrutura.comissoes }}
-  <section class="section">
+  <section class="section" id="comissoes">
     <div class="sec-head">
       <h2>Comissões permanentes</h2>
+      <span class="small">{{ len . }} comissões</span>
     </div>
-    <p class="small">Composição atual das {{ len . }} comissões permanentes da Câmara.</p>
-    {{- range . }}
-    <h3>{{ .nome }}</h3>
-    <div class="plist" style="--cols:150px minmax(0,1fr) 130px">
-      <div class="plist-head"><span>Cargo</span><span>Vereador</span><span>Partido</span></div>
-      {{- range .membros }}
-      <div class="plist-row">
-        <div><strong>{{ .cargo }}</strong></div>
-        <div><a class="plist-id" href="/vereadores/{{ .slug }}/">{{ .nome }}</a></div>
-        <div class="small">{{ with .partido }}{{ . }}{{ else }}—{{ end }}</div>
+    <div class="comgrid">
+      {{- range $i, $c := . }}
+      <div class="comcard">
+        <div class="com-top">
+          <span class="com-num">{{ printf "%02d" (add $i 1) }}</span>
+          <h3>{{ $c.nome }}</h3>
+        </div>
+        <ul class="com-membros">
+          {{- range $c.membros }}
+          {{- $vp := index $vmap .slug }}
+          <li class="membro">
+            {{- with $vp }}{{ partial "retrato.html" (dict "page" . "class" "sm") }}{{ else }}<span class="mono sm" aria-hidden="true">{{ partial "mono.html" .nome }}</span>{{ end }}
+            <span class="m-info">
+              <span class="m-cargo">{{ .cargo }}</span>
+              {{- with $vp }}<a class="m-nome" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<span class="m-nome">{{ .nome }}</span>{{ end }}
+              <span class="m-part">{{ with .partido }}{{ . }}{{ else }}—{{ end }}</span>
+            </span>
+          </li>
+          {{- end }}
+        </ul>
       </div>
       {{- end }}
     </div>
-    {{- end }}
   </section>
   {{- end }}
 </div>

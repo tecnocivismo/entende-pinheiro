@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="wrap page">
   <header class="pagehead">
+    {{ partial "banner.html" "contas" }}
     <p class="eyebrow">Contas públicas</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -24,7 +25,7 @@
       <span class="tlabel">Emendas parlamentares</span>
       <h2>Emendas 2026</h2>
       <p>Quanto deputados, senador e o governo do estado destinaram a Pinheiro em 2026, por autor, com objeto, função, situação de execução e a fonte de cada emenda.</p>
-      <p class="small">Fonte: Portal da Transparência da Prefeitura e Transferegov></p>
+      <p class="small">Fonte: Portal da Transparência da Prefeitura e Transferegov</p>
       <span class="go">Abrir as emendas 2026 →</span>
     </a>
     <a class="tool" href="/contratos/">

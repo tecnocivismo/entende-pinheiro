@@ -18,134 +18,88 @@
       <input type="search" name="q" placeholder="Buscar lei, ato do Diário, assunto..." aria-label="Buscar no site">
       <button class="btn" type="submit">Buscar</button>
     </form>
-    <div class="hero-stats">
-      <a class="hero-stat" href="/normas/"><b>{{ len $normas }}</b><span>normas</span></a>
-      <a class="hero-stat" href="/sessoes/"><b>{{ len $sessoes }}</b><span>sessões</span></a>
-      <a class="hero-stat" href="/proposicoes/"><b>{{ len $props }}</b><span>proposições</span></a>
-      <a class="hero-stat" href="/diario/"><b>{{ len $edicoes }}</b><span>edições do Diário</span></a>
-    </div>
   </section>
 
-  <section class="section" id="camara">
+  <section class="secoes" aria-label="Seções do site">
+    <a class="secbanner" href="/camara/">
+      <img src="/brand/banner-camara.svg" alt="" width="1200" height="180" decoding="async">
+      <span class="sb-body">
+        <b class="sb-tit">Câmara Municipal</b>
+        <span class="sb-sub">Sessões, proposições, vereadores e votações</span>
+        <span class="sb-meta">{{ len $sessoes }} sessões · {{ len $props }} proposições · {{ len $veread }} vereadores</span>
+        <span class="go">Abrir a Câmara →</span>
+      </span>
+    </a>
+
+    <a class="secbanner" href="/normas/">
+      <img src="/brand/banner-leis.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
+      <span class="sb-body">
+        <b class="sb-tit">Leis e normas</b>
+        <span class="sb-sub">Leis, decretos, portarias e resoluções</span>
+        <span class="sb-meta">{{ len $normas }} normas no acervo</span>
+        <span class="go">Ver as leis →</span>
+      </span>
+    </a>
+
+    <a class="secbanner" href="/diario/">
+      <img src="/brand/banner-diario.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
+      <span class="sb-body">
+        <b class="sb-tit">Diário Oficial</b>
+        <span class="sb-sub">Edições do Executivo e da Câmara, com os atos de cada uma</span>
+        <span class="sb-meta">{{ len $edicoes }} edições do Executivo</span>
+        <span class="go">Abrir o Diário →</span>
+      </span>
+    </a>
+
+    <a class="secbanner" href="/prefeitos/">
+      <img src="/brand/banner-prefeitura.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
+      <span class="sb-body">
+        <b class="sb-tit">Prefeitura</b>
+        <span class="sb-sub">Prefeitos, ações e anúncios do Executivo</span>
+        <span class="sb-meta">{{ len $prefeitos }} prefeitos · {{ $acoes }} ações e anúncios</span>
+        <span class="go">Ver a Prefeitura →</span>
+      </span>
+    </a>
+
+    <a class="secbanner" href="/contas/">
+      <img src="/brand/banner-contas.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
+      <span class="sb-body">
+        <b class="sb-tit">Contas públicas</b>
+        <span class="sb-sub">Orçamento 2027, contratos, obras, emendas, TCE e tributos</span>
+        <span class="sb-meta">Quanto entra, quanto sai e para onde vai</span>
+        <span class="go">Ver as contas →</span>
+      </span>
+    </a>
+    <a class="secbanner" href="/quem-representa/">
+      <img src="/brand/banner-representa.svg" alt="" width="1200" height="180" loading="lazy" decoding="async">
+      <span class="sb-body">
+        <b class="sb-tit">Quem representa Pinheiro</b>
+        <span class="sb-sub">Senadores, deputados federais e estaduais do Maranhão</span>
+        <span class="sb-meta">Votos em Pinheiro, emendas e patrimônio declarado</span>
+        <span class="go">Ver quem representa →</span>
+      </span>
+    </a>
+  </section>
+
+  <section class="section" id="numeros" style="padding-top:8px">
     <div class="sec-head">
-      <h2>Câmara Municipal</h2>
-      <a class="see" href="/camara/">Visão geral →</a>
+      <h2>Pinheiro em números</h2>
+      <span class="small">cada número com a fonte e o ano · <a href="/indicadores/">ver os indicadores</a></span>
     </div>
-    <div class="tiles">
-      <a class="tile" href="/sessoes/">
-        <b>Sessões</b>
-        <span>{{ len $sessoes }} sessões · pauta, presença e votações</span>
-        <span class="go">Ver sessões →</span>
-      </a>
-      <a class="tile" href="/proposicoes/">
-        <b>Proposições</b>
-        <span>{{ len $props }} proposições · indicações, moções, projetos</span>
-        <span class="go">Ver proposições →</span>
-      </a>
-      <a class="tile" href="/vereadores/">
-        <b>Vereadores</b>
-        <span>{{ len $veread }} perfis · mandato, presença e votos</span>
-        <span class="go">Ver vereadores →</span>
-      </a>
-    </div>
-    {{- if $sessoes }}
-    <div class="cards" style="margin-top:16px">
-      {{- range first 3 $sessoes }}
-      {{ partial "sessao-card.html" . }}
-      {{- end }}
-    </div>
-    {{- end }}
-  </section>
-
-  <section class="section" id="leis">
-    <div class="sec-head">
-      <h2>Leis e normas</h2>
-      <a class="see" href="/normas/">Ver todas →</a>
-    </div>
-    {{- if $normas }}
-    <div class="cards">
-      {{- range first 3 $normas }}
-      {{ partial "norma-card.html" .p }}
-      {{- end }}
-    </div>
-    {{- end }}
-  </section>
-
-  <section class="section" id="diario">
-    <div class="sec-head">
-      <h2>Diário Oficial</h2>
-      <a class="see" href="/diario/">Ver todas as edições →</a>
-    </div>
-    {{- if $edicoes }}
-    <div class="cards">
-      {{- range first 3 (sort $edicoes "Date" "desc") }}
-      {{- $na := .Params.n_atos | default 0 | int -}}
-      <a class="card" href="{{ .RelPermalink }}">
-        <div class="card-top">
-          <span class="date-badge"><b>{{ .Date.Format "02" }}</b><span>{{ .Date.Format "01/2006" }}</span></span>
-          <span class="chip neutro">{{ .Params.categoria_label }}</span>
-        </div>
-        <h3>{{ .Title }}</h3>
-        <div class="mini-stats"><span><b>{{ $na }}</b> {{ if eq $na 1 }}ato{{ else }}atos{{ end }}</span></div>
-        <span class="more">Ver edição e PDF →</span>
-      </a>
-      {{- end }}
-    </div>
-    {{- end }}
-  </section>
-
-  <section class="section" id="prefeitura">
-    <div class="sec-head">
-      <h2>Prefeitura</h2>
-      <a class="see" href="/prefeitos/">Ver os prefeitos →</a>
-    </div>
-    <div class="toolgrid">
-      <a class="tool" href="/prefeitos/acoes/">
-        <span class="tlabel">Ações e anúncios</span>
-        <h2>O que a Prefeitura anunciou</h2>
-        <p>{{ $acoes }} ações e anúncios da prefeitura, com data e link da fonte. Cada cartão diz o que a publicação afirma — não é confirmação de que a obra foi feita.</p>
-        <span class="go">Abrir as ações e anúncios →</span>
-      </a>
-      <a class="tool" href="/prefeitos/">
-        <span class="tlabel">Prefeitos</span>
-        <h2>Quem governou Pinheiro</h2>
-        <p>{{ len $prefeitos }} perfis dos prefeitos de Pinheiro, com eleição, contas julgadas, leis e decretos do acervo.</p>
-        <span class="go">Ver os prefeitos →</span>
-      </a>
-    </div>
-    <p class="small" style="margin:14px 0 0">Também da Prefeitura: <a href="/contratos/">Contratos</a> · <a href="/obras/">Obras</a> · <a href="/tce/">TCE</a> · <a href="/transparencia/">Portal da Transparência</a>.</p>
-  </section>
-
-  <section class="section" id="contas">
-    <div class="sec-head">
-      <h2>Contas públicas</h2>
-      <a class="see" href="/contas/">Ver as contas →</a>
-    </div>
-    <div class="toolgrid">
-      <a class="tool" href="/orcamento-2027/">
-        <span class="tlabel">Orçamento 2027</span>
-        <h2>Quanto está previsto arrecadar e gastar</h2>
-        <p>A LDO 2027 por função, os maiores gastos e programas, e os limites que ela manda cumprir — com a fonte de cada número.</p>
-        <span class="go">Abrir o Orçamento 2027 →</span>
-      </a>
-      <a class="tool" href="/quanto-eu-pago/">
-        <span class="tlabel">Tributos municipais</span>
-        <h2>Quanto eu pago</h2>
-        <p>Procure sua atividade e veja o ISS, o alvará e as taxas de Pinheiro no novo Código Tributário.</p>
-        <span class="go">Consultar o Quanto eu pago →</span>
-      </a>
-    </div>
-    <p class="small" style="margin:14px 0 0">Ver também: <a href="/indicadores/">Indicadores de Pinheiro</a> · <a href="/emendas/">Emendas 2026</a> · <a href="/fazenda/">Como usar o site da Fazenda</a>.</p>
-  </section>
-
-  <section class="section" id="newsletter">
-    <div class="nletter" style="margin-bottom:0">
-      <div>
-        <h3>Receba o resumo da semana</h3>
-        <p>Toda sexta, o resumo da Câmara de Pinheiro em linguagem simples. Às segundas, um artigo a cada duas semanas. É grátis e pode sair quando quiser.</p>
+    {{- with .Site.Data.pinheiro_numeros }}
+    {{- range .grupos }}
+    <h3 class="num-grupo">{{ .titulo }}</h3>
+    <div class="numgrid">
+      {{- range .itens }}
+      <div class="numcard">
+        <b class="numval">{{ .valor }}</b>
+        <span class="numlabel">{{ .rotulo }}</span>
+        <span class="numfonte">{{ .fonte }}</span>
       </div>
-      <a class="btn" href="/newsletter/">Assinar de graça →</a>
+      {{- end }}
     </div>
+    {{- end }}
+    {{- end }}
   </section>
 
 </div>

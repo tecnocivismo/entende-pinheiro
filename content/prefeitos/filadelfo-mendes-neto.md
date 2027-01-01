@@ -10,6 +10,8 @@ ordem: 2023
 lead: "Prefeito de Pinheiro de 01/01/2013 a 31/12/2016."
 resumo: "Prefeito de 2013 a 2016. Contas de 2016 reprovadas pela Câmara em 2026."
 description: "Filadelfo Mendes Neto (Filuca), prefeito de Pinheiro (MA) de 2013 a 2016: eleição, mandato e contas julgadas."
+foto_fonte: "Foto: Divulgação/G1, 2012"
+foto_fonte_url: "https://g1.globo.com/ma/maranhao/eleicoes/2012/noticia/2012/10/filuca-mendes-e-o-novo-prefeito-de-pinheiro-ma.html"
 ---
 
 <h2 class="blk">Mandato e eleição</h2>

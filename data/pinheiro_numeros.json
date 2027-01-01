@@ -1,0 +1,29 @@
+{
+  "atualizado": "01/01/2027",
+  "grupos": [
+    {
+      "titulo": "A cidade",
+      "itens": [
+        {"valor": "87.919", "rotulo": "habitantes (estimativa)", "fonte": "IBGE, 2024"},
+        {"valor": "R$ 1,33 bilhão", "rotulo": "PIB municipal", "fonte": "IBGE, 2023"},
+        {"valor": "R$ 15.161,68", "rotulo": "PIB per capita", "fonte": "IBGE, 2023"},
+        {"valor": "0,637", "rotulo": "IDHM (índice de 0 a 1)", "fonte": "PNUD/IPEA, 2010"},
+        {"valor": "12,47", "rotulo": "mortalidade infantil por mil nascidos vivos", "fonte": "DATASUS/SIM, 2022"},
+        {"valor": "5,1 e 4,3", "rotulo": "IDEB da rede municipal (anos iniciais e finais)", "fonte": "INEP/QEdu, 2023"},
+        {"valor": "17.515", "rotulo": "famílias no Bolsa Família (20,6% da população)", "fonte": "CGU, 2026"}
+      ]
+    },
+    {
+      "titulo": "Dinheiro público",
+      "itens": [
+        {"valor": "R$ 407,8 mi", "rotulo": "despesa total prevista para 2027 na LDO (R$ 407.810.267,93)", "fonte": "Lei nº 3.001/2026 (LDO 2027), Anexo de Metas Fiscais"},
+        {"valor": "46,0%", "rotulo": "educação no gasto previsto (R$ 293,6 mi)", "fonte": "LDO 2027, Anexo VI"},
+        {"valor": "24,5%", "rotulo": "saúde no gasto previsto (R$ 156,4 mi)", "fonte": "LDO 2027, Anexo VI"},
+        {"valor": "44,3%", "rotulo": "pessoal e encargos na despesa prevista, em % da RCL", "fonte": "LDO 2027, Anexo de Metas Fiscais"},
+        {"valor": "469", "rotulo": "contratos da Prefeitura (R$ 648,1 mi)", "fonte": "Portal da Transparência, CSV de 01/01/2027"},
+        {"valor": "R$ 5,98 mi", "rotulo": "emendas para Pinheiro em 2026 (R$ 3,22 mi repassados)", "fonte": "Portal da Transparência e Transferegov, 01/01/2027"},
+        {"valor": "5 + 3", "rotulo": "obras registradas (3 em andamento, 2 concluídas) e 3 declarações de obras paralisadas", "fonte": "Portal da Transparência, 01/01/2027"}
+      ]
+    }
+  ]
+}

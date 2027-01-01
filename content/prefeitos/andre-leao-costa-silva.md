@@ -12,6 +12,8 @@ ordem: 2027
 lead: "Prefeito de Pinheiro desde 01/01/2025, no mandato 2025–2028."
 resumo: "Prefeito desde 01/01/2025. Eleito em 2024 com 18.392 votos (37,73%)."
 description: "André Leão Costa Silva (Andre da Ralpnet), prefeito de Pinheiro (MA): eleição, mandato, secretários, leis e decretos, contas julgadas e anúncios."
+foto_fonte: "Foto: TSE, eleição de 2024 (reprodução Folha/UOL)"
+foto_fonte_url: "https://www1.folha.uol.com.br/poder/eleicoes/candidatos/2024/ma/prefeito/andre-da-ralpnet-100002088508.shtml"
 ---
 
 <h2 class="blk">Mandato e eleição</h2>
@@ -106,7 +108,7 @@ description: "André Leão Costa Silva (Andre da Ralpnet), prefeito de Pinheiro 
 </div>
 
 <h2 class="blk">Obras e anúncios da Prefeitura</h2>
-<p>O mapa do povo registra <strong>31 ações e anúncios</strong> da Prefeitura no período: 24 em 2025 e 7 em 2026, de 30/05/2025 a 11/06/2026. Todas estão marcadas como <strong>anunciada</strong>: o texto de origem não confirma conclusão nem valor. Por área: Infraestrutura 9, Saúde 8, Educação 8, Agricultura 1, Transparência 1, Segurança 1, Assistência social 1, Habitação 1, Remuneração 1. <a href="/problemas/">Ver a lista no mapa</a>.</p>
+<p>O mapa do povo registra <strong>31 ações e anúncios</strong> da Prefeitura no período: 24 em 2025 e 7 em 2026, de 30/05/2025 a 11/06/2026. Todas estão marcadas como <strong>anunciada</strong>: o texto de origem não confirma conclusão nem valor. Por área: Infraestrutura 9, Saúde 8, Educação 8, Agricultura 1, Transparência 1, Segurança 1, Assistência social 1, Habitação 1, Remuneração 1. <a href="/prefeitos/acoes/">Ver a lista no mapa</a>.</p>
 
 <h2 class="blk">Fontes</h2>
 <ul class="small">

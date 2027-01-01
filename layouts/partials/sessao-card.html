@@ -3,9 +3,12 @@
 {{- $npa := .Params.n_pauta | default 0 | int -}}
 {{- $nv := .Params.n_votacoes | default 0 | int -}}
 <a class="card sessao" href="{{ .RelPermalink }}">
-  <div class="card-top">
+  <div class="scapa">
     <span class="date-badge">{{ if ge (len $d) 10 }}<b>{{ substr $d 8 2 }}</b><span>{{ substr $d 5 2 }}/{{ substr $d 0 4 }}</span>{{ else }}<span>{{ $d }}</span>{{ end }}</span>
-    {{- with .Params.resultados }}<span class="chip ok">{{ . }}</span>{{ end }}
+    <span class="scapa-dir">
+      {{- with .Params.tipo }}<span class="stipo">{{ . }}</span>{{ end }}
+      {{- with .Params.resultados }}<span class="chip ok">{{ . }}</span>{{ end }}
+    </span>
   </div>
   <h3>{{ .Title }}</h3>
   <div class="mini-stats">

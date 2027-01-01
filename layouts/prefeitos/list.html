@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="wrap page">
   <header class="pagehead">
+    {{ partial "banner.html" "prefeitura" }}
     {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -8,13 +9,17 @@
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{- $pages := sort .Pages "Params.ordem" "desc" }}
   {{- if $pages }}
-  <div class="cards">
+  <div class="prefegrid">
     {{- range $pages }}
-    <a class="card" href="{{ .RelPermalink }}">
-      {{- with .Params.periodo }}<span class="date">{{ . }}</span>{{ end }}
-      <h3>{{ .Title }}</h3>
-      {{- with .Params.resumo }}<p>{{ . }}</p>{{ end }}
-      <span class="more">Abrir →</span>
+    <a class="prefecard" href="{{ .RelPermalink }}">
+      <span class="pfcapa">{{ partial "prefeito-retrato.html" (dict "page" . "class" "lg") }}</span>
+      <span class="pfinfo">
+        {{- with .Params.periodo }}<span class="pfperiodo">{{ . }}</span>{{ end }}
+        <b class="pfnome">{{ .Title }}</b>
+        {{- with .Params.resumo }}<span class="pfresumo">{{ . }}</span>{{ end }}
+        {{- with .Params.partido }}<span class="pfmeta"><span class="chip neutro">{{ . }}</span></span>{{ end }}
+        <span class="more">Ver perfil →</span>
+      </span>
     </a>
     {{- end }}
   </div>

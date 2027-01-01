@@ -2,10 +2,15 @@
 {{- $acoes := sort .Site.Data.mapa_acoes "data" "desc" -}}
 <div class="wrap page">
   <header class="pagehead">
+    {{ partial "banner.html" "prefeitura" }}
     <p class="eyebrow">Prefeitura Municipal · Pinheiro (MA)</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </header>
+  <div class="stats-strip">
+    <div class="stat"><span class="n">{{ len $acoes }}</span><span class="l">ações e anúncios registrados</span></div>
+    <div class="stat"><span class="n">100%</span><span class="l">marcados como anunciada na fonte</span></div>
+  </div>
   <p class="small" style="margin:0 0 18px;max-width:78ch">A maioria vem do site pessoal do prefeito: é o que ele comunica, não confirmação de que a obra foi feita. Cada cartão diz o que a própria publicação afirma.</p>
   {{- if $acoes }}
   <div class="acoes-list">

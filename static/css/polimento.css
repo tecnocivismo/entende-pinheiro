@@ -59,3 +59,260 @@ a.vcard .retrato{--sz:52px}
 .qr-fontes{margin:0 0 8px}
 .qr-kpis-single{font-size:15px;margin:0 0 10px}
 @media (max-width:560px){.qr-ficha-head{gap:12px}.qr-fatos{grid-template-columns:1fr}.qr-fatos dt{margin-top:6px}}
+
+/* ==================================================================
+   Polimento editorial de 01/01/2027
+   Sem serifa nos títulos (só sans), cantos curtos, plano e sem sombra.
+   Banners das seções, galeria da Câmara, cartões do Diário e das
+   proposições, números de Pinheiro e ajustes de celular (360–390px).
+   ================================================================== */
+:root{
+  --serif:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:6px;
+  --shadow-sm:none;
+  --shadow-md:0 1px 0 rgba(28,31,29,.06);
+  --shadow-lg:0 2px 0 rgba(28,31,29,.08);
+}
+h1,h2,h3,h4,h5,.brand-name{font-family:var(--sans)}
+h1,h2,h3,h4{letter-spacing:-.02em}
+h1{font-weight:800}
+h2{font-weight:700}
+.card h3,.tile b,.tool h2,.gnum,.stat .n{font-weight:700}
+.brand-name{font-weight:700;letter-spacing:-.015em}
+.brand img{filter:none}
+
+/* cantos curtos e sem sombra */
+.card,a.tile,a.tool,.hero-stats a.hero-stat,.howto .h-item,.verbcard,.searchbox,.norm-hero,.sess-hero,.prop-hero,.texto-legal,.ficha,.vazio,.ed,.edcard,.pcard,a.gcard,.comcard,.mesacard,.ato-bloco,.nletter,.plist,.stat,a.vcard,.acao,.updated,.date-badge,.btn,.nletter .btn,.nform input,.nform button,.busca-form input,.diario-toc a,.contas .table-scroll,.contas .kpi,.contas .toc,.contas .card,.contas .filter-box,.contas .tax-card,.contas .auto-box,.contas details.panel,.contas .reg-list,.contas .field input,.contas .field select,.contas .notice,.prose blockquote,.skip,.searchbox,.busca-form input{border-radius:6px}
+.prose blockquote,.contas .notice{border-radius:0 6px 6px 0}
+.skip{border-radius:0 0 4px 0}
+.chip,.pill,.contas .chip,nav.main a,.subnav a,.filtros select,.filtros input,.totop,.date-badge{border-radius:4px}
+body .est-tw,body .ind-gauge,body .ind-cell,body .ind-tablewrap,body .ind-ods .o,body .ind-item,body .ind-alert,body .ind-ok,body .vot-filtros,body .vot-card{border-radius:6px}
+body .est-bar-t,body .est-bar-f,body .ind-track,body .ind-fill{border-radius:3px}
+body .vot-filtros input,body .vot-filtros select{border-radius:5px}
+
+.card,a.tile,a.tool,.hero-stats a.hero-stat,.howto .h-item,.verbcard,.searchbox,.norm-hero,.sess-hero,.prop-hero,.texto-legal,.ficha,.plist,.stat,a.vcard,.edcard,.pcard,a.gcard,.comcard,.mesacard,.acao,.btn,.nletter,.nletter .btn,.contas .kpi,.contas .card,.contas .filter-box,.contas .tax-card,.contas .auto-box,.contas .table-scroll,.contas .toc,.contas .reg-list,.vot-card,.date-badge,.retrato,.mono,.totop,.updated,.ed,body .ind-gauge,body .ind-cell,body .ind-tablewrap{box-shadow:none}
+
+a.tile:hover,a.tool:hover,a.card:hover,a.vcard:hover,a.hero-stat:hover,a.gcard:hover,a.edcard:hover,a.pcard:hover,a.mesacard:hover,.ed:hover,.acao:hover,.btn:hover,.totop:hover{transform:none;box-shadow:none}
+a.tile:hover,a.tool:hover,a.card:hover,a.vcard:hover,a.hero-stat:hover,a.gcard:hover,a.edcard:hover,a.pcard:hover,a.mesacard:hover,.ed:hover,.acao:hover{border-color:var(--green-m)}
+.btn:hover{background:var(--green-d)}
+
+/* capa (banner) das páginas de seção */
+.capa{display:block;width:100%;height:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg-2)}
+
+/* home: banners das seções */
+.secoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:14px 0 8px}
+a.secbanner{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .15s}
+a.secbanner:hover{border-color:var(--green-m)}
+a.secbanner img{display:block;width:100%;height:auto;aspect-ratio:1200/180;object-fit:cover;object-position:left center;border-bottom:1px solid var(--line);background:var(--bg-2)}
+a.secbanner .sb-body{display:flex;flex-direction:column;gap:4px;padding:15px 18px 17px}
+a.secbanner .sb-tit{font-family:var(--sans);font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+a.secbanner .sb-sub{font-size:14px;color:var(--text-2);line-height:1.45}
+a.secbanner .sb-meta{font-size:12.5px;color:var(--muted);font-weight:600}
+a.secbanner .go{font-size:13px;font-weight:700;color:var(--accent);margin-top:2px}
+a.secbanner.destaque{grid-column:1/-1}
+a.secbanner.destaque .sb-tit{font-size:24px}
+
+/* home: Pinheiro em números */
+.num-grupo{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin:22px 0 9px;display:flex;align-items:center;gap:8px}
+.num-grupo:before{content:"";width:16px;height:2px;background:var(--green);display:block}
+.numgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.numcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;padding:13px 15px;display:flex;flex-direction:column;gap:3px}
+.numcard .numval{font-family:var(--sans);font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.12;color:var(--green);font-variant-numeric:tabular-nums}
+.numcard .numlabel{font-size:13px;color:var(--text-2);line-height:1.4}
+.numcard .numfonte{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+/* galeria da Câmara: números em cartões visuais */
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 8px}
+a.gcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .15s}
+a.gcard:hover{border-color:var(--green-m)}
+.gcard .gcapa{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--green);color:#F7F4EC;padding:12px 14px;min-height:64px}
+.gcard .gcapa .ic{width:28px;height:28px;opacity:.9;flex:none}
+.gcard .gnum{font-family:var(--sans);font-size:32px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#F7F4EC;font-variant-numeric:tabular-nums}
+a.gcard .gtit{display:block;padding:12px 14px 0;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+a.gcard .gsub{display:block;padding:2px 14px 0;font-size:12.5px;color:var(--muted);line-height:1.4}
+a.gcard .go{display:block;padding:10px 14px 14px;font-size:12.5px;font-weight:700;color:var(--accent)}
+
+/* sessão em cartão com faixa no topo */
+.card.sessao{padding:0 0 15px}
+.card.sessao>.scapa{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--surface-2);border-bottom:1px solid var(--line);padding:10px 14px;margin:0 0 12px}
+.card.sessao>.scapa-dir{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card.sessao .stipo{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.card.sessao>h3{padding:0 16px}
+.card.sessao>.mini-stats{padding:0 16px}
+.card.sessao>.more{padding:10px 16px 0}
+
+/* mesa diretora e comissões em grade */
+.mesagrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+a.mesacard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 14px 15px;transition:border-color .15s}
+a.mesacard:hover{border-color:var(--green-m)}
+a.mesacard .retrato,a.mesacard .mono{--sz:92px;margin-bottom:4px}
+a.mesacard .cargo{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+a.mesacard h3{font-family:var(--sans);font-size:16.5px;font-weight:700;line-height:1.2;margin:0}
+a.mesacard .partido{font-size:12px;color:var(--muted)}
+a.mesacard .more{font-size:12.5px;font-weight:700;color:var(--accent);padding-top:2px}
+
+.comgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.comcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;overflow:hidden}
+.comcard .com-top{display:flex;align-items:baseline;gap:10px;padding:13px 15px 10px;border-bottom:1px solid var(--line-soft)}
+.comcard .com-num{font-family:var(--sans);font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--green);font-variant-numeric:tabular-nums}
+.comcard h3{font-family:var(--sans);font-size:15.5px;font-weight:700;line-height:1.25;margin:0}
+.comcard .com-membros{list-style:none;margin:0;padding:2px 15px 10px}
+.comcard .membro{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line-soft)}
+.comcard .membro:first-child{border-top:0}
+.comcard .membro .retrato,.comcard .membro .mono{--sz:40px}
+.comcard .m-info{min-width:0;display:flex;flex-direction:column;line-height:1.28}
+.comcard .m-cargo{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.comcard .m-nome{font-size:14px;font-weight:600;color:var(--text)}
+.comcard a.m-nome:hover{text-decoration:underline}
+.comcard .m-part{font-size:11.5px;color:var(--muted)}
+
+/* proposições em cartões */
+.tiles a.tstat .tn{display:block;font-family:var(--sans);font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--green);font-variant-numeric:tabular-nums}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+a.pcard{display:flex;flex-direction:column;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;padding:0 0 13px;transition:border-color .15s}
+a.pcard:hover{border-color:var(--green-m)}
+.pcard .pcapa{display:flex;flex-direction:column;gap:2px;background:var(--green);color:#F7F4EC;padding:10px 14px}
+.pcard .ptipo{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.82}
+.pcard .pid{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:-.01em;color:#F7F4EC}
+.pcard p{padding:0 14px;font-size:13.5px;line-height:1.45;color:var(--text-2)}
+.pcard .pautoria{padding:0 14px;font-size:12px;color:var(--muted)}
+.pcard .chip{align-self:flex-start;margin:2px 14px 0}
+
+/* Diário Oficial: edições em grade */
+.edgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:0 0 10px}
+a.edcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .15s}
+a.edcard:hover{border-color:var(--green-m)}
+.edcard .ecapa{display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:var(--surface-2);border-bottom:1px solid var(--line-soft);padding:8px 12px}
+.edcard .enum{font-family:var(--sans);font-size:16px;font-weight:700;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.edcard .edia{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.edcard .einfo{display:flex;flex-direction:column;gap:3px;padding:9px 12px 11px}
+.edcard .einfo b{font-size:13px;font-weight:600;color:var(--text)}
+.edcard .einfo .go{font-size:12px;font-weight:700;color:var(--accent)}
+
+/* ==================================================================
+   Celular: 360–390px primeiro
+   ================================================================== */
+html{-webkit-text-size-adjust:100%}
+.wrap{overflow-wrap:break-word}
+h1,h2,h3,.pid,.gnum,.numval,.sb-tit,.edcard .enum{overflow-wrap:anywhere}
+.prose a,.prose p,.sb-sub,.numlabel{overflow-wrap:anywhere}
+.table-scroll,.est-tw,.ind-tablewrap,.subnav .wrap,nav.main{-webkit-overflow-scrolling:touch}
+
+@media (max-width:960px){
+  .galeria,.numgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comgrid,.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mesagrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .secoes{grid-template-columns:1fr}
+  a.secbanner.destaque .sb-tit{font-size:21px}
+}
+@media (max-width:720px){
+  header.site{position:static}
+  .wrap{padding:0 16px}
+  .subnav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 16px}
+  .subnav .wrap::-webkit-scrollbar{display:none}
+  .subnav .snav-label{position:sticky;left:0;background:#FBF8F1;padding-right:8px;z-index:1}
+  .subnav a{padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
+  nav.main a{min-height:40px;display:inline-flex;align-items:center;padding:8px 12px}
+  .header-in{padding:10px 0 4px}
+  h1{font-size:clamp(28px,7.4vw,44px);line-height:1.08}
+  .pagehead h1{font-size:25px;line-height:1.12}
+  .lead{font-size:15.5px;line-height:1.5}
+  .hero{padding:30px 0 18px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec-head{flex-wrap:wrap;gap:4px 12px;margin-bottom:12px;padding-bottom:8px}
+  .sec-head h2{font-size:21px}
+  .page{padding:18px 0 18px}
+  .pagehead{padding:4px 0 16px}
+  .capa{margin-bottom:13px}
+  .cards{gap:12px}
+  .edgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .edcard .ecapa{padding:7px 10px}
+  .edcard .enum{font-size:15px}
+  .edcard .einfo{padding:8px 10px 10px}
+  .galeria{grid-template-columns:1fr 1fr;gap:10px}
+  .gcard .gnum{font-size:27px}
+  .gcard .gcapa{padding:10px 12px;min-height:56px}
+  a.gcard .gtit{font-size:16px;padding:10px 12px 0}
+  a.gcard .gsub,a.gcard .go{padding-left:12px;padding-right:12px}
+  .comgrid,.pgrid{grid-template-columns:1fr}
+  .mesagrid{gap:10px}
+  a.mesacard{padding:14px 10px}
+  a.mesacard .retrato,a.mesacard .mono{--sz:72px}
+  .btn{min-height:44px;padding:12px 18px}
+  .totop{right:12px;bottom:12px;padding:8px 12px}
+  .filtros select,.vot-filtros input,.vot-filtros select,.contas .field input,.contas .field select,.nform input,.busca-form input{font-size:16px;min-height:44px}
+  .chip{padding:5px 10px}
+  .contas .chip,button.chip{min-height:36px;display:inline-flex;align-items:center}
+  .diario-toc a{padding:8px 12px;min-height:40px}
+  .mes-head{flex-wrap:wrap}
+  body .ind-gauges{grid-template-columns:1fr 1fr;gap:10px}
+  .est-split{gap:14px}
+  .capa{}
+}
+@media (max-width:560px){
+  .cards.two,.cards.four{grid-template-columns:1fr}
+  .mesagrid{grid-template-columns:1fr}
+  .numgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .subnav .wrap{padding:6px 14px}
+  .edgrid{grid-template-columns:1fr}
+  .numgrid{grid-template-columns:1fr}
+  .galeria{grid-template-columns:1fr 1fr}
+  .busca-form{flex-direction:column}
+  .busca-form .btn{width:100%}
+  a.secbanner .sb-body{padding:13px 14px 15px}
+  a.secbanner .sb-tit{font-size:19px}
+  a.secbanner.destaque .sb-tit{font-size:20px}
+  a.secbanner .sb-sub{font-size:13.5px}
+  .brand img{height:38px}
+  .brand-name{font-size:17.5px}
+  .brand-sub{font-size:9.5px}
+  .nletter{padding:16px 14px}
+  .nletter h3{font-size:18px}
+  body .fcols{gap:18px}
+  body .fcol{min-width:136px}
+  .plist-head{display:none}
+  .plist-row{grid-template-columns:1fr;gap:4px}
+  .date-badge b{font-size:17px}
+  .card{padding:15px}
+  .card.sessao{padding:0 0 14px}
+  .card.sessao>h3,.card.sessao>.mini-stats{padding-left:14px;padding-right:14px}
+  .card.sessao>.more{padding:9px 14px 0}
+  .mesacard h3{font-size:15.5px}
+  .comcard .com-top{padding:12px 13px 9px}
+  .comcard .com-membros{padding:2px 13px 9px}
+  .pcard .pcapa,.pcard p,.pcard .pautoria{padding-left:12px;padding-right:12px}
+  .pcard .chip{margin-left:12px}
+  .gcard .gcapa{min-height:50px}
+  .sec-head .see{font-size:12.5px}
+  .see,a.secbanner .go{white-space:normal}
+}
+
+/* prefeitos: foto e cartões */
+.retrato.xl{--sz:136px}
+.prefegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+a.prefecard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .15s}
+a.prefecard:hover{border-color:var(--green-m)}
+.prefecard .pfcapa{display:flex;justify-content:center;padding:20px 0 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.prefecard .pfcapa .retrato,.prefecard .pfcapa .mono{--sz:128px}
+.prefecard .pfinfo{display:flex;flex-direction:column;gap:5px;padding:14px 16px 16px}
+.prefecard .pfperiodo{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.prefecard .pfnome{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text)}
+.prefecard .pfresumo{font-size:13.5px;color:var(--text-2);line-height:1.45}
+.prefecard .pfmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.prefecard .more{font-size:13px;font-weight:700;color:var(--accent);margin-top:4px}
+.prefeitos-single .vhero{align-items:flex-start}
+.vhero .retrato{width:var(--sz);height:var(--sz)}
+@media (max-width:960px){
+  .prefegrid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .retrato.xl{--sz:104px}
+  a.prefecard .pfcapa .retrato,a.prefecard .pfcapa .mono{--sz:104px}
+  .prefecard .pfcapa{padding:16px 0 12px}
+}
+
+.vhero-foto{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 auto}
+.foto-fonte{font-size:11px;color:var(--muted);text-align:center;max-width:144px;line-height:1.3}

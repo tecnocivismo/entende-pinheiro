@@ -2,6 +2,7 @@
 {{- $ed := sort .Pages "Date" "desc" }}
 <div class="wrap page">
   <header class="pagehead">
+    {{ partial "banner.html" "diario" }}
     <p class="eyebrow">Diário Oficial</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -26,31 +27,33 @@
     {{- if $ex }}
     <div class="ed-cat">
       <h3>Executivo</h3>
+      <div class="edgrid">
       {{- range $ex }}
-      <a class="ed" href="{{ .RelPermalink }}">
-        <span class="ednum">nº {{ .Params.numero }}</span>
-        <span class="edinfo">
-          <p>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</p>
-          <span class="edview">Ver edição e PDF →</span>
+      <a class="edcard" href="{{ .RelPermalink }}">
+        <span class="ecapa"><b class="enum">nº {{ .Params.numero }}</b><span class="edia">{{ .Date.Format "02/01/2006" }}</span></span>
+        <span class="einfo">
+          <b>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</b>
+          <span class="go">Ver edição e PDF →</span>
         </span>
-        <span class="edday">{{ .Date.Format "02/01/2006" }}</span>
       </a>
       {{- end }}
+      </div>
     </div>
     {{- end }}
     {{- if $lg }}
     <div class="ed-cat">
       <h3>Legislativo (Câmara)</h3>
+      <div class="edgrid">
       {{- range $lg }}
-      <a class="ed" href="{{ .RelPermalink }}">
-        <span class="ednum">nº {{ .Params.numero }}</span>
-        <span class="edinfo">
-          <p>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</p>
-          <span class="edview">Ver edição e PDF →</span>
+      <a class="edcard" href="{{ .RelPermalink }}">
+        <span class="ecapa"><b class="enum">nº {{ .Params.numero }}</b><span class="edia">{{ .Date.Format "02/01/2006" }}</span></span>
+        <span class="einfo">
+          <b>{{ .Params.n_atos }} {{ if eq (.Params.n_atos | int) 1 }}ato{{ else }}atos{{ end }}</b>
+          <span class="go">Ver edição e PDF →</span>
         </span>
-        <span class="edday">{{ .Date.Format "02/01/2006" }}</span>
       </a>
       {{- end }}
+      </div>
     </div>
     {{- end }}
   </section>
