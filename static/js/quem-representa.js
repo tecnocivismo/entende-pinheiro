@@ -7,6 +7,13 @@
   function fmtNum(n) { return n == null ? "—" : Number(n).toLocaleString("pt-BR"); }
   function fmtMoney(v) { return v == null ? "—" : "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function nomeCasa(url) {
+    var u = String(url || "");
+    if (u.indexOf("camara.leg.br") >= 0) return "Câmara dos Deputados";
+    if (u.indexOf("senado.leg.br") >= 0) return "Senado Federal";
+    if (u.indexOf("al.ma.leg.br") >= 0) return "ALEMA";
+    return "perfil oficial";
+  }
   function norm(s) { return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function fotoUrl(p) { return p.f || (p.sq ? "https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/img/20322002026/" + p.sq + "/MA" : ""); }
   function iniciais(s) { return String(s || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase(); }
@@ -102,7 +109,7 @@
     if (!p) { box.innerHTML = '<p class="qr-nota">Não encontrei o registro deste parlamentar nos dados.</p>'; return; }
     var c = CARGO[p.c];
     var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(p.nasc || "");
-    var nasc = m ? m[1] + "/" + m[2] + "/" + m[4] : null;
+    var nasc = m ? m[1] + "/" + m[2] + "/" + m[3] : null;
     var natural = p.nat ? p.nat + (p.nat.length > 2 ? "" : "") : null;
     var mandato = p.c === "sen" ? (p.vp == null ? "1ª suplente em exercício (mandato até 2031)" : "2027–2035") : "2027–2030";
     var situacao = p.sit + (p.vp != null ? " em 2026" : "");
@@ -138,7 +145,7 @@
     if (p.mail) { h += "<dt>E-mail</dt><dd><a href=\"mailto:" + esc(p.mail) + "\">" + esc(p.mail) + "</a></dd>"; temContato = true; }
     if (p.tel) { h += "<dt>Telefone</dt><dd>" + esc(p.tel) + "</dd>"; temContato = true; }
     if (p.gab) { h += "<dt>Gabinete</dt><dd>" + esc(p.gab) + "</dd>"; temContato = true; }
-    if (p.pf) { h += '<dt>Perfil oficial</dt><dd><a href="' + esc(p.pf) + '" target="_blank" rel="noopener">abrir na ' + esc(p.c === "sen" ? "página do Senado" : p.c === "fed" ? "Câmara dos Deputados" : "ALEMA") + "</a></dd>"; temContato = true; }
+    if (p.pf) { h += '<dt>Perfil oficial</dt><dd><a href="' + esc(p.pf) + '" target="_blank" rel="noopener">abrir no ' + esc(nomeCasa(p.pf) === "perfil oficial" ? "perfil oficial" : "site da " + nomeCasa(p.pf)) + "</a></dd>"; temContato = true; }
     h += "</dl></div>";
     if (!temContato) {
       if (p.c === "est") h += '<p class="qr-nota">A Assembleia Legislativa do Maranhão não tem dados abertos nem contato estruturado por deputado; consulte a <a href="https://al.ma.leg.br/sitealema/deputados" target="_blank" rel="noopener">página de deputados da ALEMA</a>.</p>';
@@ -177,7 +184,7 @@
     h += "</section>";
     h += '<section class="qr-bloco" id="fontes"><h2>Fontes e método</h2><ul class="qr-fontes">' +
       (p.sq ? '<li><a href="https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2026/20322002026/MA/' + esc(p.sq) + '" target="_blank" rel="noopener">TSE · Divulgação de Candidaturas 2026</a> (candidatura, bens e votos em Pinheiro e no MA)</li>' : "") +
-      (p.pf ? '<li><a href="' + esc(p.pf) + '" target="_blank" rel="noopener">' + esc(p.c === "sen" ? "Senado Federal" : p.c === "fed" ? "Câmara dos Deputados" : "ALEMA") + " · perfil oficial</a></li>" : "") +
+      (p.pf ? '<li><a href="' + esc(p.pf) + '" target="_blank" rel="noopener">' + esc(nomeCasa(p.pf)) + " · perfil oficial</a></li>" : "") +
       '<li><a href="https://api-publica.transferegov.gestao.gov.br/especiais" target="_blank" rel="noopener">Transferegov · Transferências Especiais</a></li>' +
       "</ul><p class=\"qr-fonte\">Dados lidos em 01/01/2027. O site é independente e não é órgão oficial; em caso de dúvida, vale a publicação oficial da Câmara, do Senado, da ALEMA ou do TSE.</p></section>";
     box.innerHTML = h;
