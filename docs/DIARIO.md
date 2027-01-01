@@ -1,14 +1,12 @@
 # Diário Oficial no D1 — tabelas, scripts e vínculo ato ↔ norma
 
-O Diário Oficial de Pinheiro (Executivo e Legislativo) está, desde 31/12/2026, em coleções temporárias do PocketBase (`diario_oficial`, `diario_atos`): 166 edições de 2026 e ~608 atos, só com o link do PDF (nenhum arquivo no banco). Estes scripts levam isso ao D1 `pinheiro-dados` e geram as páginas do site. **Nenhum deles foi executado contra o D1.**
+O Diário Oficial de Pinheiro (Executivo e Legislativo) está no D1 `pinheiro-dados` desde 31/12/2026: 165 edições de 2026 (161 do Executivo e 4 do Legislativo) e 709 atos, só com o link do PDF (nenhum arquivo no banco), com 121 vínculos ato ↔ norma. As coleções temporárias do PocketBase que o alimentaram foram apagadas em 01/01/2027. Todos os INSERT são `INSERT OR IGNORE`: rodar de novo não duplica e só completa o que falta.
 
 ## Tabelas (`migrations/0001_diario.sql`)
 
 - `diario_edicao` — uma linha por edição: `numero`, `volume`, `data`, `categoria` (`EXECUTIVO` | `LEGISLATIVO`), `url_pdf`, `arquivo`. Chave única: `(categoria, numero, volume)` — o mesmo número pode sair nas duas categorias (0057, 0062, 0084, 0085).
 - `diario_ato` — `edicao_id`, `ordem` (posição na edição), `tipo`, `numero_ato`, `ano`, `orgao`, `titulo`, `texto`, `pagina`. Chave única: `(edicao_id, ordem)`.
 - `diario_ato_norma` — vínculo com `normas.id`: `relacao` (`publica` | `regulamenta` | `revoga` | `altera` | `cita`), `tipo_citado`, `numero_citado`, `trecho`. Chave: `(ato_id, norma_id)`.
-
-Todos os INSERT são `INSERT OR IGNORE`: rodar de novo não duplica e só completa o que falta.
 
 ## Scripts
 
@@ -50,11 +48,7 @@ python3 scripts/gerar_paginas_diario.py --edicoes ... --atos ... --links tmp/dia
 
 Gera `content/diario/ed-<categoria>-<numero>.md` (uma página por edição, atos em HTML `.ato-bloco`, link do PDF oficial, link para a norma quando há vínculo) e `data/diario.json` (lista e contagens). Não mexe em `content/diario/_index.md`.
 
-## Teste feito aqui (31/12, offline)
+## Onde olhar
 
-Com 3 edições e 5 atos sintéticos (incluindo uma lei 2.995/2026, um decreto que a regulamenta e um ato da Câmara na edição 0057) e uma cópia do dump de 31/12 do D1:
-
-- 3 edições e 5 atos inseridos; o ato da Câmara foi para a edição LEGISLATIVO 0057 e o decreto para a EXECUTIVO 0057; segunda execução inseriu 0 (idempotente).
-- 2 vínculos: `publica` (ato LEI 2.995/2026 → SITE_LEI_2995_2026) e `regulamenta` (Decreto 007/2026 → mesma lei); a Lei Federal 14.133/2021 e a Lei 507/78 ficaram sem par, como esperado.
-- 3 páginas de edição geradas em Markdown com o front matter e os blocos de ato.
-- Os SQL gerados rodaram num SQLite em memória sem erro (mesmas contagens).
+- Contagens e lacunas do Diário: [PENDENCIAS.md](PENDENCIAS.md), seção "Números do acervo" e itens 1 e 3.
+- Como regenerar as páginas e publicar: [ARQUITETURA.md](ARQUITETURA.md), seção "Como atualizar e publicar".
