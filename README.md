@@ -14,35 +14,11 @@
 
 > **Site independente: não é órgão oficial** da Prefeitura, da Câmara Municipal nem do Diário Oficial de Pinheiro. Cada página aponta a fonte oficial.
 
-## O que tem no site
-
-- **Leis e normas** com ementa, situação, texto e link do PDF oficial (índice por ano e por tipo e busca no texto)
-- **Câmara**: sessões, proposições (por tipo e ano), vereadores (mandato, presença, votos) e estatísticas
-- **Diário Oficial** do Executivo e do Legislativo, edição por edição, com os atos e o PDF oficial; e o **Diário da Câmara**
-- **Prefeitura**: prefeitos, ações e anúncios (31 registros com fonte), contratos, obras, TCE e Portal da Transparência
-- **Contas públicas**: Orçamento 2027, Quanto eu pago (ISS e alvará), indicadores, emendas e o guia do site da Fazenda
-- **Newsletter**: resumo semanal da Câmara e artigo quinzenal (Resend, lista General)
-
-## Tema e marca
-
-Tema claro em papel e verde pinheiro: fundo `#F7F4EC`, superfícies `#FFFFFF`, bordas `#E3DDCF`, texto `#1C1F1D`, secundário `#5C6660`, verde `#1E4D33`, link `#1F6B45`, terracota `#B5533C` (só em aviso/alerta). CSS em `static/css/estilo.css` e `polimento.css`; marca em `static/brand/` (escudo do brasão recortado da foto oficial, og-card claro).
-
-## Como funciona
-
-Hugo gera o site a partir de `content/`; o Cloudflare Pages publica `public/` e roda as funções em `functions/api/` (leitura do D1 `pinheiro-dados`, binding `DB`). As páginas de dados são escritas pelos scripts Python a partir do D1. Build do Pages: `hugo --gc --minify`.
-
-```bash
-# regerar páginas a partir do D1
-python3 scripts/exportar_d1.py --out tmp/d1
-python3 scripts/gerar_paginas_d1.py --data tmp/d1 --repo .
-python3 scripts/gerar_proposicoes.py --data tmp/d1 --repo .
-python3 scripts/gerar_paginas_emendas.py --data tmp/d1 --repo .
-
-# build e teste
-hugo --gc --minify
-node --test tests/newsletter.test.cjs
-```
+Site estático em **Hugo** no **Cloudflare Pages**, lendo o banco D1 `pinheiro-dados`; os PDFs oficiais ficam no Cloudflare R2. Tem normas (por ano, por tipo e busca), Câmara (sessões, proposições, vereadores, votações, estatísticas), Diário Oficial do Executivo e da Câmara, Prefeitura (ações, contratos, obras, TCE, transparência), contas (orçamento 2027, Quanto eu pago, indicadores, emendas) e newsletter.
 
 ## Documentação
 
-[Arquitetura](docs/ARQUITETURA.md) · [Migração dos sites antigos e pendências](docs/MIGRACAO-SITES-ANTIGOS.md) · [Diário no D1](docs/DIARIO.md) · [Virada de 21:00 (histórico)](docs/VIRADA-21H.md) · [Pendências e estado](docs/PENDENCIAS.md)
+- [ARQUITETURA.md](docs/ARQUITETURA.md) — como o site é feito: pastas, tabelas do D1, APIs, scripts, tema e marca, como atualizar e publicar
+- [PENDENCIAS.md](docs/PENDENCIAS.md) — o que o site tem hoje, o que está em aberto e o que adicionar depois, em ordem de utilidade
+- [DIARIO.md](docs/DIARIO.md) — Diário Oficial no D1: tabelas, scripts e vínculo ato ↔ norma
+- [MIGRACAO-SITES-ANTIGOS.md](docs/MIGRACAO-SITES-ANTIGOS.md) — o que cada repositório antigo tinha, para onde foi e o que ficou de fora

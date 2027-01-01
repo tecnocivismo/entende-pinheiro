@@ -6,20 +6,21 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 
 | Caminho | Papel |
 | --- | --- |
-| `content/` | Páginas Markdown: normas, sessões, proposições, vereadores, Diário, Diário da Câmara, prefeitos, contas, contratos, obras, TCE, transparência, emendas, indicadores, estatísticas, busca, newsletter, sobre, ações da Prefeitura |
+| `content/` | Páginas Markdown: normas, sessões, proposições, votações, vereadores, Diário, Diário da Câmara, prefeitos, contas, contratos, obras, TCE, transparência, emendas, indicadores, estatísticas, busca, newsletter, sobre, ações da Prefeitura |
 | `layouts/` | Templates Hugo (base, header, subnav, footer, parciais de cartão, páginas) |
 | `static/` | CSS (`css/estilo.css`, `css/polimento.css`), JS, marca (`brand/`), fotos dos vereadores, `data/tributos/`, `_redirects` |
 | `functions/api/` | Pages Functions (API JSON sobre o D1 e proxy da Plataforma Municipal) |
 | `data/` | Dados editoriais/estáticos usados nos templates: `mapa_acoes.json` (31 ações da Prefeitura), `camara_estrutura.json` (mesa e comissões), `diario_camara.json`, `diario_norma.json`, `tce_precedentes.json`, `transparencia.json` |
 | `scripts/` | Geradores Python que produzem `content/` a partir do D1 / PocketBase |
-| `migrations/` | SQL das tabelas do D1 (`0001_diario.sql`, `0002_diario_camara.sql`; `0002_relato_problemas.sql` é só histórico, removido) |
+| `migrations/` | SQL das tabelas do D1 (`0001_diario.sql`, `0002_diario_camara.sql`; `0002_relato_problemas.sql` é só histórico) |
+| `tests/` | Teste da função da newsletter (`newsletter.test.cjs`) |
 | `docs/` | Esta documentação |
 | `wrangler.toml` | Nome do projeto Pages e binding D1 |
 
 ## Tabelas do D1 `pinheiro-dados`
 
 - **Leis e normas**: `normas`, `dispositivos`, `dispositivo_partes`, `relacoes`, `alteracoes`, `fontes`, `glossario` (a tabela pode existir; o glossário saiu do site).
-- **Câmara**: `sessao`, `presenca`, `cargo_mesa`, `pauta_ocorrencia`, `votacao`, `voto`, `materia`, `materia_proposicao`, `materia_destinatario`, `destinatario`, `vereador`, `vereador_autor`, `vereador_partido`, `pessoas`, `mandatos`, `autor_mandato`, `autores`, `comissoes`, `comissao_membros`, `mesa_diretora`, `afastamentos`, `subtipos_ato`, `proposicao_autor`, `proposicoes`.
+- **Câmara**: `sessao`, `presenca`, `cargo_mesa`, `pauta_ocorrencia`, `votacao`, `voto`, `materia`, `materia_proposicao`, `materia_destinatario`, `destinatario`, `vereador`, `vereador_autor`, `vereador_partido`, `pessoas`, `mandatos`, `autor_mandato`, `autores`, `comissoes`, `comissao_membros`, `mesa_diretora`, `afastamentos`, `subtipos_ato`, `proposicao_autor`, `proposicoes`, `proposicao_textos`.
 - **Diário Oficial (Executivo/Legislativo)**: `diario_edicao`, `diario_ato`, `diario_ato_norma`.
 - **Diário da Câmara**: `diario_camara_edicao`.
 - **Transparência**: `transparencia_contratos` (469 contratos do CSV oficial).
@@ -50,14 +51,14 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 | `gerar_paginas_emendas.py` | Gera `content/emendas/_index.md` a partir de `tmp/d1/emendas.json` |
 | `diario_para_d1.py`, `vincular_atos_normas.py` | Levam edições/atos do Diário (PocketBase) ao D1 e ligam atos a normas (`diario_ato_norma`) |
 | `gerar_paginas_diario.py`, `agrupar_diario.py`, `diario_comum.py` | Páginas do Diário agrupadas por tipo de ato |
-| `tests/newsletter.test.cjs` | Teste da função da newsletter (`node --test tests/newsletter.test.cjs`) |
+| `build.sh` | Exporta o D1, liga os atos às normas, gera as páginas e roda o Hugo num passo só |
 
 Os PDFs continuam no Cloudflare R2 (`pub-3eda2201bb394590866d3cf4542e982c.r2.dev/documentos` e `/relatorios`); o D1 guarda só metadados e links.
 
-## Rebuild e publicação
+## Como atualizar e publicar
 
-1. Atualizar os dados no D1 (coleta da Câmara, Diário, transparência, emendas).
-2. Exportar e regerar as páginas:
+1. **Dados no D1.** A **Coleta da Câmara** roda na quinta às 11:00 (horário de Fortaleza) e grava o que é novo (sessão, vídeo, transcrição, matéria, votação, voto, presença, Mesa, proposições, normas, dispositivos, atas), sobe PDFs e atas ao R2 e anota a triagem. O Diário Oficial do Executivo (165 edições) e o Diário da Câmara (249 edições) foram coletados por script em 31/12/2026 e não têm automação própria: para o Executivo, `scripts/diario_para_d1.py` e `scripts/vincular_atos_normas.py` (comandos em [DIARIO.md](DIARIO.md)); o Diário da Câmara sai de `data/diario_camara.json`.
+2. **Exportar e regerar as páginas** (na raiz do repositório):
 
 ```bash
 export CF_API_TOKEN=...            # ou sem token: baixa a cópia publicada no R2
@@ -67,12 +68,18 @@ python3 scripts/gerar_proposicoes.py --data tmp/d1 --repo .
 python3 scripts/gerar_paginas_emendas.py --data tmp/d1 --repo .
 ```
 
-3. Conferir o build local (Hugo) e o teste: `hugo --gc --minify` e `node --test tests/newsletter.test.cjs`.
-4. Commit na branch `main`: o Cloudflare Pages builda e publica sozinho; as Functions vão junto.
+`sh scripts/build.sh` faz tudo num passo só.
+3. **Conferir o build local e o teste:** `hugo --gc --minify` e `node --test tests/newsletter.test.cjs`. Não há binário do Hugo no ambiente da Pally (conferido em 01/01/2027): o primeiro build de verdade de cada mudança é o do Cloudflare Pages depois do push.
+4. **Publicar:** commit na branch `main`; o Cloudflare Pages builda e publica sozinho, junto com as funções de `functions/api/`.
+5. **Teto do D1:** 5 milhões de linhas lidas e 100 mil escritas por dia (zera à meia-noite UTC, 21:00 em Fortaleza). Estourado o teto, as leituras diretas do banco falham até zerar; nesse intervalo, não rodar o export nem consultar o D1.
 
 ## Redirecionamentos e rotas antigas
 
 `static/_redirects` manda `/problemas/` e tudo em `/problemas/*` para `/prefeitos/acoes/` (301) desde 01/01/2027. A página `/prefeitos/acoes/` lê `data/mapa_acoes.json`; a página antiga `/problemas/relatar/` e o endpoint `/api/relato` não existem mais.
+
+## Tema e marca
+
+Tema claro em papel e verde pinheiro: fundo `#F7F4EC`, superfícies `#FFFFFF`, bordas `#E3DDCF`, texto `#1C1F1D`, secundário `#5C6660`, verde `#1E4D33`, link `#1F6B45`, terracota `#B5533C` (só em aviso/alerta). CSS em `static/css/estilo.css` e `polimento.css`; marca em `static/brand/` (escudo do brasão recortado da foto oficial, favicon e og-card claro 1200×630 com `og:image` no `baseof.html`).
 
 ## Onde cada dado vive
 
