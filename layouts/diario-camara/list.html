@@ -14,8 +14,8 @@
     <div class="edgrid">
     {{- range .edicoes }}
     <a class="edcard ed-legislativo" href="{{ .url_pdf }}" target="_blank" rel="noopener">
-      <span class="ecapa">{{ partial "icone.html" "legislativo" }}<b class="enum">nº {{ .numero }}</b><span class="edia">{{ .data_fmt }}</span></span>
-      <span class="einfo"><b>Diário Oficial Eletrônico da Câmara</b><span class="ed-pdf">{{ partial "icone-pdf.html" . }}<span class="sr">PDF oficial da edição</span></span></span>
+      <span class="ecapa">{{ partial "icone.html" "legislativo" }}<b class="enum">nº {{ .numero }}</b></span>
+      <span class="einfo"><b class="edia">{{ .data_fmt }}</b><span class="ed-pdf">{{ partial "icone-pdf.html" . }}<span class="sr">PDF oficial da edição</span></span></span>
     </a>
     {{- end }}
     </div>
