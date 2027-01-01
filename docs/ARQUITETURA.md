@@ -85,6 +85,13 @@ python3 scripts/gerar_paginas_emendas.py --data tmp/d1 --repo .
 
 Tema claro em papel e verde pinheiro: fundo `#F7F4EC`, superfícies `#FFFFFF`, bordas `#E3DDCF`, texto `#1C1F1D`, secundário `#5C6660`, verde `#1E4D33`, link `#1F6B45`, terracota `#B5533C` (só em aviso/alerta). CSS em `static/css/estilo.css` e `polimento.css`; marca em `static/brand/` (escudo do brasão recortado da foto oficial, favicon e og-card claro 1200×630 com `og:image` no `baseof.html`).
 
+## Regras visuais
+
+- Listagens em cartões no padrão do site, não lista crua de links (vale para Contas públicas, Leis e Proposições).
+- Número grande em destaque tem que caber no celular sem quebrar.
+- Diário Oficial sem ícone repetido em cada cartão: só o número da edição em destaque.
+- Filtro e estatística na mesma página, sem obrigar a abrir página atrás de página (tipo → ano → estatística).
+
 ## Onde cada dado vive
 
 - Normas, dispositivos, proposições, sessões, presenças, votações, vereadores, Diário, contratos, emendas e Diário da Câmara: **D1 `pinheiro-dados`** (fontes originais citadas em cada página).
