@@ -5,3 +5,33 @@ a.secbanner:hover{border-color:var(--green-m)}
 a.secbanner img{display:block;width:100%;height:auto;aspect-ratio:1200/320;border:0;background:var(--bg-2)}
 .capa{display:block;width:100%;height:auto;aspect-ratio:1200/320;margin:0 0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg-2)}
 @media (max-width:640px){.secoes{grid-template-columns:1fr}}
+
+/* cartões estilo /camara/ repetidos pelo site (faixa de cor, ícone, número grande) */
+a.gcard:focus-visible,a.tile:focus-visible,a.edcard:focus-visible,a.pcard:focus-visible,a.tool:focus-visible,a.prefecard:focus-visible,a.mesacard:focus-visible,.card:focus-visible{border-color:var(--green);outline:2px solid var(--green);outline-offset:2px}
+.gcard .gtit:last-child{padding-bottom:14px}
+.gcard .gsub{padding-bottom:14px}
+.gcard .gcal-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.gcard .gmon{font-size:11px;font-weight:600;letter-spacing:.02em;opacity:.82;margin-top:2px}
+.gcard.rep .gcapa{background:#3B3F4A}
+.gcard.rep .gnum{font-size:26px}
+.gcard.rep .gnum-s{font-size:20px}
+
+/* Diário Oficial: cartões de edição com faixa da categoria e ícone */
+.edcard .ecapa{display:flex;align-items:center;gap:8px;background:#2E5F6B;color:#F7F4EC;border-bottom:0;padding:9px 12px}
+.edcard .ecapa .ic{width:18px;height:18px;opacity:.9;flex:none}
+.edcard.ed-legislativo .ecapa{background:#1E4D33}
+.edcard .ecapa .enum{color:#F7F4EC;font-size:17px;font-weight:800}
+.edcard .ecapa .edia{color:rgba(247,244,236,.85);margin-left:auto}
+.edcard:hover,.edcard:focus-visible{border-color:var(--green)}
+
+/* Proposições: ícone do tipo no cartão e na ficha */
+.pcard .ptipo{display:flex;align-items:center;gap:6px}
+.pcard .ptipo .ic{width:14px;height:14px;flex:none}
+.idline .ic{width:19px;height:19px;vertical-align:-4px;margin-right:2px;color:var(--green)}
+
+/* Diário Oficial: ícone por tipo de ato */
+.ato-bloco .tag{display:inline-flex;align-items:center;gap:6px}
+.ato-bloco .tag .ic-ato{width:14px;height:14px;flex:none}
+
+/* rolagem suave para cartões que apontam para seções */
+#comissoes,#lista,#senadores,#federais,#estaduais{scroll-margin-top:18px}
