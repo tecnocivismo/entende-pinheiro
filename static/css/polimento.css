@@ -19,3 +19,43 @@
 .retrato{--sz:72px;width:var(--sz);height:var(--sz);flex:none;border-radius:50%;object-fit:cover;border:2px solid #BBD3C4;background:var(--surface-2);box-shadow:var(--shadow-sm)}
 .retrato.lg{--sz:104px}
 a.vcard .retrato{--sz:52px}
+
+/* quem representa Pinheiro: lista, busca e ficha */
+.qr-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.qr-busca-label{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.qr-tools input{flex:1 1 260px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;color:var(--text)}
+.qr-tools input:focus-visible{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.qr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.qr-chips button{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer}
+.qr-chips button.on{background:var(--green);border-color:var(--green);color:#fff}
+.qr-status{font-size:13px;color:var(--muted);margin:0 0 12px}
+.qr-grupo{margin:0 0 26px}
+.qr-grupo h2{font-family:var(--serif);font-size:22px;margin:0 0 10px}
+.qr-grupo h2 .qr-cnt{font-size:13px;color:var(--muted);font-family:var(--sans);font-weight:600}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.qr-card{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--text)}
+.qr-card:hover{border-color:var(--green);box-shadow:var(--shadow-md)}
+.qr-foto-wrap{width:56px;height:56px;flex:none;border-radius:50%;overflow:hidden;background:var(--surface-2);border:2px solid #BBD3C4;display:flex;align-items:center;justify-content:center}
+.qr-foto-wrap.lg{width:96px;height:96px}
+.qr-foto{width:100%;height:100%;object-fit:cover;display:block}
+.qr-mono{font-weight:800;color:var(--green);font-size:18px;align-items:center;justify-content:center;width:100%;height:100%}
+.qr-foto-wrap.lg .qr-mono{font-size:30px}
+.qr-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.qr-nome{font-weight:700;font-size:15.5px;line-height:1.25}
+.qr-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.qr-votos{font-size:12.5px;color:var(--text-2)}
+.qr-ficha-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+.qr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 8px}
+.qr-kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.qr-kpi b{display:block;font-size:20px;color:var(--text);font-family:var(--serif)}
+.qr-kpi span{font-size:12px;color:var(--muted)}
+.qr-bloco{margin:22px 0 26px}
+.qr-bloco h2{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+.qr-fatos{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:14.5px}
+.qr-fatos dt{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;padding-top:2px}
+.qr-fatos dd{margin:0}
+.qr-fonte{font-size:12.5px;color:var(--muted)}
+.qr-nota{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text-2)}
+.qr-fontes{margin:0 0 8px}
+.qr-kpis-single{font-size:15px;margin:0 0 10px}
+@media (max-width:560px){.qr-ficha-head{gap:12px}.qr-fatos{grid-template-columns:1fr}.qr-fatos dt{margin-top:6px}}

@@ -1,5 +1,13 @@
 {{- $p := .RelPermalink -}}
-{{- if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/votacoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/estatisticas/") -}}
+{{- if hasPrefix $p "/quem-representa/" -}}
+<div class="subnav"><div class="wrap">
+  <span class="snav-label">Política</span>
+  <a href="/quem-representa/#senadores">Senadores</a>
+  <a href="/quem-representa/#federais">Deputados federais</a>
+  <a href="/quem-representa/#estaduais">Deputados estaduais</a>
+  <a href="/quem-representa/#leis-contexto">Leis de contexto</a>
+</div></div>
+{{- else if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/votacoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/estatisticas/") -}}
 {{- $ns := len (where .Site.RegularPages "Section" "sessoes") -}}
 {{- $np := 0 -}}
 {{- range where .Site.RegularPages "Section" "proposicoes" -}}{{ if .Params.tipo_prop }}{{ $np = add $np 1 }}{{ end }}{{ end -}}
