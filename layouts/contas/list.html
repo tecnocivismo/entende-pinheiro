@@ -1,60 +1,112 @@
 {{ define "main" }}
+{{- $nsec := 0 -}}
+{{- with site.Data.transparencia -}}{{- $nsec = len .secoes -}}{{- end -}}
 <div class="wrap page">
   <header class="pagehead">
     <p class="eyebrow">Contas públicas</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </header>
-  <div class="toolgrid">
-    <a class="tool" href="/orcamento-2027/">
-      <span class="tlabel">Orçamento 2027</span>
-      <h2>O que a LDO planeja para 2027</h2>
-      <p>Receita e despesa previstas, gasto por função (educação, saúde, urbanismo), maiores programas e os limites que a lei manda cumprir, com o número da página do PDF oficial.</p>
-      <p class="small">Fonte: Lei nº 3.001/2026 (LDO 2027).</p>
-    </a>
-    <a class="tool" href="/quanto-eu-pago/">
-      <span class="tlabel">Tributos municipais</span>
-      <h2>Quanto eu pago</h2>
-      <p>Procure sua atividade e veja o ISS, o alvará e as taxas de Pinheiro no novo Código Tributário: alíquota, base de cálculo e como regularizar.</p>
-      <p class="small">Fonte: Código Tributário de Pinheiro.</p>
-    </a>
-    <a class="tool" href="/emendas/">
-      <span class="tlabel">Emendas parlamentares</span>
-      <h2>Emendas 2026</h2>
-      <p>Quanto deputados, senador e o governo do estado destinaram a Pinheiro em 2026, por autor, com objeto, função, situação de execução e a fonte de cada emenda.</p>
-      <p class="small">Fonte: Portal da Transparência da Prefeitura e Transferegov</p>
-    </a>
-    <a class="tool" href="/contratos/">
-      <span class="tlabel">Contratos da Prefeitura</span>
-      <h2>Contratos com busca</h2>
-      <p>Os 469 contratos do Portal da Transparência, de 2022 a 2026, com busca por fornecedor, CNPJ, número ou objeto e totais por fornecedor e por ano.</p>
-      <p class="small">Fonte: Portal da Transparência da Prefeitura, seção Contratos (CSV de 01/01/2027).</p>
-    </a>
-    <a class="tool" href="/obras/">
-      <span class="tlabel">Obras públicas</span>
-      <h2>Obras e obras paralisadas</h2>
-      <p>As 5 obras registradas no portal (valor, medido, percentual, empresa e situação) e as 3 declarações de obras paralisadas, com o link oficial de cada uma.</p>
-      <p class="small">Fonte: Portal da Transparência da Prefeitura, seções Obras Públicas e Obras Paralisadas.</p>
-    </a>
-    <a class="tool" href="/tce/">
-      <span class="tlabel">Tribunal de Contas</span>
-      <h2>TCE-MA e as contas de Pinheiro</h2>
-      <p>Pareceres prévios das contas do prefeito, contas da Câmara, multas, representações e os 123 precedentes do TCE-MA sobre o município.</p>
-      <p class="small">Fonte: TCE-MA (Diário Oficial Eletrônico e Portal de Precedentes).</p>
-    </a>
-    <a class="tool" href="/transparencia/">
-      <span class="tlabel">Portal da Transparência</span>
-      <h2>Os links oficiais, por seção</h2>
-      <p>A lista dos links do Portal da Transparência da Prefeitura, seção por seção, com o que cada uma tem e filtro de busca. Os dados vivem no portal oficial.</p>
-      <p class="small">Fonte: transparencia.pinheiro.ma.gov.br.</p>
-    </a>
-    <a class="tool" href="/fazenda/">
-      <span class="tlabel">Ajuda · tributos</span>
-      <h2>Como usar o site da Fazenda</h2>
-      <p>Onde clicar no site da Secretaria da Fazenda: IPTU, ISS e nota fiscal, ITBI, certidões, parcelamento, alvará, leis em PDF e contato, e o que está on-line de fato.</p>
-      <p class="small">Fonte: fazenda.pinheiro.ma.gov.br.</p>
-    </a>
-  </div>
+
+  <section class="section" style="padding-top:8px">
+    <div class="sec-head">
+      <h2>Orçamento</h2>
+      <span class="small">quanto entra e para onde vai</span>
+    </div>
+    <div class="galeria">
+      <a class="gcard contas" href="/orcamento-2027/">
+        <span class="gcapa">{{ partial "icone.html" "orcamento" }}<b class="gnum">R$ 407,8 mi</b></span>
+        <b class="gtit">Orçamento 2027</b>
+        <span class="gsub">Receita e despesa previstas na LDO, gasto por função, programas e limites legais</span>
+        <span class="go">Ver orçamento →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2>Gastos e tributos</h2>
+      <span class="small">o que você paga e o que a cidade gasta</span>
+    </div>
+    <div class="galeria">
+      <a class="gcard contas" href="/quanto-eu-pago/">
+        <span class="gcapa">{{ partial "icone.html" "tributos" }}<b class="gnum">5%</b></span>
+        <b class="gtit">Quanto eu pago</b>
+        <span class="gsub">ISS, alvará, IPTU, ITBI e taxas do novo Código Tributário, por atividade</span>
+        <span class="go">Consultar tributos →</span>
+      </a>
+      <a class="gcard contas" href="/indicadores/">
+        <span class="gcapa">{{ partial "icone.html" "indicadores" }}<b class="gnum">214</b></span>
+        <b class="gtit">Indicadores</b>
+        <span class="gsub">Saúde, educação, renda, finanças municipais e ODS, com fonte e ano de cada número</span>
+        <span class="go">Ver indicadores →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2>Contratos e obras</h2>
+      <span class="small">o que a Prefeitura comprou e construiu</span>
+    </div>
+    <div class="galeria">
+      <a class="gcard contas" href="/contratos/">
+        <span class="gcapa">{{ partial "icone.html" "contratos" }}<b class="gnum">469</b></span>
+        <b class="gtit">Contratos</b>
+        <span class="gsub">Os 469 contratos de 2022 a 2026 (R$ 648,1 mi), com busca por fornecedor, CNPJ ou objeto</span>
+        <span class="go">Buscar contratos →</span>
+      </a>
+      <a class="gcard contas" href="/obras/">
+        <span class="gcapa">{{ partial "icone.html" "obras" }}<b class="gnum">5</b></span>
+        <b class="gtit">Obras</b>
+        <span class="gsub">5 obras registradas (valor medido, empresa e situação) e 3 declarações de obras paralisadas</span>
+        <span class="go">Ver obras →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2>Repasses</h2>
+      <span class="small">dinheiro vindo de fora para Pinheiro</span>
+    </div>
+    <div class="galeria">
+      <a class="gcard contas" href="/emendas/">
+        <span class="gcapa">{{ partial "icone.html" "emendas" }}<b class="gnum">R$ 5,98 mi</b></span>
+        <b class="gtit">Emendas 2026</b>
+        <span class="gsub">4 emendas para Pinheiro: R$ 5.977.500,00 previstos e R$ 3,22 mi repassados, por autor e objeto</span>
+        <span class="go">Ver emendas →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2>Controle e transparência</h2>
+      <span class="small">quem fiscaliza e onde conferir a fonte</span>
+    </div>
+    <div class="galeria">
+      <a class="gcard contas" href="/tce/">
+        <span class="gcapa">{{ partial "icone.html" "tce" }}<b class="gnum">123</b></span>
+        <b class="gtit">TCE-MA e as contas de Pinheiro</b>
+        <span class="gsub">Pareceres prévios, contas da Câmara, multas, representações e 123 precedentes do tribunal</span>
+        <span class="go">Ver decisões →</span>
+      </a>
+      <a class="gcard contas" href="/transparencia/">
+        <span class="gcapa">{{ partial "icone.html" "transparencia" }}<b class="gnum">{{ $nsec }}</b></span>
+        <b class="gtit">Portal da Transparência</b>
+        <span class="gsub">Os links oficiais da Prefeitura, seção por seção, com busca e o que cada uma tem</span>
+        <span class="go">Abrir os links →</span>
+      </a>
+      <a class="gcard contas" href="/fazenda/">
+        <span class="gcapa">{{ partial "icone.html" "fazenda" }}<b class="gnum txt">Guia</b></span>
+        <b class="gtit">Como usar o site da Fazenda</b>
+        <span class="gsub">Onde clicar para IPTU, ISS, nota fiscal, ITBI, certidões, parcelamento e alvará</span>
+        <span class="go">Ver o guia →</span>
+      </a>
+    </div>
+  </section>
+
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 </div>
 {{ end }}

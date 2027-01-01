@@ -1,32 +1,9 @@
 {{ define "main" }}
-{{- $all := where .Site.RegularPages "Section" "proposicoes" -}}
-{{- $props := slice -}}
-{{- range $all -}}{{ if .Params.tipo_prop }}{{ $props = $props | append . }}{{ end }}{{ end -}}
-{{- $tipo := .Params.tipo_slug -}}
-{{- $itens := where $props "Params.tipo_prop" $tipo -}}
-{{- if not $itens }}{{ $itens = where $props "Params.tipo_prop" (replace $tipo "-" "_") }}{{ end -}}
-{{- $itens = where $itens "Params.ano" .Params.ano -}}
+{{- $alvo := printf "/proposicoes/?tipo=%s&ano=%s" .Params.tipo_slug .Params.ano -}}
 <div class="wrap page">
-  <header class="pagehead">
-    <p class="eyebrow">Proposições · {{ .Params.tipo_label }}</p>
-    <h1>{{ .Title }}</h1>
-    <p class="lead">{{ .Params.total }} {{ if eq (.Params.total | int) 1 }}proposição{{ else }}proposições{{ end }} de {{ .Params.ano }}, da mais alta numeração para a mais baixa.</p>
-  </header>
-  {{- if $itens }}
-  <div class="plist" style="--cols:150px minmax(0,1fr) 200px 140px">
-    <div class="plist-head"><span>Proposição</span><span>Ementa</span><span>Autoria</span><span>Situação</span></div>
-    {{- range sort $itens "Params.numero" "desc" }}
-    <div class="plist-row">
-      <div><a class="plist-id" href="{{ .RelPermalink }}">{{ .Params.identificacao }}</a></div>
-      <div><span>{{ .Params.ementa | truncate 170 }}</span></div>
-      <div class="small">{{ partial "autoria-proposicao.html" . }}</div>
-      <div><span class="chip {{ .Params.situacao_classe }}">{{ .Params.situacao_label }}</span></div>
-    </div>
-    {{- end }}
-  </div>
-  {{- else }}
-  <p class="vazio">Nenhuma proposição deste tipo neste ano.</p>
-  {{- end }}
-  <p class="ed-voltar"><a href="/proposicoes/por-tipo/{{ .Params.tipo_slug }}/">← {{ .Params.tipo_label }} por ano</a> · <a href="/proposicoes/">Todas as proposições</a></p>
+  <p class="lead">Abrindo a lista de proposições já filtrada por {{ .Params.tipo_label }} de {{ .Params.ano }}…</p>
+  <p><a href="{{ $alvo }}">Abrir {{ .Params.tipo_label }} de {{ .Params.ano }} na lista de proposições</a> · <a href="/proposicoes/">Todas as proposições</a></p>
+  <script>location.replace("{{ $alvo }}");</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ $alvo }}"></noscript>
 </div>
 {{ end }}

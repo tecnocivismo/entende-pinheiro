@@ -33,15 +33,11 @@
         <p class="eyebrow">Seção do portal</p>
         <h2 class="section-title">{{ .titulo }}</h2>
         <p class="section-sub">{{ .resumo }}</p>
-        <div class="card-list">
-          <div class="card">
-            <ul class="plain">
-              {{ range .itens }}
-              <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .nome }}</a> — {{ .desc }}</li>
-              {{ end }}
-            </ul>
-          </div>
-        </div>
+        <ul class="linkgrid">
+          {{ range .itens }}
+          <li class="linkcard"><a href="{{ .url }}" target="_blank" rel="noopener"><b>{{ .nome }}</b><span>{{ .desc }}</span></a></li>
+          {{ end }}
+        </ul>
       </section>
     </div>
     {{ end }}

@@ -1,11 +1,8 @@
 {{ define "main" }}
 <div class="wrap page">
-  <header class="pagehead">
-    <p class="eyebrow">Proposições</p>
-    <h1>{{ .Title }}</h1>
-    <p class="lead">Cada tipo abre a lista dos anos; cada ano abre a relação completa com número, ementa, autoria e situação.</p>
-  </header>
-  <div class="prose">{{ .Content }}</div>
-  <p class="ed-voltar"><a href="/proposicoes/">← Todas as proposições</a> · <a href="/camara/">Câmara Municipal</a></p>
+  <p class="lead">A lista de proposições agora tem os filtros por tipo, ano, situação, autor e tema na própria página.</p>
+  <p><a href="/proposicoes/">Abrir a lista de proposições</a></p>
+  <script>location.replace("/proposicoes/");</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/proposicoes/"></noscript>
 </div>
 {{ end }}
