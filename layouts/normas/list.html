@@ -12,7 +12,7 @@
   {{- $s := $p.Params.situacao_label | default "" -}}
   {{- $sc := "an" -}}
   {{- if eq $s "Em vigor" -}}{{- $sc = "ok" -}}{{- else if eq $s "Prazo expirado" -}}{{- $sc = "ex" -}}{{- end -}}
-  {{- $itens = $itens | append (dict  "nome" (partial "nome-norma.html" $p) "tipo" ($p.Params.tipo | default "") "tipo_label" ($p.Params.tipo_label | default "Norma") "numero" (printf "%v" ($p.Params.numero | default "")) "ano" (printf "%v" ($p.Params.ano | default "")) "d" $d "dd" $dd "s" $s "sc" $sc "e" (partial "ementa-norma.html" $p) "u" $p.RelPermalink "ic" (partial "norma-icone.html" $p) ) -}}
+  {{- $itens = $itens | append (dict "nome" (partial "nome-norma.html" $p) "tipo" ($p.Params.tipo | default "") "tipo_label" ($p.Params.tipo_label | default "Norma") "numero" (printf "%v" ($p.Params.numero | default "")) "ano" (printf "%v" ($p.Params.ano | default "")) "d" $d "dd" $dd "s" $s "sc" $sc "e" (partial "ementa-norma.html" $p) "u" $p.RelPermalink "ic" (partial "norma-icone.html" $p)) -}}
 {{- end -}}
 <div class="wrap page">
   <header class="pagehead">
@@ -26,7 +26,7 @@
     {{- range $t := $tipos }}
       {{- $n := len (where $all "Params.tipo" $t.slug) }}
       {{- if gt $n 0 }}
-    <a class="gcard" href="/normas/?tipo={{ $t.slug }}" data-tipo="{{ $t.jslug }}">
+    <a class="gcard" href="/normas/?tipo={{ $t.slug }}" data-tipo="{{ $t.slug }}">
       <span class="gcapa">{{ partial "icone.html" $t.ic }}<b class="gnum">{{ $n }}</b></span>
       <b class="gtit">{{ $t.label }}</b>
       <span class="gsub">ver só este tipo</span>
@@ -42,7 +42,7 @@
     <label for="n-tipo">Tipo
       <select id="n-tipo" name="tipo">
         <option value="">Todos os tipos</option>
-        {{- range $t := $tipos }}{{- $n := len (where $all "Params.tipo" $t.slug) }}{{- if gt $n 0 }}<option value="{{ $t.jslug }}">{{ $t.label }} ({{ $n }})</option>{{ end }}{{- end }}
+        {{- range $t := $tipos }}{{- $n := len (where $all "Params.tipo" $t.slug) }}{{- if gt $n 0 }}<option value="{{ $t.slug }}">{{ $t.label }} ({{ $n }})</option>{{ end }}{{- end }}
       </select>
     </label>
     <label for="n-ano">Ano
@@ -59,7 +59,7 @@
   <div id="n-lista">
   {{- $groups := $all.GroupByParam "ano" -}}
   {{- range $i, $_ := $groups }}
-    {{- $g := index $groups (sub (len $groups) 1 $i) -}}
+    {{- $g := index $groups (sub (len $groups) 1 $i) }}
     <section class="nano" data-ano="{{ $g.Key }}">
       <div class="sec-head">
         <h2>{{ $g.Key }}</h2>
