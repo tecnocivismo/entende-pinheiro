@@ -1,0 +1,48 @@
+{
+  "fonte": "D1 pinheiro-dados (mesa_diretora, comissoes, comissao_membros, pessoas, mandatos); Edital nº 004/2026 da Câmara Municipal, publicado no Diário Oficial do Município nº 0139, de 28/09/2026",
+  "atualizado_em": "01/01/2027",
+  "mesa_diretora": {
+    "periodo": "2027–2028",
+    "eleicao": {
+      "data": "01/10/2026",
+      "sessao": "Sessão Extraordinária 62/2026",
+      "sessao_url": "/sessoes/2026-10-01-extraordinaria-062/",
+      "edital": "Edital nº 004/2026",
+      "posse": "01/01/2027",
+      "nota": "Eleita em sessão extraordinária em 01/10/2026, convocada pelo Edital nº 004/2026, com posse em 01/01/2027."
+    },
+    "membros": [
+      {"cargo": "Presidente", "nome": "Edinildo", "partido": "SOLIDARIEDADE", "slug": "edinildo"},
+      {"cargo": "Vice-Presidente", "nome": "Eduardo Ralpmnet", "partido": "SOLIDARIEDADE", "slug": "eduardo-ralpmnet"},
+      {"cargo": "1º Secretário", "nome": "Abdias de Jesus", "partido": "MOBILIZA", "slug": "abdias-de-jesus"},
+      {"cargo": "2º Secretário", "nome": "Keimilson Guterres", "partido": "PDT", "slug": "keimilson-guterres"}
+    ]
+  },
+  "comissoes": [
+    {"nome": "Legislação, Justiça e Redação Final", "membros": [
+      {"cargo": "Presidente", "nome": "Eduardo Ralpmnet", "partido": "SOLIDARIEDADE", "slug": "eduardo-ralpmnet"},
+      {"cargo": "Vice-Presidente", "nome": "Keimilson Guterres", "partido": "PDT", "slug": "keimilson-guterres"},
+      {"cargo": "Membro", "nome": "Diassis Serrão", "partido": "PL", "slug": "diassis-serrao"}
+    ]},
+    {"nome": "Finanças e Orçamentos", "membros": [
+      {"cargo": "Presidente", "nome": "Fabrícia do Sindicato", "partido": "PSD", "slug": "fabricia-do-sindicato"},
+      {"cargo": "Vice-Presidente", "nome": "João do Vale", "partido": "PL", "slug": "joao-do-vale"},
+      {"cargo": "Membro", "nome": "Jaelson Araújo", "partido": "PSD", "slug": "jaelson-araujo"}
+    ]},
+    {"nome": "Obras, Serviços Públicos e Atividades Privadas", "membros": [
+      {"cargo": "Presidente", "nome": "Albininho", "partido": "PODE", "slug": "albininho"},
+      {"cargo": "Vice-Presidente", "nome": "Jaelson Araújo", "partido": "PSD", "slug": "jaelson-araujo"},
+      {"cargo": "Membro", "nome": "Rodrigo Brasil", "partido": "PRD", "slug": "rodrigo-brasil"}
+    ]},
+    {"nome": "Educação, Cultura, Saúde e Assistência", "membros": [
+      {"cargo": "Presidente", "nome": "Lucas do Beiradão", "partido": "PP", "slug": "lucas-do-beiradao"},
+      {"cargo": "Vice-Presidente", "nome": "Rubemar Ribeiro", "partido": "PP", "slug": "rubemar-ribeiro"},
+      {"cargo": "Membro", "nome": "Fabrícia do Sindicato", "partido": "PSD", "slug": "fabricia-do-sindicato"}
+    ]},
+    {"nome": "Meio Ambiente", "membros": [
+      {"cargo": "Presidente", "nome": "João do Vale", "partido": "PL", "slug": "joao-do-vale"},
+      {"cargo": "Vice-Presidente", "nome": "Lucas do Beiradão", "partido": "PP", "slug": "lucas-do-beiradao"},
+      {"cargo": "Membro", "nome": "Herasmo Leite", "partido": "PSD", "slug": "herasmo-leite"}
+    ]}
+  ]
+}

@@ -51,5 +51,48 @@
     </div>
     {{- end }}
   </section>
+  {{- $estrutura := .Site.Data.camara_estrutura }}
+  {{- with $estrutura.mesa_diretora }}
+  <section class="section">
+    <div class="sec-head">
+      <h2>Mesa diretora {{ .periodo }}</h2>
+    </div>
+    {{- with .eleicao }}
+    <p class="small">{{ .nota }} <a href="{{ .sessao_url }}">Ver a sessão de {{ .data }} →</a></p>
+    {{- end }}
+    <div class="cards four">
+      {{- range .membros }}
+      <a class="card" href="/vereadores/{{ .slug }}/">
+        <span class="date">{{ .cargo }}</span>
+        <h3>{{ .nome }}</h3>
+        <p>{{ with .partido }}{{ . }}{{ else }}Sem partido informado{{ end }}</p>
+        <span class="more">Ver perfil →</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $estrutura.comissoes }}
+  <section class="section">
+    <div class="sec-head">
+      <h2>Comissões permanentes</h2>
+    </div>
+    <p class="small">Composição atual das {{ len . }} comissões permanentes da Câmara.</p>
+    {{- range . }}
+    <h3>{{ .nome }}</h3>
+    <div class="plist" style="--cols:150px minmax(0,1fr) 130px">
+      <div class="plist-head"><span>Cargo</span><span>Vereador</span><span>Partido</span></div>
+      {{- range .membros }}
+      <div class="plist-row">
+        <div><strong>{{ .cargo }}</strong></div>
+        <div><a class="plist-id" href="/vereadores/{{ .slug }}/">{{ .nome }}</a></div>
+        <div class="small">{{ with .partido }}{{ . }}{{ else }}—{{ end }}</div>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
 </div>
 {{ end }}
