@@ -11,18 +11,18 @@
 | Início | `/` | banners das seis seções, contadores e busca |
 | Legislativo | `/camara/` | visão geral; subnavegação Sessões, Proposições, Vereadores, Votações, Estatísticas |
 | Sessões | `/sessoes/` | 249 sessões (2023: 24, 2024: 61, 2025: 83, 2026: 81), com pauta, presença e votações |
-| Proposições | `/proposicoes/` | 1.933 proposições em fichas e listas por tipo e ano (indicações 1.520, moções 141, projetos de lei legislativo 87, projetos de lei ordinária 64, projetos de decreto legislativo 55, requerimentos 52, projetos de resolução 9, emendas 4, prestação de contas 1) |
+| Proposições | `/proposicoes/` | 1.933 proposições em uma página com filtros na hora (busca por tema, ementa, número ou lugar; tipo, ano, situação e autor), contagem por filtro, chips ativos, querystring (`?q=&tipo=&ano=&situacao=&autor=`), "carregar mais" e cartões de tipo com contagem e estatísticas no topo (indicações 1.520, moções 141, projetos de lei legislativo 87, projetos de lei ordinária 64, projetos de decreto legislativo 55, requerimentos 52, projetos de resolução 9, emendas 4, prestação de contas 1); as antigas páginas por tipo/ano redirecionam para a lista filtrada |
 | Votações | `/votacoes/` | votações nominais por sessão e matéria, resultado e voto de cada vereador, com filtros (lê `/api/votacoes`) |
 | Vereadores | `/vereadores/` | 33 perfis com filtro por legislatura (39ª atual e 38ª anterior), partido, situação de mandato (em exercício, suplente, ex-vereador) e busca, agrupamento por legislatura/partido/situação e votos em projetos do Executivo (a favor, contra, abstenção e percentual); dados derivados em `data/vereadores.json` |
 | Estatísticas | `/estatisticas/` | cruzamentos da Câmara |
 | Quem representa | `/quem-representa/` | 63 parlamentares do Maranhão (3 senadores, 18 federais, 42 estaduais) em fichas com bens, votos em Pinheiro, emendas e leis de contexto; dados em `static/data/quem-representa-{sen,fed,est}.json`; a carga no D1 está na fila de hoje |
 | Executivo | `/prefeitos/` | 3 prefeitos |
 | Ações e anúncios da Prefeitura | `/prefeitos/acoes/` | 31 registros de `data/mapa_acoes.json`; `/problemas/*` redireciona para cá (301) |
-| Leis | `/normas/` | 111 normas; subnavegação Todas, Por ano (`/normas/ano/`), Por tipo (`/normas/tipo/`), Buscar (`/busca/`) |
+| Leis | `/normas/` | 111 normas em cartões com a faixa da seção (#4B4636) e ícone por tipo (lei ordinária, lei orgânica, decreto legislativo, resolução, portaria, código de posturas, regimento interno), agrupados por ano; cartões de tipo com contagem no topo; filtros na hora (busca, tipo, ano, situação), contagem por filtro, chips ativos e querystring (`?q=&tipo=&ano=&situacao=`); `/normas/ano/` e `/normas/tipo/` são atalhos em cartões que abrem a lista filtrada; busca no texto em `/busca/` |
 | Busca | `/busca/` | lê `/api/busca` |
 | Diário Oficial | `/diario/` | 165 edições de 2026 (161 do Executivo e 4 do Legislativo), com 709 atos e o vínculo ato ↔ norma |
 | Diário da Câmara | `/diario/camara/` | 249 edições de 02/01/2026 a 31/12/2026, lista por mês com o link do PDF oficial (`data/diario_camara.json`) |
-| Contas | `/contas/` | índice das ferramentas de dinheiro público |
+| Contas | `/contas/` | cartões com faixa da seção (#5A6B3A), ícone e número em destaque, agrupados em Orçamento, Gastos e tributos, Contratos e obras, Repasses, Controle e transparência; o cartão inteiro é clicável |
 | Orçamento 2027 | `/orcamento-2027/` | orçamento e LDO |
 | Quanto eu pago | `/quanto-eu-pago/` | ISS e alvará (`static/data/tributos/*.json`) |
 | Indicadores | `/indicadores/` | indicadores sociais, saúde, educação, renda, ODS e finanças (214 indicadores) |
@@ -30,7 +30,7 @@
 | Contratos | `/contratos/` | 469 contratos de `transparencia_contratos` (R$ 648.139.729,39) |
 | Obras | `/obras/` | 5 obras e 3 declarações de obras paralisadas |
 | TCE | `/tce/` | 123 precedentes do TCE (`data/tce_precedentes.json`) |
-| Transparência | `/transparencia/` | índice do Portal da Transparência (14 seções, 63 links) |
+| Transparência | `/transparencia/` | índice do Portal da Transparência (`data/transparencia.json`) em cartões por link, com busca e filtro de seção |
 | Site da Fazenda | `/fazenda/` | guia do portal da Fazenda |
 | Newsletter | `/newsletter/` | inscrição na lista General do Resend |
 | Sobre | `/sobre/` | propósito e aviso de site não oficial |
