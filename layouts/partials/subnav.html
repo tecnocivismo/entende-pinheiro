@@ -1,5 +1,5 @@
 {{- $p := .RelPermalink -}}
-{{- if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/estatisticas/") -}}
+{{- if or (hasPrefix $p "/camara/") (hasPrefix $p "/sessoes/") (hasPrefix $p "/votacoes/") (hasPrefix $p "/proposicoes/") (hasPrefix $p "/vereadores/") (hasPrefix $p "/estatisticas/") -}}
 {{- $ns := len (where .Site.RegularPages "Section" "sessoes") -}}
 {{- $np := 0 -}}
 {{- range where .Site.RegularPages "Section" "proposicoes" -}}{{ if .Params.tipo_prop }}{{ $np = add $np 1 }}{{ end }}{{ end -}}
@@ -7,6 +7,7 @@
 <div class="subnav"><div class="wrap">
   <span class="snav-label">Câmara</span>
   <a href="/sessoes/"{{ if hasPrefix $p "/sessoes/" }} class="on"{{ end }}>Sessões<span class="cnt">{{ $ns }}</span></a>
+  <a href="/votacoes/"{{ if hasPrefix $p "/votacoes/" }} class="on"{{ end }}>Votações</a>
   <a href="/proposicoes/"{{ if hasPrefix $p "/proposicoes/" }} class="on"{{ end }}>Proposições<span class="cnt">{{ $np }}</span></a>
   <a href="/vereadores/"{{ if hasPrefix $p "/vereadores/" }} class="on"{{ end }}>Vereadores<span class="cnt">{{ $nv }}</span></a>
   <a href="/estatisticas/"{{ if hasPrefix $p "/estatisticas/" }} class="on"{{ end }}>Estatísticas</a>

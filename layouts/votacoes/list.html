@@ -1,0 +1,86 @@
+{{ define "main" }}
+<style>
+.vot-status{font-size:13px;color:var(--muted);margin-top:12px}
+.vot-filtros{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px;box-shadow:var(--shadow-sm)}
+.vot-filtros label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vot-filtros input,.vot-filtros select{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:14.5px;padding:10px 12px;font-family:inherit}
+.vot-filtros input:focus-visible,.vot-filtros select:focus-visible{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.vot-filtros .btn{padding:10px 16px;font-size:13.5px}
+.vot-resumo{margin:0 0 14px}
+.vot-lista{display:flex;flex-direction:column;gap:14px}
+.vot-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+.vot-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.vot-sessao{font-size:12.5px;font-weight:700;color:var(--accent)}
+.vot-sessao:hover{text-decoration:underline}
+.vot-materia{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.25;margin:0 0 8px;color:var(--text)}
+.vot-materia a{color:var(--text)}
+.vot-materia a:hover{color:var(--accent);text-decoration:underline}
+.vot-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.vot-placar{font-size:13px;color:var(--text-2)}
+.vot-placar b{color:var(--text);font-weight:700}
+.vot-votos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;border-top:1px solid var(--line-soft);padding-top:12px}
+.vot-grupo{min-width:0}
+.vot-gt{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.vot-gt b{font-size:12px}
+.vot-grupo.favor .vot-gt{color:#17422C}
+.vot-grupo.contra .vot-gt{color:var(--red-l)}
+.vot-grupo.abst .vot-gt{color:var(--warn-ink)}
+.vot-nomes{display:flex;flex-wrap:wrap;gap:5px}
+.vot-voto{display:inline-flex;align-items:center;font-size:12px;line-height:1.25;border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.vot-voto:hover{border-color:var(--green);color:var(--green)}
+.vot-grupo.favor .vot-voto{background:var(--accent-soft);border-color:#CFE0D5;color:#17422C}
+.vot-grupo.contra .vot-voto{background:var(--red-soft);border-color:#E4B6A8;color:var(--red-l)}
+.vot-grupo.abst .vot-voto{background:var(--warn-soft);border-color:#EAD7B8;color:var(--warn-ink)}
+.vot-voto.on{outline:2px solid var(--green);outline-offset:1px;font-weight:700}
+.vot-sem{font-size:13px;color:var(--muted);margin:0}
+.vot-mais{display:flex;justify-content:center;margin:18px 0 0}
+@media (max-width:820px){
+  .vot-filtros{grid-template-columns:1fr 1fr}
+  .vot-filtros label:first-child{grid-column:1/-1}
+  .vot-votos{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .vot-filtros{grid-template-columns:1fr}
+  .vot-filtros .btn{width:100%}
+  .vot-card{padding:14px}
+}
+</style>
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Câmara Municipal · Votações</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+    <p class="vot-status" id="vot-status" role="status" aria-live="polite">Carregando votações…</p>
+  </header>
+
+  <section class="section" style="padding-top:10px">
+    <form class="vot-filtros" id="vot-filtros" role="search" aria-label="Filtrar votações">
+      <label for="vot-q">Buscar
+        <input type="search" id="vot-q" name="q" placeholder="Matéria, número, resultado ou vereador" autocomplete="off" maxlength="100">
+      </label>
+      <label for="vot-resultado">Resultado
+        <select id="vot-resultado" name="resultado">
+          <option value="">Todos os resultados</option>
+        </select>
+      </label>
+      <label for="vot-vereador">Vereador
+        <select id="vot-vereador" name="vereador">
+          <option value="">Todos os vereadores</option>
+        </select>
+      </label>
+      <button class="btn ghost" type="button" id="vot-limpar">Limpar</button>
+    </form>
+
+    <div class="vot-lista" id="vot-lista"></div>
+    <div class="vot-mais">
+      <button class="btn ghost" type="button" id="vot-mais" hidden>Carregar mais votações</button>
+    </div>
+  </section>
+
+  <section class="section" id="como-ler">
+    <div class="sec-head"><h2>Como ler esta página</h2></div>
+    <div class="prose">{{ .Content }}</div>
+  </section>
+</div>
+<script src="/js/votacoes.js" defer></script>
+{{ end }}
