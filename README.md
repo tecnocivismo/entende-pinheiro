@@ -19,7 +19,8 @@ Este repositório é a parte estática do site novo (Hugo + Cloudflare Pages): m
 - **Marca**: o escudo do brasão de Pinheiro (recortado da foto oficial, palmeira à direita) como logo e favicon — `static/brand/escudo.svg`, `favicon.ico`, `apple-touch-icon.png`.
 - **Tema escuro** com a paleta do brasão (verde, amarelo, vermelho), tipografia Inter + Merriweather e cards — `static/css/estilo.css`.
 - **Aviso de site independente** no topo e no rodapé de todas as páginas.
-- **Menu**: Leis (`/normas/`) · Câmara (`/camara/`) · Diário Oficial (`/diario/`) · Problemas do povo (`/problemas/`) · Como ler (`/como-ler/`) · Newsletter (`/newsletter/`).
+- **Menu**: Leis (`/normas/`) · Câmara (`/camara/`) · Prefeitura (`/prefeitos/`) · Diário Oficial (`/diario/`) · Problemas do povo (`/problemas/`) · Como ler (`/como-ler/`) · Newsletter (`/newsletter/`).
+- **Prefeitos** (`/prefeitos/`): páginas de André Leão Costa Silva, João Luciano Silva Soares e Filadelfo Mendes Neto, com eleição, contas julgadas, leis e decretos do acervo, secretários e anúncios da Prefeitura.
 - **Páginas estáticas**: Sobre (`/sobre/`, propósito e princípios com as referências), Como ler (`/como-ler/`, guia + glossário), Newsletter (`/newsletter/`, formulário ligado a `/api/newsletter`).
 - **Blocos vazios** (sem dados) para Leis, Câmara (sessões, proposições, vereadores), Diário Oficial e Problemas do povo: cada um explica o que vai mostrar e diz "ainda sem dados carregados".
 - **Functions**: `/api/newsletter` (lista General do Resend) e 7 testes em `tests/newsletter.test.cjs`.
