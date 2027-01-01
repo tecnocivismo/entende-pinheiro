@@ -1,0 +1,32 @@
+name: Ajuste do nome exibido e do cartão og (temporário)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/ajuste-nome-og-tmp.yml'
+      - 'scripts/_ajuste_nome_tmp.py'
+
+permissions:
+  contents: write
+
+jobs:
+  ajustar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Preparar Pillow e a fonte Inter
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          curl -fsSL -o /tmp/Inter.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
+      - name: Aplicar o nome novo e redesenhar o cartão
+        run: python3 scripts/_ajuste_nome_tmp.py
+      - name: Commitar e limpar o fluxo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/ajuste-nome-og-tmp.yml scripts/_ajuste_nome_tmp.py
+          git add -A
+          git commit -m "Nome exibido: Entende Pinheiro (título, cabeçalho, rodapé, textos e cartão de compartilhamento)"
+          git push
