@@ -1,15 +1,15 @@
 {
-  "fonte": "D1 pinheiro-dados (mesa_diretora, comissoes, comissao_membros, pessoas, mandatos); Edital nº 004/2026 da Câmara Municipal, publicado no Diário Oficial do Município nº 0139, de 28/09/2026",
+  "fonte": "Mesa diretora: composição atual exibida pelo site da Câmara Municipal de Pinheiro (https://www.cmpinheiro.ma.gov.br/vereadores/mesa-diretora), consultada em 01/01/2027. Comissões permanentes: D1 pinheiro-dados (comissoes, comissao_membros, pessoas, mandatos). Eleição de 01/10/2026 convocada pelo Edital nº 004/2026, publicado no Diário Oficial do Município nº 0139, de 28/09/2026.",
   "atualizado_em": "01/01/2027",
   "mesa_diretora": {
-    "periodo": "2027–2028",
     "eleicao": {
       "data": "01/10/2026",
       "sessao": "Sessão Extraordinária 62/2026",
       "sessao_url": "/sessoes/2026-10-01-extraordinaria-062/",
       "edital": "Edital nº 004/2026",
       "posse": "01/01/2027",
-      "nota": "Eleita em sessão extraordinária em 01/10/2026, convocada pelo Edital nº 004/2026, com posse em 01/01/2027."
+      "fonte_url": "https://www.cmpinheiro.ma.gov.br/vereadores/mesa-diretora",
+      "nota": "Composição atual exibida pelo site da Câmara, sem data nem biênio informados. A eleição de 01/10/2026 foi convocada pelo Edital nº 004/2026, em sessão extraordinária; a ata dessa sessão não está publicada."
     },
     "membros": [
       {"cargo": "Presidente", "nome": "Edinildo", "partido": "SOLIDARIEDADE", "slug": "edinildo"},
