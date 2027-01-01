@@ -4,12 +4,6 @@ eyebrow: "Representantes de Pinheiro no Congresso e na Assembleia"
 lead: "Deputados federais, senadores e deputados estaduais eleitos em 2026 pelo Maranhão, com os votos que tiveram em Pinheiro, o patrimônio declarado e as emendas para o município."
 description: "Quem representa Pinheiro (MA) no Congresso e na Assembleia Legislativa do Maranhão: deputados federais, senadores e deputados estaduais eleitos em 2026, votos em Pinheiro, patrimônio declarado, contato e emendas."
 ---
-<div class="qr-kpis">
-  <div class="qr-kpi"><b>3</b><span>senadores do MA (2 eleitos em 2026 + 1 suplente em exercício)</span></div>
-  <div class="qr-kpi"><b>18</b><span>deputados federais pelo MA eleitos em 2026</span></div>
-  <div class="qr-kpi"><b>42</b><span>deputados estaduais eleitos em 2026</span></div>
-  <div class="qr-kpi"><b>R$ 279,07 mi</b><span>em bens declarados ao TSE por todos eles em 2026</span></div>
-</div>
 <p class="small">A legislatura começa em 01/02/2027. A lista reúne quem foi eleito em 04/10/2026 e a senadora que segue no mandato até 2031. Clique em cada nome para ver a ficha completa. <a href="/emendas/">As emendas parlamentares para Pinheiro estão aqui</a>.</p>
 <section class="qr-bloco" id="lista">
   <div class="qr-tools">

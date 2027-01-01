@@ -1,11 +1,32 @@
 {{ define "main" }}
 <div class="wrap page">
   <header class="pagehead">
-    {{ partial "banner.html" "representa" }}
     {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </header>
+  <div class="galeria qr-cards">
+    <a class="gcard rep" href="#senadores">
+      <span class="gcapa">{{ partial "icone.html" "senadores" }}<b class="gnum">3</b></span>
+      <b class="gtit">Senadores do MA</b>
+      <span class="gsub">2 eleitos em 2026 + 1 suplente em exercício</span>
+    </a>
+    <a class="gcard rep" href="#federais">
+      <span class="gcapa">{{ partial "icone.html" "federais" }}<b class="gnum">18</b></span>
+      <b class="gtit">Deputados federais pelo MA</b>
+      <span class="gsub">eleitos em 2026</span>
+    </a>
+    <a class="gcard rep" href="#estaduais">
+      <span class="gcapa">{{ partial "icone.html" "estaduais" }}<b class="gnum">42</b></span>
+      <b class="gtit">Deputados estaduais</b>
+      <span class="gsub">eleitos em 2026</span>
+    </a>
+    <a class="gcard rep" href="#lista">
+      <span class="gcapa">{{ partial "icone.html" "bens" }}<b class="gnum gnum-s">R$ 279,07 mi</b></span>
+      <b class="gtit">Em bens declarados ao TSE</b>
+      <span class="gsub">por todos eles em 2026</span>
+    </a>
+  </div>
   {{ .Content }}
 </div>
 <script src="/js/quem-representa.js" defer></script>

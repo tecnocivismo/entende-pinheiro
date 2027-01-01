@@ -2,7 +2,6 @@
 {{- $d := .Site.Data.diario_camara -}}
 <div class="wrap page">
   <header class="pagehead">
-    {{ partial "banner.html" "diario" }}
     <p class="eyebrow">Diário Oficial · Câmara Municipal</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
@@ -14,8 +13,8 @@
     <div class="mes-head"><h2>{{ .rotulo }}</h2><span class="small">{{ .n }}{{ if eq (int .n) 1 }} edição{{ else }} edições{{ end }}</span></div>
     <div class="edgrid">
     {{- range .edicoes }}
-    <a class="edcard" href="{{ .url_pdf }}" target="_blank" rel="noopener">
-      <span class="ecapa"><b class="enum">nº {{ .numero }}</b><span class="edia">{{ .data_fmt }}</span></span>
+    <a class="edcard ed-legislativo" href="{{ .url_pdf }}" target="_blank" rel="noopener">
+      <span class="ecapa">{{ partial "icone.html" "legislativo" }}<b class="enum">nº {{ .numero }}</b><span class="edia">{{ .data_fmt }}</span></span>
       <span class="einfo"><b>Diário Oficial Eletrônico da Câmara</b><span class="ed-pdf">{{ partial "icone-pdf.html" . }}<span class="sr">PDF oficial da edição</span></span></span>
     </a>
     {{- end }}
