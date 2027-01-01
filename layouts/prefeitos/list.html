@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="wrap page">
+  <header class="pagehead">
+    {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- $pages := sort .Pages "Params.ordem" "desc" }}
+  {{- if $pages }}
+  <div class="cards">
+    {{- range $pages }}
+    <a class="card" href="{{ .RelPermalink }}">
+      {{- with .Params.periodo }}<span class="date">{{ . }}</span>{{ end }}
+      <h3>{{ .Title }}</h3>
+      {{- with .Params.resumo }}<p>{{ . }}</p>{{ end }}
+      <span class="more">Abrir →</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="vazio">{{ (.Params.vazio | default "Ainda sem dados carregados.") | safeHTML }}</div>
+  {{- end }}
+</div>
+{{ end }}

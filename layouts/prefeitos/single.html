@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">Prefeito · Prefeitura Municipal de Pinheiro</p>
+    <h1>{{ .Title }}</h1>
+    <div class="chips">
+      {{- with .Params.partido }}<span class="chip ok">{{ . }}</span>{{ end }}
+      {{- with .Params.periodo }}<span class="chip neutro">{{ . }}</span>{{ end }}
+      {{- with .Params.apelido }}<span class="chip neutro">{{ . }}</span>{{ end }}
+    </div>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">{{ .Content | safeHTML }}</div>
+  <p class="ed-voltar"><a href="/prefeitos/">← Todos os prefeitos</a> · <a href="/diario/">Diário Oficial</a> · <a href="/normas/">Leis e normas</a> · <a href="/problemas/">Problemas do povo</a></p>
+</article>
+{{ end }}
