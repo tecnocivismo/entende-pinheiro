@@ -45,4 +45,4 @@ node --test tests/newsletter.test.cjs
 
 ## Documentação
 
-[Arquitetura](docs/ARQUITETURA.md) · [Migração dos sites antigos e pendências](docs/MIGRACAO-SITES-ANTIGOS.md) · [Diário no D1](docs/DIARIO.md) · [Virada de 21:00 (histórico)](docs/VIRADA-21H.md)
+[Arquitetura](docs/ARQUITETURA.md) · [Migração dos sites antigos e pendências](docs/MIGRACAO-SITES-ANTIGOS.md) · [Diário no D1](docs/DIARIO.md) · [Virada de 21:00 (histórico)](docs/VIRADA-21H.md) · [Pendências e estado](docs/PENDENCIAS.md)
