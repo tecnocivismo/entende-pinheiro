@@ -84,6 +84,10 @@ def esc(v):
 
 
 LIMITE_EMENTA_D1 = 500
+AUTOR_EXECUTIVO_ID = 142
+AUTOR_EXECUTIVO_NOME = "Executivo Municipal"
+AUTOR_EXECUTIVO_LABEL = "Poder Executivo"
+
 
 
 def ementa_exibicao(v, limite=LIMITE_EMENTA_D1):
@@ -153,7 +157,10 @@ def main() -> int:
     autores = {a["id"]: a["nome"] for a in camara.get("autores", [])}
     autores_por_prop = defaultdict(list)
     for pa in camara.get("proposicao_autor", []):
-        nome = autores.get(pa.get("autor_id"))
+        aid = pa.get("autor_id")
+        nome = autores.get(aid)
+        if aid == AUTOR_EXECUTIVO_ID or (nome and clean_ws(nome).lower() == AUTOR_EXECUTIVO_NOME.lower()):
+            nome = AUTOR_EXECUTIVO_LABEL
         if nome and nome not in autores_por_prop[pa.get("proposicao_id")]:
             autores_por_prop[pa.get("proposicao_id")].append(nome)
 
@@ -180,7 +187,7 @@ def main() -> int:
         for pid in mp.get(r.get("materia_id"), ()):
             pautas_por_prop[pid].append({
                 "sessao": se, "secao": s(r.get("secao")),
-                "chave": (r.get("sessao_id"), r.get("materia_id")),
+                "chave": (r.get("sesssao_id"), r.get("materia_id")),
             })
     votos_por_prop = defaultdict(list)
     for v in camara.get("votacao", []):
@@ -193,7 +200,7 @@ def main() -> int:
     pasta_vereadores = os.path.join(args.repo, "content", "vereadores")
     slugs_vereador = set()
     if os.path.isdir(pasta_vereadores):
-        slugs_vereador = {f[:-3] for f in os.listdir(pasta_vereadores) if f.endswith(".md") and f != "_index.md"}
+        slugs_vereador = {f[0-3] for f in os.listdir(pasta_vereadores) if f.endswith(".md") and f != "_index.md"}
 
     destino = os.path.join(args.repo, "content", "proposicoes")
     os.makedirs(destino, exist_ok=True)
@@ -227,9 +234,6 @@ def main() -> int:
                 autores_html.append(esc(nome))
         autores_str = ", ".join(autores_txt) if autores_txt else "Sem autoria registrada"
         autores_html_str = ", ".join(autores_html) if autores_html else "Sem autoria registrada"
-        if not autores_txt and (re.search(r"(?i)do executivo", ementa_bruta) or ident in ("PLO-015/2026", "PLO-019/2026")):
-            autores_str = "Poder Executivo"
-            autores_html_str = "Poder Executivo"
 
         pdf = s(p.get("arquivo_pdf"))
         pdf_url = f"{args.pdf_base.rstrip('/')}/{pdf.lstrip('/')}" if pdf else ""
@@ -244,145 +248,4 @@ def main() -> int:
             f"tipo_prop: {yq(TIPO_SLUG.get(tipo, slugify(tipo)))}",
             f"tipo_label: {yq(tipo_label)}",
             f"numero: {yq(numero)}",
-            f"ano: {yq(ano)}",
-            f"situacao_label: {yq(sit_lbl)}",
-            f"situacao_classe: {yq(sit_cls)}",
-            f"autores_txt: {yq(autores_str)}",
-            f"pdf_url: {yq(pdf_url)}",
-            f"ementa: {yq(ementa)}",
-            f"description: {yq(f'{ident} — {ementa}')[:1500]}",
-            "---",
-            "",
-        ]
-
-        corpo = ['<div class="ficha"><dl>']
-        corpo.append(f'<dt>Autoria</dt><dd>{autores_html_str}</dd>')
-        corpo.append(f'<dt>Ano</dt><dd>{esc(ano or "—")}</dd>')
-        corpo.append(f'<dt>Tipo</dt><dd>{esc(tipo_label)}</dd>')
-        corpo.append(f'<dt>Situação</dt><dd>{esc(sit_lbl)}</dd>')
-
-        # Sessões (pauta e votação)
-        vistas = {}
-        for item in pautas_por_prop.get(pid, []):
-            se = item["sessao"]
-            chave = se["id"]
-            if chave not in vistas:
-                vistas[chave] = {"sessao": se, "secoes": [], "votos": []}
-            if item["secao"] and item["secao"] not in vistas[chave]["secoes"]:
-                vistas[chave]["secoes"].append(item["secao"])
-        for item in votos_por_prop.get(pid, []):
-            se = item["sessao"]
-            chave = se["id"]
-            if chave not in vistas:
-                vistas[chave] = {"sessao": se, "secoes": [], "votos": []}
-            v = item["votacao"]
-            res = s(v.get("resultado")) or "Sem resultado"
-            abst = v.get('abstencoes') or 0
-            det = f"{res} ({v.get('votos_favor') or 0} a favor, {v.get('votos_contra') or 0} contra, {abst} {plural(abst, 'abstenção', 'abstenções')})"
-            vistas[chave]["votos"].append(det)
-
-        if vistas:
-            linhas = []
-            for chave in sorted(vistas, key=lambda k: (data_normalizada(sessoes[k].get("data")), k)):
-                it = vistas[chave]
-                se = it["sessao"]
-                url = f"/sessoes/{sessao_slug(se)}/"
-                extra = []
-                if it["secoes"]:
-                    extra.append("pauta: " + ", ".join(it["secoes"]))
-                if it["votos"]:
-                    extra.append("votação: " + "; ".join(it["votos"]))
-                det = (" · " + " · ".join(extra)) if extra else ""
-                linhas.append(f'<a href="{url}">{esc(sessao_titulo(se))}</a> ({esc(br(se.get("data")))}){esc(det)}')
-            corpo.append("<dt>Sessões</dt><dd>" + "<br>".join(linhas) + "</dd>")
-        else:
-            corpo.append('<dt>Sessões</dt><dd>Não há registro desta proposição em pauta ou votação no acervo.</dd>')
-
-        if pdf_url:
-            corpo.append(f'<dt>Documento</dt><dd><a href="{esc(pdf_url)}" target="_blank" rel="noopener">PDF do documento oficial ↗</a></dd>')
-        else:
-            corpo.append('<dt>Documento</dt><dd>Sem PDF no acervo.</dd>')
-
-        obs = clean_ws(p.get("observacao")) if p.get("observacao") else ""
-        if obs:
-            corpo.append(f'<dt>Observação</dt><dd>{esc(obs)}</dd>')
-
-        corpo.append("</dl></div>")
-        corpo.append('<p class="ed-voltar"><a href="/proposicoes/">← Todas as proposições</a> · <a href="/camara/">Câmara Municipal</a> · <a href="/sessoes/">Sessões</a></p>')
-
-        open(os.path.join(destino, slug + ".md"), "w", encoding="utf-8").write(
-            "\n".join(fm) + "\n" + "\n".join(corpo) + "\n")
-        geradas += 1
-        por_tipo_ano[(tipo, ano)].append((titulo, slug, ementa, autores_str, sit_lbl, sit_cls))
-
-    # índices por tipo e ano
-    pasta_indice = os.path.join(destino, "por-tipo")
-    os.makedirs(pasta_indice, exist_ok=True)
-    for f in os.listdir(pasta_indice):
-        if f.endswith(".md") and f != "_index.md":
-            os.remove(os.path.join(pasta_indice, f))
-
-    por_tipo = defaultdict(dict)
-    for (tipo, ano), itens in por_tipo_ano.items():
-        por_tipo[tipo][ano] = itens
-
-    def rotulo_tipo(t):
-        return PROP_TIPO_LABEL.get(t, t.replace("_", " ").title())
-
-    contagem_tipo = Counter()
-    for (tipo, ano), itens in por_tipo_ano.items():
-        contagem_tipo[tipo] += len(itens)
-
-    # página _index do por-tipo
-    linhas = []
-    for tipo in ORDEM_TIPOS + sorted(set(por_tipo) - set(ORDEM_TIPOS)):
-        if tipo not in por_tipo:
-            continue
-        slug_t = TIPO_SLUG.get(tipo, slugify(tipo))
-        anos = sorted(por_tipo[tipo].keys(), reverse=True)
-        links_ano = " · ".join(
-            f'<a href="/proposicoes/por-tipo/{slug_t}-{a}/">{a}</a> ({len(por_tipo[tipo][a])})' for a in anos)
-        linhas.append(f'<li><a href="/proposicoes/por-tipo/{slug_t}/"><strong>{esc(rotulo_tipo(tipo))}</strong></a> — {contagem_tipo[tipo]} · {links_ano}</li>')
-    aberto = ("---\n"
-              'title: "Proposições por tipo e ano"\n'
-              'layout: "proposicao-indice"\n'
-              'type: "proposicoes"\n'
-              'description: "Proposições da Câmara de Pinheiro agrupadas por tipo e ano, com contagem."\n'
-              "---\n\n"
-              '<ul class="plain-list">\n' + "\n".join(linhas) + "\n</ul>\n")
-    open(os.path.join(pasta_indice, "_index.md"), "w", encoding="utf-8").write(aberto)
-
-    for tipo, anos in por_tipo.items():
-        slug_t = TIPO_SLUG.get(tipo, slugify(tipo))
-        total = contagem_tipo[tipo]
-        fm = ("---\n"
-              f'title: {yq(rotulo_tipo(tipo))}\n'
-              'layout: "proposicao-tipo"\n'
-              'type: "proposicoes"\n'
-              f'tipo_slug: {yq(slug_t)}\n'
-              f'tipo_label: {yq(rotulo_tipo(tipo))}\n'
-              f'total: {total}\n'
-              f'description: {yq(f"Proposições do tipo {rotulo_tipo(tipo)} na Câmara de Pinheiro, por ano.")}\n'
-              "---\n")
-        open(os.path.join(pasta_indice, slug_t + ".md"), "w", encoding="utf-8").write(fm)
-        for ano in sorted(anos.keys(), reverse=True):
-            itens = sorted(anos[ano], key=lambda x: x[0])
-            fm = ("---\n"
-                  f'title: {yq(f"{rotulo_tipo(tipo)} — {ano}")}\n'
-                  'layout: "proposicao-lista"\n'
-                  'type: "proposicoes"\n'
-                  f'tipo_slug: {yq(slug_t)}\n'
-                  f'tipo_label: {yq(rotulo_tipo(tipo))}\n'
-                  f'ano: {yq(ano)}\n'
-                  f'total: {len(itens)}\n'
-                  f'description: {yq(f"{rotulo_tipo(tipo)} de {ano} na Câmara de Pinheiro: {len(itens)} {plural(len(itens), "proposição", "proposições")}.")}\n'
-                  "---\n")
-            open(os.path.join(pasta_indice, f"{slug_t}-{ano}.md"), "w", encoding="utf-8").write(fm)
-
-    print(json.dumps({"proposicoes": geradas, "tipos": len(por_tipo),
-                      "listas_tipo_ano": sum(len(v) for v in por_tipo.values())}, ensure_ascii=False))
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+            f"ano: {yq(ano
