@@ -5,6 +5,8 @@
 {{- $vereadores := site.Data.vereadores -}}
 {{- $ex := false -}}
 {{- with $vereadores -}}{{- with index . $slug -}}{{- $ex = . -}}{{- end -}}{{- end -}}
+{{- $org := dict "mesa_hist" (slice) "comissoes" (slice) -}}
+{{- with site.Data.vereadores_orgaos -}}{{- with index . $slug -}}{{- $org = . -}}{{- end -}}{{- end -}}
 <article class="wrap page">
   <header class="pagehead vhero">
     <div class="vhero-grid">
@@ -23,7 +25,6 @@
           {{- end }}
           {{- with .Params.situacao_tse }}<span class="chip neutro">{{ . }}</span>{{ end }}
         </div>
-        {{- if and $ex $ex.mesa }}<p class="small">Mesa diretora: {{ $ex.mesa }}</p>{{ end }}
         {{- if .Params.votos_eleicao }}<p class="small">{{ .Params.votos_eleicao }} votos em {{ .Params.ano_eleicao }}{{ with .Params.situacao_tse }} · {{ . }}{{ end }}</p>{{ end }}
         <p class="small v-link-eleicoes"><a href="/eleicoes/">Ver o resultado das eleições em Pinheiro →</a></p>
       </div>
@@ -38,6 +39,26 @@
     <div class="stat"><span class="n">{{ .Params.abstencoes | default 0 }}</span><span class="l">abstenções</span></div>
   </div>
 
+  {{- if or $org.mesa_hist $org.comissoes }}
+  <section class="est-block" aria-labelledby="vorgaos-titulo" style="margin-top:22px">
+    <h2 class="blk" id="vorgaos-titulo" style="border-radius:12px 12px 0 0">Mesa diretora e comissões</h2>
+    <div class="vexec-card">
+      {{- with $org.mesa_hist }}
+      <h3 class="ele-h3" style="margin-top:0">Mesa diretora</h3>
+      <ul style="margin:6px 0 14px 20px;line-height:1.7">
+        {{- range . }}<li>{{ .ano }} — {{ .cargo }}</li>{{ end }}
+      </ul>
+      {{- end }}
+      {{- with $org.comissoes }}
+      <h3 class="ele-h3"{{ if not $org.mesa_hist }} style="margin-top:0"{{ end }}>Comissões</h3>
+      <ul style="margin:6px 0 10px 20px;line-height:1.7">
+        {{- range . }}<li>{{ .cargo }} — {{ .comissao }}</li>{{ end }}
+      </ul>
+      {{- end }}
+      <p class="small" style="margin:6px 0 0">Composição registrada no sistema da Câmara Municipal de Pinheiro.</p>
+    </div>
+  </section>
+  {{- end }}
   {{- with $ex }}
   {{- $total := .exec_total | default 0 | int -}}
   {{- $favor := .exec_favor | default 0 | int -}}

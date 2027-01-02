@@ -22,4 +22,6 @@ Na ficha de cada vereador, a frase "votou com o Executivo em X de Y votações" 
 
 O indicador não é rótulo de situação nem de oposição: mostra só o que ficou registrado nas votações nominais. Votação em bloco (sem voto por nome) e ausência não entram na conta. Quem não tem votação nominal do Executivo no período aparece sem percentual.
 
+**Mesa diretora e comissões.** A ficha mostra os anos em que o vereador ou a vereadora esteve na Mesa Diretora (Presidente, Vice-Presidente, Secretário ou 2º Secretário) e as comissões de que participa, com o cargo em cada uma, conforme o registro do sistema da Câmara.
+
 **Presenças, proposições e votos** vêm do sistema da Câmara e contam só o que está no acervo: as presenças são as sessões em que o nome aparece registrado, e os votos a favor, contra e abstenção somam todas as votações nominais do período, não só as do Executivo.
