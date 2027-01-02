@@ -34,6 +34,7 @@
 | Transparência | `/transparencia/` | índice do Portal da Transparência em cartões por link |
 | Newsletter | `/newsletter/` | assinatura na lista General do Resend (formulário novo em 02/01/2027; inscrição lê `/api/newsletter`) |
 | Cards para redes | `/cards/` | gerador de cards 9:16 (Story/Status) e 16:9 (X) no navegador: prévia, download do PNG e exemplos em `data/cards/`; script em `scripts/gerar_cards.py` (02/01/2027) |
+| MCP público | `mcp.tecnocivismo.com.br` | servidor MCP somente leitura do acervo (16 ferramentas curadas: normas, Câmara, Diário, eleições, indicadores, contratos, emendas, julgamentos do TCE), sem SQL livre e sem dados pessoais |
 | Sobre | `/sobre/` | propósito e aviso de site não oficial |
 
 O relato de problemas foi retirado em 01/01/2027: não há página, formulário nem endpoint. As 8 tabelas vazias que restavam (mapa_comentarios, mapa_correcoes, mapa_oficios, mapa_eventos, mapa_fotos, mapa_opinioes, mapa_problema_materia, mapa_planilha_publicacoes) foram confirmadas em 0 linhas e apagadas em 02/01/2027; fica só `mapa_acoes` (31).
@@ -75,6 +76,7 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - Triagem interna (`triagem`): 6 linhas novas (ids 5–10) com normas antigas/caducas — Plano Diretor (Lei 2.467/2008, revisão decenal vencida; Sivaldo informou PL em andamento, não localizado no acervo), Código de Posturas (Lei 507/1978; PLO-004/2026 aprovado), Código Tributário (Lei 989/1993 alterada pela 1.286/2003; PLO-020/2026 aprovado), Código de Obras (1988, sem PL localizado), Estatuto do Servidor (Lei 2.580/2011, sem PL localizado) e Requerimento 009/2025. Nunca vão para página/API pública.
 - Navegação e achabilidade (02/01/2027): menu Executivo ganhou subnavegação com Secretarias, Estrutura administrativa e Canais da cidade; home ganhou a seção "O que tem no site" com cartões por grupo; rodapé reorganizado em quatro colunas; `/secretarias/` e `/canais-da-cidade/` refeitas em cartões; regra visual para páginas de TCE e de cruzamentos (TRE, IBGE, CNES etc.) registrada em ARQUITETURA. Página nova segue a regra de entrar no menu/subnavegação, na home e no rodapé.
 - Linguagem interna tirada do texto visível de Estatísticas, Votações, Emendas e páginas dos prefeitos (sem "D1", "pinheiro-dados", "Cloudflare"). Conferida de novo em 02/01/2027: nenhuma ocorrência visível; a página 404 está limpa (busca e links de volta).
+- MCP público (02/01/2027): Worker `mcp-tecnocivismo` publicado e no ar em <https://mcp.tecnocivismo.com.br/mcp> (rota de Worker + DNS `AAAA mcp 100::` proxied; a API de custom domains recusou o método, código 10405). 16 ferramentas curadas somente leitura, sem SQL livre e sem dados pessoais; rate limit no Worker (60/min e 10.000/dia por IP) e regra de zona (10 req/10 s, bloqueio de 10 s); `/health?full=1` com 16/16 ferramentas OK. Código em `workers/mcp-tecnocivismo/`, contrato em `docs/mcp/tools.json`, guia em `docs/mcp/README.md`.
 
 ## Lacunas da auditoria (cópia local do D1, 02/01/2027)
 
@@ -92,7 +94,7 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 3. **Sessões sem pauta/presença** (22 e 5) e as 551 proposições sem texto: só quando houver fonte (PDF ou relatório).
 4. **PDFs dos relatórios 296–303 no R2** (hoje em branco ou ausentes), quando o site da Câmara voltar a aceitar leitura direta.
 5. **Template do e-mail** da newsletter no Resend (feito em 02/01/2027, ver abaixo) e retomar os envios pausados usando o template.
-6. **TCE-MA** (pesquisa até 15/01/2027), **MCP público** mcp.tecnocivismo.com.br (depois de 09/01/2027), **NotebookLM** com o acervo (depois de 15/01/2027) — nada disso nesta rodada.
+6. **TCE-MA** (pesquisa até 15/01/2027) e **NotebookLM** com o acervo (depois de 15/01/2027). O **MCP público** ficou pronto e no ar em 02/01/2027 (ver seção própria).
 7. **Decisão do dono**: apagar de fato os repositórios antigos (o token do GitHub não tem `delete_repo`).
 
 ## Newsletter (estado em 02/01/2027)
@@ -108,6 +110,15 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - 254 sessões republicadas (antes 250 páginas; entraram as que faltavam). `data/sessoes_falado.json` guarda os resumos das transcrições de 81ª, 82ª e 83ª; `data/sessoes_normas.json` liga PRE-002/2026 à Resolução 007/2026.
 - `scripts/exportar_d1.py` passou a exportar `sessao_video` e os metadados de `sessao_transcricao` (sem o texto integral).
 - Lacunas que continuam: 249 relatórios de sessão sem transcrição (só 81ª, 82ª e 83ª têm), 22 sessões sem pauta e 5 sem presença; 81ª–83ª têm transcrição automática não revisada.
+
+## MCP público (02/01/2027)
+
+- **No ar:** <https://mcp.tecnocivismo.com.br/mcp> (POST JSON-RPC, Streamable HTTP, sem estado e sem autenticação); descoberta em <https://mcp.tecnocivismo.com.br/.well-known/mcp.json>; contrato em `docs/mcp/tools.json`; guia em `docs/mcp/README.md`.
+- **Worker:** `mcp-tecnocivismo` (conta `c9037a1856b544308ee460aa7e9a7427`), binding D1 `DB` → `pinheiro-dados`; rota `mcp.tecnocivismo.com.br/*` + DNS `AAAA mcp 100::` proxied (workers.dev também ligado).
+- **Ferramentas (16):** `buscar_normas`, `ler_norma`, `listar_sessoes`, `ler_sessao`, `listar_proposicoes`, `ler_proposicao`, `listar_votacoes`, `votacao_nominal`, `vereadores`, `diario_edicoes`, `diario_ato`, `eleicoes_2024`, `indicadores_municipio`, `contratos`, `emendas`, `julgamentos_externos`.
+- **Proteções:** somente SELECT com parâmetros nomeados e SQL fixo; sem SQL livre; sem dados pessoais (fora `pessoas`, `mandatos` individuais, `parlamentar_bem_ma`, contatos de `saude_cnes`, `triagem`, `documentos_pendentes`, CPF); limite de 60 req/min e 10.000/dia por IP no Worker + regra de rate limit na zona (10 req/10 s, bloqueio de 10 s — teto do plano gratuito); cache de 5 min.
+- **Teste:** `GET /health?full=1` em 02/01/2027: `ok: true`, `db: ok`, `normas: 200`, `tools: 16`, `selftest_ok: true` (16/16); links verificados (sessão `2026-12-29-extraordinaria-003`, norma `res-007-2026`, Diário `ed-executivo-0163`).
+- **Fica para depois:** SSE/streaming (`GET /mcp` devolve 405), métricas de uso agregadas, ferramentas para secretarias/canais (dados em `data/*.json`, não no D1) e `tce_precedentes` como ferramenta separada.
 
 ## Regras de cuidado com a fonte
 
