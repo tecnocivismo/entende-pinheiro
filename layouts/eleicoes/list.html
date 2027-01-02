@@ -1,0 +1,69 @@
+{{ define "main" }}
+<div class="wrap page">
+  <header class="pagehead">
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+    <p class="est-status" id="ele-status" role="status" aria-live="polite">Carregando resultados…</p>
+  </header>
+
+  <section class="section" id="panorama" style="padding-top:10px">
+    <div class="sec-head"><h2>2024 em números</h2><span class="small">eleitorado, comparecimento e vagas</span></div>
+    <div class="stats-strip" id="ele-panorama"></div>
+    <p class="small" id="ele-panorama-sub"></p>
+  </section>
+
+  <section class="section" id="cruzamentos">
+    <div class="sec-head"><h2>Cruzamentos</h2><span class="small">o que os números dizem quando se olha junto</span></div>
+    <div id="ele-cruzamentos" class="ele-cruz"></div>
+  </section>
+
+  <section class="section" id="prefeito">
+    <div class="sec-head"><h2>Prefeito em 2024</h2><span class="small">8 candidatos · turno único</span></div>
+    <div id="ele-prefeito"></div>
+  </section>
+
+  <section class="section" id="vereadores">
+    <div class="sec-head"><h2>Vereadores em 2024</h2><span class="small">197 candidatos · 17 vagas</span></div>
+    <div class="ele-split">
+      <div><h3 class="ele-h3">Por partido</h3><div id="ele-partidos"></div></div>
+      <div><h3 class="ele-h3">Mais votados</h3><div id="ele-vereadores"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="camara">
+    <div class="sec-head"><h2>Câmara atual x eleições</h2><span class="small">os 33 perfis do site e a votação de 2020 e 2024</span></div>
+    <p class="est-note">Votos de 2024 e 2020 dos vereadores que estão no acervo do site (titulares e suplentes). “—” quer dizer que o acervo não tem o dado daquele ano.</p>
+    <div id="ele-camara"></div>
+  </section>
+
+  <section class="section" id="quem-representa">
+    <div class="sec-head"><h2>Quem Pinheiro levou para Brasília e São Luís</h2><span class="small">votos em Pinheiro em 2026 (TSE)</span></div>
+    <p class="est-note">Os mais votados em Pinheiro em cada cargo nas Eleições Gerais de 2026. Os votos no estado inteiro e a ficha de cada um estão em <a href="/quem-representa/">Quem representa</a>.</p>
+    <div id="ele-quem"></div>
+  </section>
+
+  <section class="section" id="fontes-externas">
+    <div class="sec-head"><h2>Outras fontes oficiais</h2><span class="small">emendas especiais, IBGE e Saúde</span></div>
+    <div class="ele-split">
+      <div>
+        <h3 class="ele-h3">Emendas especiais (Transferegov)</h3>
+        <p class="est-note">Transferências Especiais (emendas individuais do tipo “Pix”) destinadas a Pinheiro, pelo órgão e parlamentar responsáveis.</p>
+        <div id="ele-emendas"></div>
+      </div>
+      <div>
+        <h3 class="ele-h3">IBGE e Saúde (CNES)</h3>
+        <p class="est-note">População e PIB do IBGE; estabelecimentos de saúde do CNES/DataSUS no município.</p>
+        <div id="ele-ibge"></div>
+        <div id="ele-saude" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fontes">
+    <div class="sec-head"><h2>Fontes e limites</h2></div>
+    <div class="prose">{{ .Content }}</div>
+  </section>
+</div>
+<script src="/js/eleicoes.js" defer></script>
+{{ end }}
