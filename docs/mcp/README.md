@@ -8,7 +8,7 @@ Servidor MCP (Model Context Protocol) remoto, somente leitura, do acervo públic
 - **Saúde:** <https://mcp.tecnocivismo.com.br/health> (`?full=1` roda uma consulta de amostra em cada ferramenta)
 - **Site:** <https://pinheiro.tecnocivismo.com.br>
 
-No ar desde 02/01/2027 (Worker `mcp-tecnocivismo`, Cloudflare). Versão do contrato: **v1**.
+No ar desde 02/01/2027 (Worker `mcp-tecnocivismo`, Cloudflare). Versão do contrato: **v1**; servidor 1.1.0 desde 02/01/2027 (18 ferramentas).
 
 ## Como conectar
 
@@ -71,14 +71,16 @@ Todas as respostas são JSON em `result.content[0].text` e trazem o envelope com
 | `contratos` | contratos por ano e fornecedor, com total e soma | `ano`, `fornecedor`, `limite` | `transparencia_contratos` |
 | `emendas` | emendas federais/municipais e estaduais para Pinheiro | `ano`, `parlamentar`, `limite` | `emendas_parlamentares`, `emendas_parlamentares_ma` |
 | `julgamentos_externos` | julgamentos do TCE-MA (contas, contratos, representações) | `orgao`, `tipo`, `pessoa`, `resultado`, `limite` | `julgamento_externo` |
+| `secretarias` | secretarias e órgãos do Executivo: competência, contato, endereço, horário, site e titulares | `q`, `tipo`, `limite` | `orgao`, `orgao_titular` |
+| `citacoes_orgao` | proposições e normas que citam uma secretaria/órgão, com trecho da evidência e regra do vínculo | `orgao`, `alvo_tipo`, `limite` | `orgao_vinculo`, `orgao`, `proposicoes`, `normas` |
 
-Limites de página: 50 itens por padrão (50 máximo; `vereadores` até 100; `eleicoes_2024` até 200).
+Limites de página: 50 itens por padrão (50 máximo; `secretarias` padrão 30; `vereadores` até 100; `eleicoes_2024` até 200).
 
 ## Privacidade e segurança
 
 - **Somente leitura**: nenhuma ferramenta escreve no D1, no R2 ou no PocketBase.
 - **Sem SQL livre**: cada ferramenta tem parâmetros nomeados validados e SQL fixo com `bind`; nada do cliente vira tabela, coluna ou trecho de SQL.
-- **Sem dados pessoais**: ficam fora `pessoas`, `mandatos` (só agregados), `parlamentar_bem_ma` (não exposto), e-mails/telefones de `saude_cnes`, `triagem` (pauta interna), `documentos_pendentes` e qualquer CPF. Só dados públicos do município e de agentes públicos no exercício do cargo.
+- **Sem dados pessoais**: ficam fora `pessoas`, `mandatos` (só agregados), `parlamentar_bem_ma` (não exposto), e-mails/telefones de `saude_cnes`, `triagem` (pauta interna), `documentos_pendentes` e qualquer CPF. Só dados públicos do município e de agentes públicos no exercício do cargo (os titulares de secretarias e órgãos entram só com nome, cargo e fonte).
 - **Limite de taxa**: 60 requisições/minuto e 10.000/dia por IP no Worker (resposta `429` com `Retry-After`), reforçado por regra de rate limit na zona (`mcp.tecnocivismo.com.br`, 10 requisições a cada 10 s, bloqueio de 10 s — o plano gratuito da Cloudflare limita período e mitigação a 10 s).
 - **Cache**: respostas de ferramentas ficam 5 minutos em cache na memória do Worker (chave = ferramenta + argumentos).
 - **Logs**: erros internos registram só o nome da ferramenta e a mensagem, sem IP nem conteúdo da consulta.
@@ -89,7 +91,7 @@ Limites de página: 50 itens por padrão (50 máximo; `vereadores` até 100; `el
 - **Domínio:** rota de Worker `mcp.tecnocivismo.com.br/*` na zona `tecnocivismo.com.br` + registro DNS `AAAA mcp 100::` com proxy laranja. (A API de *custom domains* recusou o método com o token atual — código 10405 —; a rota + DNS fez o mesmo papel.)
 - **Código-fonte:** `workers/mcp-tecnocivismo/worker.js` e `workers/mcp-tecnocivismo/wrangler.toml`. O deploy feito pela API sobe o mesmo `worker.js` como módulo ES (`main_module`).
 - **Rate limit da zona:** ruleset `http_ratelimit` da zona, regra `MCP publico do Entende Pinheiro: 60 req/min por IP (10 a cada 10s)`.
-- **Teste de saúde:** `GET /health?full=1` executa uma consulta de amostra em cada ferramenta. Resultado em 02/01/2027: `ok: true`, `db: ok`, `normas: 200`, `tools: 16`, `selftest_ok: true` (16/16 ferramentas OK).
+- **Teste de saúde:** `GET /health?full=1` executa uma consulta de amostra em cada ferramenta. Resultado em 02/01/2027: `ok: true`, `db: ok`, `normas: 201`, `tools: 18`, `selftest_ok: true` (18/18 ferramentas OK), servidor 1.1.0.
 
 ### Deploy
 
@@ -111,5 +113,5 @@ curl -s 'https://mcp.tecnocivismo.com.br/health?full=1'
 
 - Sem ferramenta de escrita, de relato de problemas ou de busca livre em texto integral.
 - Sem SSE/streaming (só POST JSON-RPC; `GET /mcp` devolve 405).
-- Secretarias e canais da cidade estão em `data/*.json` do repositório, não no D1, e por isso ainda não são ferramenta do MCP.
+- Canais da cidade e demais dados de `data/*.json` continuam fora do D1; as secretarias e órgãos do Executivo estão no D1, com as ferramentas `secretarias` e `citacoes_orgao`.
 - Sem métrica de uso agregada (só contagem de saúde e logs de erro).
