@@ -416,7 +416,45 @@ def rotulo_tse(v):
     return TSE_LABEL.get(v.upper(), v.title()) if v else ""
 
 
-def gerar_sessoes(camara, out_root):
+PROP_SITUACAO_PT = {
+    "proposição aprovada": "Aprovada pelo plenário",
+    "proposição rejeitada pelo plenário": "Rejeitada pelo plenário",
+    "proposição inclusa na ordem do dia": "Incluída na ordem do dia",
+    "proposição retirada da ordem do dia": "Retirada da ordem do dia",
+    "nao_informada": "",
+}
+
+TIPO_CIDADAO = {
+    "projeto_lei_ordinaria": "Projeto de Lei",
+    "projeto_decreto_legislativo": "Projeto de Decreto Legislativo",
+    "projeto_resolucao": "Projeto de Resolução",
+    "projeto_lei_legislativo": "Projeto de Lei do Legislativo",
+    "emenda_lei_organica": "Emenda à Lei Orgânica",
+    "emenda_projeto_lei_legislativo": "Emenda",
+    "emenda_projeto_lei_ordinaria": "Emenda",
+    "requerimento": "Requerimento",
+    "indicacao": "Indicação",
+    "mocao": "Moção",
+    "prestacao_contas_executivo": "Prestação de Contas",
+}
+
+
+def situacao_cidada(v):
+    k = clean_ws(v).lower()
+    if not k:
+        return ""
+    return PROP_SITUACAO_PT.get(k, clean_ws(v))
+
+
+def carrega_json(caminho, padrao):
+    try:
+        with open(caminho, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return padrao
+
+
+def gerar_sessoes(camara, out_root, normas_data=None, falado=None):
     sessoes = camara.get("sessao", [])
     vereadores = {v["id"]: v for v in camara.get("vereador", [])}
     autores = {a["id"]: a for a in camara.get("autores", [])}
@@ -434,6 +472,43 @@ def gerar_sessoes(camara, out_root):
     materias = {m["id"]: m for m in camara.get("materia", [])}
     props = {p["id"]: p for p in camara.get("proposicoes", [])}
     mp = {r["materia_id"]: r["proposicao_id"] for r in camara.get("materia_proposicao", [])}
+    dests = {d["id"]: d["nome"] for d in camara.get("destinatario", [])}
+
+    materia_autores = defaultdict(list)
+    for r in camara.get("materia_autor", []):
+        mid = r.get("materia_id")
+        vid = r.get("vereador_id")
+        if vid:
+            nome, _ = vereador_info(vid)
+        else:
+            nome = clean_ws(r.get("autor_nome_original"))
+        if nome and nome not in materia_autores[mid]:
+            materia_autores[mid].append(nome)
+    prop_autores = defaultdict(list)
+    for r in camara.get("proposicao_autor", []):
+        a = autores.get(r.get("autor_id"))
+        if a and a["nome"] not in prop_autores[r.get("proposicao_id")]:
+            prop_autores[r.get("proposicao_id")].append(a["nome"])
+
+    def autoria(mid):
+        pid = mp.get(mid)
+        if pid and prop_autores.get(pid):
+            return " · ".join(prop_autores[pid])
+        if materia_autores.get(mid):
+            return " · ".join(materia_autores[mid])
+        m = materias.get(mid) or {}
+        if s(m.get("origem")).lower() == "executivo":
+            return "Executivo Municipal"
+        return "Não registrada"
+
+    def destinatarios(mid):
+        nomes = []
+        for r in camara.get("materia_destinatario", []):
+            if r.get("materia_id") == mid:
+                nome = dests.get(r.get("destinatario_id"))
+                if nome and nome not in nomes:
+                    nomes.append(nome)
+        return nomes
 
     def ident_materia(mid):
         pid = mp.get(mid)
@@ -446,14 +521,148 @@ def gerar_sessoes(camara, out_root):
         ano = m.get("ano") or ""
         return f"{tipo} {int(num):03d}/{ano}", clean_ws(m.get("ementa"))
 
-    def ident_link(mid):
+    def prop_de(mid):
         pid = mp.get(mid)
-        p = props.get(pid) if pid else None
-        if p and s(p.get("identificacao")):
+        return props.get(pid) if pid else None
+
+    def tipo_cidada(mid):
+        p = prop_de(mid)
+        m = materias.get(mid) or {}
+        if p:
+            t = s(p.get("tipo")) or ""
+            if t in TIPO_CIDADAO:
+                return TIPO_CIDADAO[t]
+        return s(m.get("tipo")) or "Matéria"
+
+    def resultado_card(v):
+        r = s(v.get("resultado")) or "Sem resultado"
+        if r == "Aprovado":
+            return "Aprovado", "aprovado"
+        if r == "Rejeitado":
+            return "Rejeitado", "rejeitado"
+        return r, "pendente"
+
+    norma_por_prop = {}
+    for r in camara.get("disp_prop", []) or []:
+        if r.get("proposicao_id") and r.get("norma_id"):
+            norma_por_prop[r["proposicao_id"]] = r["norma_id"]
+    manual_normas = carrega_json(os.path.join(out_root, "data", "sessoes_normas.json"), {})
+    normas_por_id = {}
+    for n in (camara.get("normas") or (normas_data or {}).get("normas") or []):
+        normas_por_id[n.get("id")] = n
+
+    def norma_da_materia(mid):
+        p = prop_de(mid)
+        if p:
+            if p.get("id") in norma_por_prop:
+                return normas_por_id.get(norma_por_prop[p["id"]])
             ident = s(p.get("identificacao"))
-            return f'<a class="plist-id" href="/proposicoes/{slugify(ident)}/">{esc(ident)}</a>'
+            if ident in manual_normas:
+                return normas_por_id.get(manual_normas[ident])
         ident, _ = ident_materia(mid)
-        return f'<span class="plist-id">{esc(ident)}</span>'
+        if ident in manual_normas:
+            return normas_por_id.get(manual_normas[ident])
+        return None
+
+    def text_norma(n):
+        tipo = TIPO_LABEL.get(s(n.get("tipo")), s(n.get("tipo")) or "Norma")
+        num = s(n.get("numero"))
+        data_n = br(n.get("data"))
+        sit = SITUACAO_LABEL.get(s(n.get("situacao")), s(n.get("situacao")))
+        rot = f"{tipo} nº {num}" if num else tipo
+        extra = f", de {data_n}" if data_n else ""
+        if sit:
+            extra += f" — {sit.lower()}"
+        return rot + extra
+
+    def passou_a_valer(mid, v, norma):
+        p = prop_de(mid)
+        m = materias.get(mid) or {}
+        res = s(v.get("resultado")) if v else ""
+        fase = s(v.get("fase")) if v else ""
+        tipo = s(p.get("tipo")) if p else ""
+        if not v:
+            if tipo in ("indicacao", "mocao") or s(m.get("tipo")) in ("Indicação", "Moção"):
+                if tipo == "indicacao" or s(m.get("tipo")) == "Indicação":
+                    return "Não altera lei. É um pedido de providência ao destinatário."
+                return "Não altera lei. É uma manifestação oficial da Câmara (aplauso, pesar ou parabenização)."
+            return "Não há registro de votação desta matéria nesta sessão."
+        if res == "Rejeitado":
+            return "Não passa a valer: a matéria foi rejeitada pelo plenário."
+        if res != "Aprovado":
+            return "Ainda não há decisão final: a matéria ficou sem resultado concluído nesta sessão."
+        if tipo in ("projeto_lei_ordinaria", "projeto_lei_legislativo", "projeto_lei_complementar", "emenda_lei_organica"):
+            if norma:
+                return ('Já está publicada como ' + text_norma(norma) +
+                        '. <a href="/normas/' + esc(s(norma.get("id")).lower()) + '/">Ver a norma</a>.')
+            if fase and "1ª" in fase:
+                return "Aprovada só em 1ª fase; ainda não passa a valer. Falta a 2ª votação e depois a sanção e a publicação."
+            return ("Ainda não está em vigor. Depois de aprovado, o projeto segue para sanção do prefeito e "
+                    "publicação no Diário Oficial; é quando passa a valer.")
+        if tipo == "projeto_decreto_legislativo":
+            if norma:
+                return ('Publicada como ' + text_norma(norma) +
+                        '. <a href="/normas/' + esc(s(norma.get("id")).lower()) + '/">Ver a norma</a>.')
+            return "Aprovado. A Mesa promulga o decreto legislativo e o efeito passa a valer com a publicação."
+        if tipo == "projeto_resolucao":
+            if norma:
+                nt = text_norma(norma).replace(" — em vigor", "")
+                return ('Virou a ' + nt +
+                        ', que altera o Regimento Interno e está em vigor. <a href="/normas/' +
+                        esc(s(norma.get("id")).lower()) + '/">Ver a norma</a>.')
+            return "Aprovada. A Mesa promulga a resolução e ela passa a valer com a publicação."
+        if tipo == "requerimento":
+            if "urg" in clean_ws((p or {}).get("ementa") or m.get("ementa")).lower():
+                return "Não altera lei: só mudou a pauta. A urgência aprovada permitiu votar o projeto na mesma sessão."
+            return "Não altera lei. O requerimento só encaminha um pedido ou uma providência."
+        if tipo == "mocao" or s(m.get("tipo")) == "Moção":
+            return "Não altera lei. É uma manifestação oficial da Câmara (aplauso, pesar ou parabenização)."
+        if tipo == "indicacao" or s(m.get("tipo")) == "Indicação":
+            return "Não altera lei. É um pedido de providência ao destinatário."
+        return "Não altera lei."
+
+    def proximo_passo(mid, v, norma):
+        p = prop_de(mid)
+        m = materias.get(mid) or {}
+        res = s(v.get("resultado")) if v else ""
+        fase = s(v.get("fase")) if v else ""
+        tipo = s(p.get("tipo")) if p else ""
+        if v is None:
+            if tipo == "indicacao" or s(m.get("tipo")) == "Indicação":
+                ds = destinatarios(mid)
+                return "Encaminhada" + ((" a " + ", ".join(ds)) if ds else " ao destinatário") + " para providências."
+            if tipo == "mocao" or s(m.get("tipo")) == "Moção":
+                if clean_ws(m.get("subtipo")).lower().startswith("pesar"):
+                    return "A Câmara comunica os votos de pesar à família."
+                return "A Câmara encaminha a homenagem."
+            return "Matéria na pauta, sem votação registrada nesta sessão."
+        if res == "Rejeitado":
+            return "Arquivada, salvo se houver recurso ao plenário."
+        if res != "Aprovado":
+            return "Sem conclusão nesta sessão; deve voltar para votação."
+        if tipo in ("projeto_lei_ordinaria", "projeto_lei_legislativo", "projeto_lei_complementar", "emenda_lei_organica"):
+            if norma:
+                return "Já virou norma municipal; acompanhe a aplicação no site."
+            if fase and "1ª" in fase:
+                return "Volta para a 2ª votação em outra sessão."
+            return "Segue para sanção do prefeito e publicação no Diário Oficial."
+        if tipo in ("projeto_decreto_legislativo", "projeto_resolucao"):
+            if norma:
+                return "Norma já publicada; acompanhe os efeitos no site."
+            return "A Mesa promulga e publica a norma."
+        if tipo == "requerimento":
+            if "urg" in clean_ws((p or {}).get("ementa") or m.get("ementa")).lower():
+                return "A urgência foi aprovada e o projeto seguiu para votação na mesma sessão."
+            ds = destinatarios(mid)
+            return "A Câmara encaminha o pedido" + ((" a " + ", ".join(ds)) if ds else "") + "."
+        if tipo == "indicacao" or s(m.get("tipo")) == "Indicação":
+            ds = destinatarios(mid)
+            return "Encaminhada" + ((" a " + ", ".join(ds)) if ds else " ao destinatário") + " para providências."
+        if tipo == "mocao" or s(m.get("tipo")) == "Moção":
+            if clean_ws(m.get("subtipo")).lower().startswith("pesar"):
+                return "A Câmara comunica os votos de pesar à família."
+            return "A Câmara encaminha a homenagem."
+        return "Acompanhe os próximos passos no site."
 
     presencas = defaultdict(list)
     for r in camara.get("presenca", []):
@@ -470,7 +679,32 @@ def gerar_sessoes(camara, out_root):
     votos_por_votacao = defaultdict(list)
     for v in camara.get("voto", []):
         votos_por_votacao[v["votacao_id"]].append(v)
+    videos_por_sessao = defaultdict(list)
+    for v in camara.get("sessao_video", []) or []:
+        if v.get("sessao_id"):
+            videos_por_sessao[v["sessao_id"]].append(v)
+    arquivos = {a["id"]: a.get("nome_arquivo") for a in camara.get("arquivo_origem", [])}
 
+    datas = {}
+    for se in sessoes:
+        try:
+            datas[se["id"]] = dt.date.fromisoformat(s(se.get("data"))[:10])
+        except ValueError:
+            datas[se["id"]] = None
+    bancos = {}
+    for se in sessoes:
+        d = datas.get(se["id"])
+        if not d:
+            bancos[se["id"]] = set()
+            continue
+        b = set()
+        for outro in sessoes:
+            d2 = datas.get(outro["id"])
+            if d2 and abs((d2 - d).days) <= 45:
+                b |= set(presencas.get(outro["id"], []))
+        bancos[se["id"]] = b
+
+    falado = falado or {}
     destino = os.path.join(out_root, "content", "sessoes")
     os.makedirs(destino, exist_ok=True)
     for f in os.listdir(destino):
@@ -484,6 +718,8 @@ def gerar_sessoes(camara, out_root):
         tipo = s(sess.get("tipo")) or "Sessão"
         numero = sess.get("numero") or 0
         slug = f"{data}-{slugify(tipo)}-{int(numero):03d}"
+        fala_sessao = falado.get(slug, {}) if isinstance(falado, dict) else {}
+
         presentes = []
         vistos = set()
         for vid in presencas.get(sid, []):
@@ -491,34 +727,68 @@ def gerar_sessoes(camara, out_root):
             if vslug in vistos:
                 continue
             vistos.add(vslug)
-            presentes.append({"nome": nome, "slug": vslug})
-        pauta_itens = []
-        for r in sorted(pautas.get(sid, []), key=lambda x: (0 if x.get("secao") == "Indicações" else 1, x.get("id") or 0)):
-            ident, ementa = ident_materia(r["materia_id"])
-            pauta_itens.append({"ident": ident, "ementa": ementa, "secao": s(r.get("secao")), "mid": r["materia_id"]})
-        vts = []
-        for v in sorted(votacoes.get(sid, []), key=lambda x: x.get("id") or 0):
-            ident, ementa = ident_materia(v["materia_id"])
-            nominal = []
+            presentes.append({"nome": nome, "slug": vslug, "id": vid})
+        presentes.sort(key=lambda x: x["nome"].lower())
+        ids_presentes = {p["id"] for p in presentes}
+        ausentes = []
+        for vid in sorted(bancos.get(sid, set()) - ids_presentes):
+            nome, vslug = vereador_info(vid)
+            if all(a["slug"] != vslug for a in ausentes):
+                ausentes.append({"nome": nome, "slug": vslug})
+        ausentes.sort(key=lambda x: x["nome"].lower())
+        if len(ausentes) > 8:
+            ausentes = []
+
+        rows = pautas.get(sid, [])
+        od_mids = []
+        ind_mids = []
+        for r in rows:
+            mid = r["materia_id"]
+            if r.get("secao") == "Matérias da Ordem do Dia":
+                if mid not in od_mids:
+                    od_mids.append(mid)
+            else:
+                if mid not in ind_mids:
+                    ind_mids.append(mid)
+        ind_mids = [m for m in ind_mids if m not in od_mids]
+        vts_all = sorted(votacoes.get(sid, []), key=lambda x: x.get("id") or 0)
+        vts_por_mid = defaultdict(list)
+        for v in vts_all:
+            vts_por_mid[v["materia_id"]].append(v)
+        mids_principais = list(od_mids)
+        for v in vts_all:
+            if v["materia_id"] not in mids_principais:
+                mids_principais.append(v["materia_id"])
+
+        def nominal_de(vot):
+            nom = []
             vistos_v = set()
-            for vv in votos_por_votacao.get(v["id"], []):
+            for vv in votos_por_votacao.get(vot["id"], []):
                 nome, vslug = vereador_info(vv["vereador_id"])
                 if vslug in vistos_v:
                     continue
                 vistos_v.add(vslug)
-                nominal.append({"nome": nome, "slug": vslug, "voto": s(vv.get("voto"))})
-            vts.append({
-                "ident": ident, "ementa": ementa, "fase": s(v.get("fase")), "mid": v["materia_id"],
-                "resultado": s(v.get("resultado")) or "Sem resultado",
-                "favor": v.get("votos_favor") or 0, "contra": v.get("votos_contra") or 0,
-                "abst": v.get("abstencoes") or 0, "nominal": nominal,
-            })
+                nom.append({"nome": nome, "slug": vslug, "voto": s(vv.get("voto"))})
+            return nom
+
+        n_pauta_unica = len(set(mids_principais) | set(ind_mids))
+        n_vot = len(vts_all)
+        aprovadas = [v for v in vts_all if s(v.get("resultado")) == "Aprovado"]
+        rejeitadas = [v for v in vts_all if s(v.get("resultado")) == "Rejeitado"]
+        if n_vot:
+            resumo = (f"Sessão {tipo} {numero}/{data[:4] if data else ''}, em {br(data)}: "
+                      f"{len(presentes)} {plural(len(presentes), 'presente', 'presentes')}, "
+                      f"{n_vot} {plural(n_vot, 'matéria votada', 'matérias votadas')} "
+                      f"({len(aprovadas)} {plural(len(aprovadas), 'aprovada', 'aprovadas')}"
+                      + (f", {len(rejeitadas)} rejeitada" + ("s" if len(rejeitadas) != 1 else "") if rejeitadas else "") +
+                      f").")
+        else:
+            resumo = (f"Sessão {tipo} {numero}/{data[:4] if data else ''}, em {br(data)}: "
+                      f"{len(presentes)} {plural(len(presentes), 'presente', 'presentes')} e "
+                      f"{n_pauta_unica} {plural(n_pauta_unica, 'matéria na pauta', 'matérias na pauta')}, sem votação registrada.")
         titulo = f"Sessão {tipo} {numero}/{data[:4] if data else ''}".strip()
-        resumo = (f"Sessão {tipo} {numero}/{data[:4] if data else ''}, em {br(data)}, com "
-                  f"{len(presentes)} {plural(len(presentes), 'presente', 'presentes')}, "
-                  f"{len(pauta_itens)} {plural(len(pauta_itens), 'matéria na pauta', 'matérias na pauta')} e "
-                  f"{len(vts)} {plural(len(vts), 'votação', 'votações')}.")
-        resultados = sorted({v["resultado"] for v in vts if v["resultado"]})
+        resultados = sorted({s(v.get("resultado")) for v in vts_all if s(v.get("resultado"))})
+
         fm = [
             "---",
             f"title: {yq(titulo)}",
@@ -527,11 +797,12 @@ def gerar_sessoes(camara, out_root):
             f"tipo: {yq(tipo)}",
             f"numero: {numero}",
             f"hora: {yq(s(sess.get('hora_inicio'))[:5])}",
-            f"local: {yq(sess.get('local'))}",
+            f"local: {yq(s(sess.get('local')))}",
             f"resultados: {yq(' · '.join(resultados))}",
             f"n_presentes: {len(presentes)}",
-            f"n_pauta: {len(pauta_itens)}",
-            f"n_votacoes: {len(vts)}",
+            f"n_ausentes: {len(ausentes)}",
+            f"n_pauta: {n_pauta_unica}",
+            f"n_votacoes: {len(vts_all)}",
             f"resumo: {yq(resumo)}",
             f"description: {yq(resumo)}",
             "---",
@@ -539,52 +810,185 @@ def gerar_sessoes(camara, out_root):
         ]
 
         body = []
-        if mesas.get(sid):
-            body.append('<p class="small"><strong>Mesa diretora:</strong> ')
-            itens = []
-            for cargo, vid in mesas[sid].items():
-                nome, vslug = vereador_info(vid)
-                itens.append(f'{esc(cargo)}: <a href="/vereadores/{vslug}/">{esc(nome)}</a>')
-            body.append(" · ".join(itens) + "</p>")
+        body.append('<section class="sess-resumo">')
+        body.append('<h2>Em resumo</h2>')
+        body.append(f'<p class="sess-resumo-texto">{esc(resumo)}</p>')
+        if vts_all:
+            body.append('<ul class="sess-dec-bullets">')
+            for v in vts_all:
+                ident, _ = ident_materia(v["materia_id"])
+                res = s(v.get("resultado")) or "Sem resultado"
+                a_f = v.get("votos_favor") or 0
+                c = v.get("votos_contra") or 0
+                a = v.get("abstencoes") or 0
+                body.append(
+                    f'<li><a href="/proposicoes/{slugify(ident)}/">{esc(ident)}</a> — '
+                    f'<strong>{esc(res)}</strong> ({a_f} a favor, {c} contra, {a} {plural(a, "abstenção", "abstenções")})</li>'
+                )
+            body.append("</ul>")
+        elif ind_mids:
+            body.append('<p class="small">Não houve votação registrada. As indicações e pedidos estão listados abaixo.</p>')
+        body.append("</section>")
 
-        body.append('<h2 class="blk">Presença <span class="cnt">' + str(len(presentes)) + '</span></h2>')
+        mesa = mesas.get(sid, {})
+        if mesa:
+            ordem = ["Presidente", "Vice-Presidente", "1º Secretário", "2º Secretário"]
+            body.append('<section class="sess-bloco sess-mesa-bloco">')
+            body.append('<h2>Mesa diretora</h2>')
+            body.append('<div class="sess-mesa">')
+            for cargo in ordem:
+                if cargo in mesa:
+                    nome, vslug = vereador_info(mesa[cargo])
+                    body.append(
+                        f'<div class="mesa-item"><span class="mesa-cargo">{esc(cargo)}</span>'
+                        f'<a class="mesa-nome" href="/vereadores/{vslug}/">{esc(nome)}</a></div>'
+                    )
+            for cargo, vid in mesa.items():
+                if cargo not in ordem:
+                    nome, vslug = vereador_info(vid)
+                    body.append(
+                        f'<div class="mesa-item"><span class="mesa-cargo">{esc(cargo)}</span>'
+                        f'<a class="mesa-nome" href="/vereadores/{vslug}/">{esc(nome)}</a></div>'
+                    )
+            body.append("</div></section>")
+
+        body.append('<section class="sess-bloco sess-presenca">')
+        body.append(f'<h2>Presença <span class="sess-cnt">{len(presentes)}</span></h2>')
         if presentes:
-            body.append('<div class="chips">' + "".join(
-                f'<a class="chip" href="/vereadores/{v["slug"]}/">{esc(v["nome"])}</a>' for v in presentes
+            body.append('<p class="pessoa-legenda">Presentes</p><div class="pessoa-lista">' + "".join(
+                f'<a class="pessoa-chip" href="/vereadores/{p["slug"]}/">{esc(p["nome"])}</a>' for p in presentes
             ) + "</div>")
         else:
             body.append('<p class="empty">Presença não registrada nesta sessão.</p>')
+        if ausentes:
+            body.append(f'<p class="pessoa-legenda">Ausentes <span class="sess-cnt">{len(ausentes)}</span></p>'
+                        '<div class="pessoa-lista">' + "".join(
+                f'<a class="pessoa-chip ausente" href="/vereadores/{a["slug"]}/">{esc(a["nome"])}</a>'
+                for a in ausentes) + "</div>")
+        body.append("</section>")
 
-        body.append('<h2 class="blk">Pauta <span class="cnt">' + str(len(pauta_itens)) + '</span></h2>')
-        if pauta_itens:
-            body.append('<div class="plist" style="--cols:190px minmax(0,1fr) 150px">')
-            body.append('<div class="plist-head"><span>Matéria</span><span>Ementa</span><span>Seção</span></div>')
-            for item in pauta_itens:
-                body.append(
-                    f'<div class="plist-row"><div>{ident_link(item["mid"])}</div>'
-                    f'<div><span class="clamp2">{esc(ementa_exibicao(item["ementa"]))}</span></div>'
-                    f'<div class="small">{esc(item["secao"])}</div></div>')
-            body.append("</div>")
-        else:
-            body.append('<p class="empty">Pauta não registrada nesta sessão.</p>')
+        if mids_principais:
+            body.append('<section class="sess-bloco sess-materias">')
+            body.append(f'<h2>Matérias da Ordem do Dia <span class="sess-cnt">{len(mids_principais)}</span></h2>')
+            for mid in mids_principais:
+                ident, ementa = ident_materia(mid)
+                p = prop_de(mid)
+                v = vts_por_mid.get(mid, [None])[0]
+                norma = norma_da_materia(mid)
+                tipo_lbl = tipo_cidada(mid)
+                sit = situacao_cidada(p.get("situacao") if p else "") or "Sem registro"
+                body.append('<article class="materia-card">')
+                body.append('<header class="materia-head">')
+                body.append(f'<span class="materia-tipo">{esc(tipo_lbl)}</span>')
+                body.append(f'<h3><a class="materia-id" href="/proposicoes/{slugify(ident)}/">{esc(ident)}</a></h3>')
+                if v:
+                    rlbl, rcls = resultado_card(v)
+                    body.append(f'<span class="badge-res {rcls}">{esc(rlbl)}</span>')
+                body.append("</header>")
+                if ementa:
+                    body.append(f'<p class="materia-ementa">{esc(ementa_exibicao(ementa))}</p>')
+                body.append('<dl class="materia-fatos">')
+                body.append(f'<div><dt>Autoria</dt><dd>{esc(autoria(mid))}</dd></div>')
+                if v and v.get("fase"):
+                    body.append(f'<div><dt>Fase</dt><dd>{esc(s(v.get("fase")))}</dd></div>')
+                if v:
+                    rlbl = s(v.get("resultado")) or "Sem resultado"
+                    a_f = v.get("votos_favor") or 0
+                    c = v.get("votos_contra") or 0
+                    a = v.get("abstencoes") or 0
+                    body.append(f'<div><dt>Resultado</dt><dd><strong>{esc(rlbl)}</strong> — {a_f} a favor, '
+                                f'{c} contra, {a} {plural(a, "abstenção", "abstenções")}</dd></div>')
+                body.append(f'<div><dt>Situação</dt><dd>{esc(sit)}</dd></div>')
+                body.append("</dl>")
 
-        body.append('<h2 class="blk">Votações <span class="cnt">' + str(len(vts)) + '</span></h2>')
-        if vts:
-            for v in vts:
-                body.append('<div class="ato-bloco">')
-                body.append(f'<h3>{ident_link(v["mid"])}</h3>')
-                if v["ementa"]:
-                    body.append(f'<p class="org">{esc(clamp(ementa_exibicao(v["ementa"]), 260))}</p>')
-                body.append(f'<p class="vres"><strong>{esc(v["resultado"])}</strong> · {v["favor"]} a favor · '
-                            f'{v["contra"]} contra · {v["abst"]} {plural(v["abst"], "abstenção", "abstenções")}'
-                            + (f' · {esc(v["fase"])}' if v["fase"] else "") + "</p>")
-                if v["nominal"]:
-                    body.append('<div class="chips">' + "".join(
-                        f'<a class="chip" href="/vereadores/{x["slug"]}/">{esc(x["nome"])}: {esc(x["voto"])}</a>'
-                        for x in v["nominal"]) + '</div>')
-                body.append("</div>")
+                nominais = nominal_de(v) if v else []
+                if v and nominais:
+                    grupos = [("A Favor", "A favor"), ("Contra", "Contra"), ("Abstenção", "Abstenção")]
+                    body.append('<div class="votos-nominais">')
+                    for chave, rot in grupos:
+                        pessoas = [x for x in nominais if s(x.get("voto")) == chave]
+                        if not pessoas:
+                            continue
+                        body.append(f'<div class="votos-grupo"><span class="votos-rot">{rot} ({len(pessoas)})</span>'
+                                    '<div class="pessoa-lista">' + "".join(
+                            f'<a class="pessoa-chip voto" href="/vereadores/{x["slug"]}/">{esc(x["nome"])}</a>'
+                            for x in pessoas) + "</div></div>")
+                    body.append("</div>")
+                elif v:
+                    body.append('<p class="small votos-aviso">Não há registro de voto nominal desta votação '
+                                '(votação em bloco ou por painel).</p>')
+
+                fala_m = (fala_sessao.get("materias") or {}).get(ident) if isinstance(fala_sessao, dict) else None
+                if fala_m:
+                    body.append(f'<div class="fala"><h4>O que foi falado</h4><p>{esc(fala_m)}</p></div>')
+
+                body.append(f'<div class="vale"><h4>O que passou a valer</h4><p>{passou_a_valer(mid, v, norma)}</p></div>')
+                body.append(f'<p class="passo"><strong>Próximo passo:</strong> {esc(proximo_passo(mid, v, norma))}</p>')
+                body.append("</article>")
+            body.append("</section>")
+
+        if ind_mids:
+            body.append('<section class="sess-bloco sess-indicacoes">')
+            body.append(f'<h2>Indicações e pedidos <span class="sess-cnt">{len(ind_mids)}</span></h2>')
+            body.append('<div class="ind-lista">')
+            for mid in ind_mids:
+                ident, ementa = ident_materia(mid)
+                p = prop_de(mid)
+                ds = destinatarios(mid)
+                sit = situacao_cidada((p or {}).get("situacao") or "")
+                body.append('<article class="ind-card">')
+                body.append(f'<p class="ind-head"><a class="plist-id" href="/proposicoes/{slugify(ident)}/">{esc(ident)}</a>'
+                            f' <span class="ind-tipo">{esc(tipo_cidada(mid))}</span></p>')
+                if ementa:
+                    body.append(f'<p class="ind-ementa">{esc(ementa_exibicao(ementa))}</p>')
+                meta = []
+                au = autoria(mid)
+                if au and au != "Não informada":
+                    meta.append(f"Autoria: {au}")
+                if ds:
+                    meta.append("Para: " + ", ".join(ds))
+                if sit:
+                    meta.append(f"Situação: {sit}")
+                if meta:
+                    body.append(f'<p class="ind-meta">{esc(" · ".join(meta))}</p>')
+                v_ind = vts_por_mid.get(mid, [None])[0]
+                pp = proximo_passo(mid, v_ind, norma_da_materia(mid))
+                body.append(f'<p class="passo"><strong>Próximo passo:</strong> {esc(pp)}</p>')
+                body.append("</article>")
+            body.append("</div></section>")
+
+        if isinstance(fala_sessao, dict) and fala_sessao.get("resumo"):
+            body.append('<section class="sess-bloco sess-falado">')
+            body.append('<h2>O que foi falado</h2>')
+            body.append(f'<p>{esc(fala_sessao["resumo"])}</p>')
+            if fala_sessao.get("fonte"):
+                body.append(f'<p class="small">Fonte: {esc(fala_sessao["fonte"])}.</p>')
+            body.append("</section>")
         else:
-            body.append('<p class="empty">Nenhuma votação registrada nesta sessão.</p>')
+            body.append('<section class="sess-bloco sess-falado">')
+            body.append('<h2>O que foi falado</h2>')
+            body.append('<p class="small">Esta sessão ainda não tem transcrição no acervo. '
+                        'O resumo acima vem do relatório da sessão da Câmara e do registro de votações.</p>')
+            body.append("</section>")
+
+        body.append('<section class="sess-bloco sess-fontes">')
+        body.append('<h2>Fontes</h2><ul class="fontes-lista">')
+        for vd in videos_por_sessao.get(sid, []):
+            url = s(vd.get("url")) or (f"https://www.youtube.com/watch?v={s(vd.get('youtube_id'))}" if vd.get("youtube_id") else "")
+            if url:
+                canal = s(vd.get("canal")) or "TV Câmara"
+                rot = s(vd.get("titulo")) or "Vídeo oficial no YouTube"
+                body.append(f'<li>Vídeo oficial: <a href="{esc(url)}" target="_blank" rel="noopener">{esc(rot)}</a>'
+                            f' ({esc(canal)})</li>')
+            if s(vd.get("status")) == "transcrito":
+                body.append('<li>Transcrição automática do YouTube, não revisada; usada só para o resumo em linguagem simples.</li>')
+        arq = arquivos.get(sess.get("arquivo_id"))
+        if arq:
+            body.append(f'<li>Relatório da sessão da Câmara Municipal (arquivo {esc(arq)} do acervo do Entende Pinheiro).</li>')
+        else:
+            body.append('<li>Relatório da sessão da Câmara Municipal, no acervo do Entende Pinheiro.</li>')
+        body.append('<li>Pauta, presenças, votações e proposições do acervo do Entende Pinheiro, conferidos com o relatório oficial da sessão.</li>')
+        body.append("</ul></section>")
 
         open(os.path.join(destino, slug + ".md"), "w", encoding="utf-8").write(
             "\n".join(fm) + "\n" + "\n".join(body) + "\n")
@@ -841,7 +1245,7 @@ def main() -> int:
 
     rel = {
         "normas": gerar_normas(normas_data, args.repo, args.pdf_base) if normas_data else 0,
-        "sessoes": gerar_sessoes(camara, args.repo) if camara else 0,
+        "sessoes": gerar_sessoes(camara, args.repo, normas_data=normas_data, falado=carrega_json(os.path.join(args.repo, "data", "sessoes_falado.json"), {})) if camara else 0,
         "vereadores": gerar_vereadores(camara, args.repo) if camara else 0,
         "diario": gerar_diario(diario, links, args.repo) if diario else 0,
     }

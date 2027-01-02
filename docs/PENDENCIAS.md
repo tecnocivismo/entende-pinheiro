@@ -33,6 +33,7 @@
 | TCE | `/tce/` | 123 precedentes do TCE (`data/tce_precedentes.json`) |
 | Transparência | `/transparencia/` | índice do Portal da Transparência em cartões por link |
 | Newsletter | `/newsletter/` | assinatura na lista General do Resend (formulário novo em 02/01/2027; inscrição lê `/api/newsletter`) |
+| Cards para redes | `/cards/` | gerador de cards 9:16 (Story/Status) e 16:9 (X) no navegador: prévia, download do PNG e exemplos em `data/cards/`; script em `scripts/gerar_cards.py` (02/01/2027) |
 | Sobre | `/sobre/` | propósito e aviso de site não oficial |
 
 O relato de problemas foi retirado em 01/01/2027: não há página, formulário nem endpoint. As 8 tabelas vazias que restavam (mapa_comentarios, mapa_correcoes, mapa_oficios, mapa_eventos, mapa_fotos, mapa_opinioes, mapa_problema_materia, mapa_planilha_publicacoes) foram confirmadas em 0 linhas e apagadas em 02/01/2027; fica só `mapa_acoes` (31).
@@ -70,6 +71,7 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - Página do vereador: seção "Mesa diretora e comissões" com os anos de Mesa e as comissões (cargo e comissão), gerados por `gerar_vereadores_extras.py` a partir de `mesa_diretora`, `comissoes` e `comissao_membros` (elo por `nome_chave`) e gravados em `data/vereadores_orgaos.json`. Redes sociais de vereador não existem no D1 nem no PocketBase (conferido em 02/01/2027).
 - Script `scripts/coletar_eleicoes_tse.py` criado (coletor reproduzível TSE 2024 → SQL de upsert).
 - Páginas novas: `/secretarias/`, `/estrutura-administrativa/`, `/canais-da-cidade/` (a relação dos titulares do Executivo está na base de `/secretarias/`).
+- Cards para redes (02/01/2027): página `/cards/` com gerador no navegador (prévia, download em 9:16 e 16:9, copiar JSON), `scripts/gerar_cards.py` no repositório, dois cards de exemplo em `data/cards/` e regras em `docs/CARDS.md`.
 - Triagem interna (`triagem`): 6 linhas novas (ids 5–10) com normas antigas/caducas — Plano Diretor (Lei 2.467/2008, revisão decenal vencida; Sivaldo informou PL em andamento, não localizado no acervo), Código de Posturas (Lei 507/1978; PLO-004/2026 aprovado), Código Tributário (Lei 989/1993 alterada pela 1.286/2003; PLO-020/2026 aprovado), Código de Obras (1988, sem PL localizado), Estatuto do Servidor (Lei 2.580/2011, sem PL localizado) e Requerimento 009/2025. Nunca vão para página/API pública.
 - Navegação e achabilidade (02/01/2027): menu Executivo ganhou subnavegação com Secretarias, Estrutura administrativa e Canais da cidade; home ganhou a seção "O que tem no site" com cartões por grupo; rodapé reorganizado em quatro colunas; `/secretarias/` e `/canais-da-cidade/` refeitas em cartões; regra visual para páginas de TCE e de cruzamentos (TRE, IBGE, CNES etc.) registrada em ARQUITETURA. Página nova segue a regra de entrar no menu/subnavegação, na home e no rodapé.
 - Linguagem interna tirada do texto visível de Estatísticas, Votações, Emendas e páginas dos prefeitos (sem "D1", "pinheiro-dados", "Cloudflare"). Conferida de novo em 02/01/2027: nenhuma ocorrência visível; a página 404 está limpa (busca e links de volta).
@@ -99,6 +101,13 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - Página: `content/newsletter.md` + `layouts/_default/newsletter.html` + `static/css/newsletter.css` (seção em terracota #B5533C; tema claro do site).
 - Função: `functions/api/newsletter.js` (POST JSON `{email, website}`; cria contato no Resend com `segments:[{id}]`; 409/422 de contato existente conta como ok; 429 pede espera).
 - Template de e-mail: "Entende Pinheiro — newsletter" no Resend (id dc78e5e1-4d1f-4bb0-a3d1-6c154da70e47, alias `newsletter-entende-pinheiro`), com as variáveis `ASSUNTO`, `OLHO`, `TITULO`, `CORPO`, `TEXTO`, `RODAPE` e o link de saída `RESEND_UNSUBSCRIBE_URL`. Os envios pausados (Artigo de segunda e Câmara de Pinheiro — resumo de sexta) estão cobertos por uma instrução (rule_01mb9yh0ney3ekjvb1syvftke1) para montar o e-mail nesse template e mandar também o texto puro; a edição direta das duas automações foi recusada nesta sessão e fica para o chat do Sivaldo.
+
+## Páginas das sessões refeitas (03/01/2027)
+
+- `scripts/gerar_paginas_d1.py` agora gera a página pública completa da sessão (resumo, mesa, presentes e ausentes, matérias com autoria/fase/votação nominal/resultado/situação/o que passou a valer/próximo passo, indicações, o que foi falado e fontes) em cartões, com `layouts/sessoes/single.html` e `static/css/sessoes.css`.
+- 254 sessões republicadas (antes 250 páginas; entraram as que faltavam). `data/sessoes_falado.json` guarda os resumos das transcrições de 81ª, 82ª e 83ª; `data/sessoes_normas.json` liga PRE-002/2026 à Resolução 007/2026.
+- `scripts/exportar_d1.py` passou a exportar `sessao_video` e os metadados de `sessao_transcricao` (sem o texto integral).
+- Lacunas que continuam: 249 relatórios de sessão sem transcrição (só 81ª, 82ª e 83ª têm), 22 sessões sem pauta e 5 sem presença; 81ª–83ª têm transcrição automática não revisada.
 
 ## Regras de cuidado com a fonte
 

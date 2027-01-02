@@ -36,6 +36,7 @@ TABELAS_CAMARA = [
     "materia_proposicao", "materia_destinatario", "destinatario", "vereador", "vereador_autor",
     "vereador_partido", "pessoas", "mandatos", "autor_mandato", "autores", "comissoes",
     "comissao_membros", "mesa_diretora", "afastamentos", "subtipos_ato", "proposicao_autor",
+    "sessao_video",
 ]
 PROPS_COLS = "id, tipo, identificacao, numero, ano, situacao, subtipo, ementa, objeto, tema, local, arquivo_pdf, origem_registro"
 
@@ -78,6 +79,7 @@ def main() -> int:
         camara = {t: consultar(f"SELECT * FROM {t}") for t in TABELAS_CAMARA}
         camara["pauta"] = camara.pop("pauta_ocorrencia")
         camara["proposicoes"] = consultar(f"SELECT {PROPS_COLS} FROM proposicoes")
+        camara["transcricao"] = consultar("SELECT youtube_id, sessao_id, idioma, metodo, fonte_url, capturado_em, duracao_video_seg, ultimo_trecho_seg, total_segmentos, faixa_completa, revisao_humana FROM sessao_transcricao")
         diario = {
             "edicoes": consultar("SELECT * FROM diario_edicao ORDER BY id"),
             "atos": consultar("SELECT * FROM diario_ato ORDER BY id"),

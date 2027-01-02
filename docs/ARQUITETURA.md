@@ -6,11 +6,11 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 
 | Caminho | Papel |
 | --- | --- |
-| `content/` | Páginas Markdown: normas, sessões, proposições, votações, vereadores, quem representa, Diário, Diário da Câmara, prefeitos, contas, contratos, obras, TCE, transparência, emendas, indicadores, estatísticas, busca, newsletter, sobre, ações da Prefeitura, secretarias, estrutura administrativa, canais da cidade |
+| `content/` | Páginas Markdown: normas, sessões, proposições, votações, vereadores, quem representa, Diário, Diário da Câmara, prefeitos, contas, contratos, obras, TCE, transparência, emendas, indicadores, estatísticas, busca, newsletter, sobre, ações da Prefeitura, secretarias, estrutura administrativa, canais da cidade e cards (`/cards/`) |
 | `layouts/` | Templates Hugo (base, header, subnav, footer, parciais de cartão, páginas; `partials/jsonld.html` gera o JSON-LD schema.org de Site, Lei e Vereador) |
-| `static/` | CSS (`css/estilo.css`, `css/polimento.css`, `css/secoes.css`, `css/newsletter.css`, `css/navegacao.css` — mapa do site, cartões de secretarias e canais, resumo do TCE), marca (`brand/`), fotos dos vereadores, `data/tributos/`, `data/quem-representa-*.json`, `_redirects` |
+| `static/` | CSS (`css/estilo.css`, `css/polimento.css`, `css/secoes.css`, `css/newsletter.css`, `css/navegacao.css` — mapa do site, cartões de secretarias e canais, resumo do TCE; `css/cards.css` — página `/cards/`), JS (`js/cards.js` — gerador de cards no navegador), marca (`brand/`), fotos dos vereadores, `data/tributos/`, `data/quem-representa-*.json`, `_redirects` |
 | `functions/api/` | Pages Functions (API JSON sobre o D1 e proxy da Plataforma Municipal) |
-| `data/` | Dados editoriais/estáticos usados nos templates: `mapa_acoes.json` (31 ações da Prefeitura), `camara_estrutura.json` (mesa e comissões), `diario_camara.json`, `diario_norma.json`, `tce_precedentes.json`, `transparencia.json`, `secretarias.json` (27 titulares: contato, horário, endereço e o que a pasta faz), `canais.json` (rádios, TVs, blogs e canais oficiais), `vereadores.json`, `vereadores_resumo.json` e `vereadores_orgaos.json` (derivados dos vereadores: legislatura, situação de mandato, mesa, comissões e votos em projetos do Executivo, para `/vereadores/`) |
+| `data/` | Dados editoriais/estáticos usados nos templates: `mapa_acoes.json` (31 ações da Prefeitura), `camara_estrutura.json` (mesa e comissões), `diario_camara.json`, `diario_norma.json`, `tce_precedentes.json`, `transparencia.json`, `secretarias.json` (27 titulares: contato, horário, endereço e o que a pasta faz), `canais.json` (rádios, TVs, blogs e canais oficiais), `vereadores.json`, `vereadores_resumo.json` e `vereadores_orgaos.json` (derivados dos vereadores: legislatura, situação de mandato, mesa, comissões e votos em projetos do Executivo, para `/vereadores/`), e `cards/*.json` (um JSON por card de compartilhamento, ver [CARDS.md](CARDS.md)) |
 | `scripts/` | Geradores Python que produzem `content/` e `data/` a partir do D1 / PocketBase |
 | `migrations/` | SQL das tabelas do D1 (`0001_diario.sql`, `0002_diario_camara.sql`, `0003_quem_representa_ma.sql`; `0002_relato_problemas.sql` é só histórico) |
 | `tests/` | Teste da função da newsletter (`newsletter.test.cjs`) |
@@ -58,6 +58,7 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 | `quem_representa_para_d1.py` | Gera o SQL de carga das 4 tabelas de Quem representa a partir de `results/quem-representa-dados.json` (`results/quem-representa-d1-statements.json`) |
 | `diario_para_d1.py`, `vincular_atos_normas.py` | Levam edições/atos do Diário (PocketBase) ao D1 e ligam atos a normas (`diario_ato_norma`) |
 | `gerar_paginas_diario.py`, `agrupar_diario.py`, `diario_comum.py` | Páginas do Diário agrupadas por tipo de ato |
+| `gerar_cards.py` | Gera os cards 9:16 e 16:9 de um JSON de `data/cards/` ou de uma pasta inteira; o mesmo desenho existe na página `/cards/` (regras em [CARDS.md](CARDS.md)) |
 | `build.sh` | Exporta o D1, liga os atos às normas, gera as páginas e roda o Hugo num passo só |
 
 Os PDFs continuam no Cloudflare R2 (`pub-3eda2201bb394590866d3cf4542e982c.r2.dev/documentos` e `/relatorios`); o D1 guarda só metadados e links.
@@ -106,6 +107,16 @@ Tema claro em papel e verde pinheiro: fundo `#F7F4EC`, superfícies `#FFFFFF`, b
 - Filtro e estatística na mesma página, sem obrigar a abrir página atrás de página (tipo → ano → estatística).
 - Páginas de dados do TCE e de cruzamentos (TRE, IBGE, CNES etc.): resumo em cartões no topo com números e links para as seções, cada bloco com o que é, período e fonte, e tabela com rolagem no celular; nunca jogar a tabela crua sem explicação.
 
+
+## Página pública da sessão (03/01/2027)
+
+A página de cada sessão (`content/sessoes/*.md`, gerada por `gerar_sessoes` em `scripts/gerar_paginas_d1.py`, layout `layouts/sessoes/single.html`, CSS `static/css/sessoes.css`) traz tudo em linguagem de cidadão: resumo, mesa diretora, presentes e ausentes, cada matéria da Ordem do Dia com tipo, autoria, ementa, fase, votação nominal agrupada (a favor, contra, abstenção), resultado, situação, o que passou a valer e próximo passo, indicações e pedidos, o que foi falado e fontes (vídeo oficial, transcrição, relatório da sessão e acervo). Não existe página privada por sessão: o detalhamento fica todo na página pública.
+
+- Ausentes: o banco de comparação é quem teve presença em sessões a até 45 dias da data da sessão; quando dá mais de 8 nomes (sessões antigas/isoladas), a lista de ausentes é omitida.
+- `data/sessoes_falado.json`: resumos editoriais em linguagem simples do que foi falado nas sessões com transcrição (81ª, 82ª e 83ª de 2026), chaveados pelo slug da sessão; a transcrição inteira continua no D1.
+- `data/sessoes_normas.json`: ligação manual proposição → norma (`PRE-002/2026` → `res-007-2026`), usada quando o D1 ainda não tem o vínculo por `dispositivos.proposicao_id`.
+- Página sem votação registrada mostra o que houver de mesa, presença, pauta e indicações; sem transcrição, a seção "O que foi falado" diz que a sessão ainda não tem transcrição no acervo.
+
 ## Onde cada dado vive
 
 - Normas, dispositivos, proposições, sessões, presenças, votações, vereadores, Diário, contratos, emendas e Diário da Câmara: **D1 `pinheiro-dados`** (fontes originais citadas em cada página).
@@ -114,4 +125,5 @@ Tema claro em papel e verde pinheiro: fundo `#F7F4EC`, superfícies `#FFFFFF`, b
 - Ações e anúncios da Prefeitura: `data/mapa_acoes.json`.
 - Estrutura da Câmara, precedentes do TCE e índice do Portal da Transparência: `data/*.json`.
 - Tributos municipais (ISS e alvará): `static/data/tributos/*.json`.
+- Cards para redes: `data/cards/*.json`, `scripts/gerar_cards.py`, `content/cards/_index.md` + `layouts/cards/list.html`, `static/js/cards.js` e `static/css/cards.css`; o desenho é feito no navegador na página `/cards/` e pelo script, com as regras em [CARDS.md](CARDS.md).
 - Regras do site (marca, aviso de não oficial): templates e `static/brand/`.

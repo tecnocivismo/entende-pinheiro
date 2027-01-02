@@ -1,10 +1,11 @@
 {{ define "main" }}
 {{- $np := .Params.n_presentes | default 0 | int -}}
+{{- $na := .Params.n_ausentes | default 0 | int -}}
 {{- $npa := .Params.n_pauta | default 0 | int -}}
 {{- $nv := .Params.n_votacoes | default 0 | int -}}
-<article class="wrap page">
+<article class="wrap page sessao-page">
   <header class="sess-hero">
-    <p class="eyebrow">Câmara Municipal · Sessão {{ with .Params.tipo }}{{ . }}{{ end }}</p>
+    <p class="eyebrow">Câmara Municipal · Sessão {{ with .Params.tipo }}{{ . }}{{ end }}{{ with .Params.numero }} {{ . }}{{ end }}{{ with .Params.data_fmt }} · {{ . }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     <div class="pmeta">
       {{- with .Params.data_fmt }}<span>{{ . }}</span>{{ end }}
@@ -14,14 +15,17 @@
     </div>
     <div class="stats-strip" style="margin-bottom:0">
       <div class="stat"><span class="n">{{ $np }}</span><span class="l">{{ if eq $np 1 }}presente{{ else }}presentes{{ end }}</span></div>
+      {{- if gt $na 0 }}
+      <div class="stat"><span class="n">{{ $na }}</span><span class="l">{{ if eq $na 1 }}ausente{{ else }}ausentes{{ end }}</span></div>
+      {{- end }}
       <div class="stat"><span class="n">{{ $npa }}</span><span class="l">{{ if eq $npa 1 }}matéria na pauta{{ else }}matérias na pauta{{ end }}</span></div>
       <div class="stat"><span class="n">{{ $nv }}</span><span class="l">{{ if eq $nv 1 }}votação{{ else }}votações{{ end }}</span></div>
     </div>
-    <div class="pmeta" style="margin-top:12px;margin-bottom:0">
+    <div class="pmeta sess-share" style="margin-top:12px;margin-bottom:0">
       <a class="btn ghost" href="https://wa.me/?text={{ urlquery (printf "%s — %s" .Title .Permalink) }}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
     </div>
   </header>
-  <div class="prose">{{ .Content }}</div>
+  <div class="sess-corpo">{{ .Content }}</div>
   <p class="ed-voltar"><a href="/sessoes/">← Todas as sessões</a> · <a href="/vereadores/">Vereadores</a> · <a href="/proposicoes/">Proposições</a></p>
 </article>
 {{ end }}
