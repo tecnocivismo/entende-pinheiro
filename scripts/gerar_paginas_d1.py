@@ -62,6 +62,7 @@ TIPO_LABEL = {
 
 SITUACAO_LABEL = {
     "vigente": "Em vigor",
+    "revogada": "Revogada",
     "projeto_em_tramitacao": "Projeto em tramitação",
     "prazo_expirado": "Prazo expirado",
     "apresentada": "Apresentada",
@@ -237,6 +238,8 @@ def render_norma(n, disp_by_norma, partes_by_disp, rels_por_norma, alts_por_norm
             alvo = r["destino_norma"]
             if alvo:
                 alvo_txt = f'<a href="/normas/{esc(alvo["slug"])}/">{esc(alvo["rotulo"])}</a>'
+            elif r.get("destino_url"):
+                alvo_txt = f'<a href="{esc(r["destino_url"])}" target="_blank" rel="noopener">{esc(r.get("destino_titulo") or r["destino"])}</a>'
             else:
                 alvo_txt = esc(r["destino"])
             txt = f'<li><strong>{esc(r["tipo_label"])}</strong> {alvo_txt}'
@@ -311,6 +314,44 @@ def render_norma(n, disp_by_norma, partes_by_disp, rels_por_norma, alts_por_norm
     return "\n".join(fm) + "\n" + "\n".join(body) + "\n"
 
 
+def indice_contexto(itens):
+    idx = {}
+    for c in itens or []:
+        num = clean_ws(c.get('numero'))
+        if '/' in num:
+            idx[(s(c.get('tipo')), num)] = c
+    return idx
+
+
+def contexto_de(destino, idx, contextos):
+    d = s(destino)
+    if d.upper().startswith('EXTERNA:'):
+        d = d[len('EXTERNA:'):].strip()
+    low = d.lower()
+    for c in contextos:
+        cid = s(c.get('id'))
+        if cid == 'CF' and 'constitui' in low and '1988' in low:
+            return c
+        if cid == 'CE_MA' and 'constitui' in low and ('maranh' in low or 'estado' in low):
+            return c
+    m = re.search(r'(\d[\d\.]*\d|\d)\s*/\s*(\d{4})', d)
+    if not m:
+        return None
+    num = m.group(1) + '/' + m.group(2)
+    if 'emenda constitucional' in low:
+        tipo = 'emenda_constitucional'
+    elif 'lei complementar' in low:
+        tipo = 'lei_complementar'
+    elif 'decreto-lei' in low:
+        tipo = 'decreto_lei'
+    elif 'decreto' in low:
+        tipo = 'decreto'
+    elif 'lei' in low:
+        tipo = 'lei'
+    else:
+        return None
+    return idx.get((tipo, num))
+
 def gerar_normas(normas_data, out_root, pdf_base):
     normas = normas_data.get("normas", [])
     disps = sorted(normas_data.get("dispositivos", []), key=lambda d: (d.get("ordem") or 0, d.get("id") or 0))
@@ -329,6 +370,8 @@ def gerar_normas(normas_data, out_root, pdf_base):
             "slug": n["id"].lower(),
             "rotulo": f'{TIPO_LABEL.get(s(n.get("tipo")), s(n.get("tipo")))} {s(n.get("numero"))}'.strip(),
         }
+    contextos = normas_data.get('norma_contexto', []) or []
+    idx_contexto = indice_contexto(contextos)
     rels_por_norma = defaultdict(list)
     for r in normas_data.get("relacoes", []):
         origem, destino = r.get("origem"), r.get("destino")
@@ -348,6 +391,13 @@ def gerar_normas(normas_data, out_root, pdf_base):
                 "destino_norma": alvo,
                 "observacao": clean_ws(r.get("observacao")),
             })
+    for _nid, _itens in rels_por_norma.items():
+        for _it in _itens:
+            if not _it.get('destino_norma'):
+                _ctx = contexto_de(_it.get('destino'), idx_contexto, contextos)
+                if _ctx:
+                    _it['destino_url'] = s(_ctx.get('url_oficial'))
+                    _it['destino_titulo'] = s(_ctx.get('titulo'))
     alts_por_norma = defaultdict(list)
     for a in normas_data.get("alteracoes", []):
         alts_por_norma[a.get("norma_id")].append(a)

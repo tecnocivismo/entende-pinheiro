@@ -127,3 +127,9 @@ A página de cada sessão (`content/sessoes/*.md`, gerada por `gerar_sessoes` em
 - Tributos municipais (ISS e alvará): `static/data/tributos/*.json`.
 - Cards para redes: `data/cards/*.json`, `scripts/gerar_cards.py`, `content/cards/_index.md` + `layouts/cards/list.html`, `static/js/cards.js` e `static/css/cards.css`; o desenho é feito no navegador na página `/cards/` e pelo script, com as regras em [CARDS.md](CARDS.md).
 - Regras do site (marca, aviso de não oficial): templates e `static/brand/`.
+
+## Normas de contexto e relacoes externas (02/01/2027)
+
+- `norma_contexto` (63 linhas federais/estaduais, com `url_oficial`) entra no export (`scripts/exportar_d1.py`, dentro de `normas.json`).
+- `gerar_paginas_d1.py` resolve cada `relacoes.destino` no formato `EXTERNA:...` contra `norma_contexto` (por tipo + numero/ano; Constituicao Federal e Constituicao Estadual pelo nome) e publica o link do texto oficial; sem correspondencia, mostra o texto como veio.
+- `situacao` de norma: valores usados `vigente`, `revogada`, `prazo_expirado`, `a_verificar` (rotulos em `SITUACAO_LABEL`).

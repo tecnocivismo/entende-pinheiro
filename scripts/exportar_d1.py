@@ -30,7 +30,7 @@ CONTA = os.environ.get("CF_ACCOUNT_ID", "c9037a1856b544308ee460aa7e9a7427")
 D1 = os.environ.get("CF_D1_ID", "d1e35748-2524-447e-9c0d-090209d44f7d")
 BASE_PUBLICA = "https://pub-3eda2201bb394590866d3cf4542e982c.r2.dev/dados"
 
-TABELAS_NORMAS = ["normas", "dispositivos", "dispositivo_partes", "relacoes", "alteracoes", "fontes", "glossario"]
+TABELAS_NORMAS = ["normas", "dispositivos", "dispositivo_partes", "relacoes", "alteracoes", "fontes", "glossario", "norma_contexto"]
 TABELAS_CAMARA = [
     "sessao", "presenca", "cargo_mesa", "pauta_ocorrencia", "votacao", "voto", "materia",
     "materia_proposicao", "materia_destinatario", "destinatario", "vereador", "vereador_autor",
