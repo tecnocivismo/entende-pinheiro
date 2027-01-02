@@ -24,7 +24,7 @@ foto_fonte_url: "https://www1.folha.uol.com.br/poder/eleicoes/candidatos/2024/ma
 <p class="small">Oito candidatos disputaram; o segundo colocado teve 14.952 votos (30,67%). Compareceram 79,5% dos 62.994 eleitores aptos. Fonte: TSE, resultado de 2024 (via <a href="https://nopolitica.com.br/eleicoes/2024/pinheiro-ma">nopolitica.com.br</a> e <a href="https://g1.globo.com/ma/maranhao/eleicoes/2024/resultado-das-apuracoes/pinheiro.ghtml">G1</a>).</p>
 
 <h2 class="blk">Contas julgadas</h2>
-<p>Até 18/11/2026, último dia do Diário Oficial no acervo do D1, a Câmara Municipal não tinha julgado contas de governo deste mandato.</p>
+<p>Até 18/11/2026, último dia do Diário Oficial no acervo do site, a Câmara Municipal não tinha julgado contas de governo deste mandato.</p>
 
 <h2 class="blk">Secretários e estrutura</h2>
 <p class="small">Estrutura do Governo Municipal publicada no <a href="/diario/ed-executivo-0088/">Diário Oficial nº 0088</a>, de 19/06/2026 (PDF oficial, p. 38):</p>
@@ -58,7 +58,7 @@ foto_fonte_url: "https://www1.folha.uol.com.br/poder/eleicoes/candidatos/2024/ma
 <p class="small">Depois dessa publicação, o <a href="/diario/ed-executivo-0131/">Diário Oficial nº 0131</a>, de 15/09/2026, registra a posse de José Magno Ramalho Froz como Secretário Municipal de Segurança e Transportes, em 01/09/2026. O <a href="/diario/ed-executivo-0149/">Diário Oficial nº 0149</a>, de 20/10/2026, registra a posse de Lindoarte de Sousa Ferreira como Secretário Adjunto de Cultura, em 01/10/2026.</p>
 
 <h2 class="blk">Leis sancionadas</h2>
-<p class="small">Relação das leis do mandato que estão no acervo do D1: 20 no total (7 de 2025 e 13 de 2026). O acervo não está completo: não aparecem as leis 2.950 a 2.958, 2.997 a 3.000 e 3.002 a 3.014.</p>
+<p class="small">Relação das leis do mandato que estão no acervo do site: 20 no total (7 de 2025 e 13 de 2026). O acervo não está completo: não aparecem as leis 2.950 a 2.958, 2.997 a 3.000 e 3.002 a 3.014.</p>
 <div class="plist" style="--cols:160px minmax(0,1fr)">
 <div class="plist-head"><span>Lei</span><span>Assunto</span></div>
 <div class="plist-row"><div><strong>2.959/2025</strong> <span class="small">21/07/2025</span></div><div>Lei de Diretrizes Orçamentárias (LDO) de 2026.</div></div>
@@ -68,7 +68,7 @@ foto_fonte_url: "https://www1.folha.uol.com.br/poder/eleicoes/candidatos/2024/ma
 <div class="plist-row"><div><strong>2.984/2025</strong> <span class="small">23/12/2025</span></div><div>Institui o Programa Municipal de Educação no Trânsito.</div></div>
 <div class="plist-row"><div><strong>2.985/2025</strong> <span class="small">23/12/2025</span></div><div>Institui a Lei Elis Maria Gomes Aires, com a campanha “Junho Laranja” de diagnóstico precoce e tratamento da leucemia e anemia.</div></div>
 <div class="plist-row"><div><strong>2.986/2025</strong> <span class="small">23/12/2025</span></div><div>Institui a Política Municipal de Enfrentamento à Violência contra a Pessoa Idosa.</div></div>
-<div class="plist-row"><div><strong>2.987/2026</strong> <span class="small">26/02/2026</span></div><div>Reajuste do vencimento-base dos profissionais do magistério, adequado ao piso salarial nacional de 2026.</div></div>
+<div class="plist-row"><div><strong>2.989/2026</strong> <span class="small">26/02/2026</span></div><div>Reajuste do vencimento-base dos profissionais do magistério, adequado ao piso salarial nacional de 2026.</div></div>
 <div class="plist-row"><div><strong>2.988/2026</strong> <span class="small">05/03/2026</span></div><div>Altera a Lei 2.982/2025, que autoriza operação de crédito, para adequação às normas do Tesouro Nacional.</div></div>
 <div class="plist-row"><div><strong>2.989/2026</strong> <span class="small">27/04/2026</span></div><div>Autoriza o Executivo a contratar operação de crédito com a Caixa Econômica Federal, com ou sem garantia da União.</div></div>
 <div class="plist-row"><div><strong>2.990/2026</strong> <span class="small">27/05/2026</span></div><div>Institui o Programa de Incentivo à Permanência na EJA — “Bolsa EJA”.</div></div>
@@ -84,7 +84,7 @@ foto_fonte_url: "https://www1.folha.uol.com.br/poder/eleicoes/candidatos/2024/ma
 </div>
 
 <h2 class="blk">Decretos</h2>
-<p class="small">Decretos do Executivo no acervo do D1: 18, todos de 2026 (001 a 018). Os decretos de 2025 não estão no acervo.</p>
+<p class="small">Decretos do Executivo no acervo do site: 18, todos de 2026 (001 a 018). Os decretos de 2025 não estão no acervo.</p>
 <div class="plist" style="--cols:120px minmax(0,1fr)">
 <div class="plist-head"><span>Decreto</span><span>Assunto</span></div>
 <div class="plist-row"><div><strong>001/2026</strong></div><div>Calendário de feriados e pontos facultativos da administração municipal em 2026.</div></div>
@@ -98,9 +98,9 @@ foto_fonte_url: "https://www1.folha.uol.com.br/poder/eleicoes/candidatos/2024/ma
 <div class="plist-row"><div><strong>009/2026</strong></div><div>Altera o art. 6º, § 3º do Decreto 026/2024, que regulamenta a consignação em folha do servidor público.</div></div>
 <div class="plist-row"><div><strong>010/2026</strong></div><div>Convoca a 10ª Conferência Municipal de Saúde, realizada em 30/06/2026.</div></div>
 <div class="plist-row"><div><strong>011/2026</strong></div><div>Institui a Agenda Transversal da Criança e do Adolescente no PPA 2026–2029.</div></div>
-<div class="plist-row"><div><strong>012/2026</strong></div><div>Institui o Programa Municipal de Dignidade Menstrual.</div></div>
+<div class="plist-row"><div><strong>012/2026</strong></div><div>Institui o Programa Municipal de Dignidade Mensual.</div></div>
 <div class="plist-row"><div><strong>013/2026</strong></div><div>Institui o Programa de Vacinação nas Escolas da educação infantil e do ensino fundamental.</div></div>
-<div class="plist-row"><div><strong>014/2026</strong></div><div>Institui o Livro Eletrônico da Dívida Ativa e regulamenta inscrição, cobrança, parcelamento e extinção de créditos públicos.</div></div>
+<div class="plist-row"><div><strong>014/2026</strong></div><div>Institui o Livro Eletrônico da Dívida Ativa e regulamenta inscrição, cobrança, parcelamento e exinção de créditos públicos.</div></div>
 <div class="plist-row"><div><strong>015/2026</strong></div><div>Regulamenta o fluxo de processos administrativos de compras e pagamentos no Município.</div></div>
 <div class="plist-row"><div><strong>016/2026</strong></div><div>Decreta luto oficial de 3 dias pelo falecimento do vereador Elizeu Rodrigues Furtado.</div></div>
 <div class="plist-row"><div><strong>017/2026</strong></div><div>Regulamenta a Lei 2.992/2026 (Política Municipal de Alfabetização) e o Comitê Municipal de Alfabetização.</div></div>
@@ -113,6 +113,6 @@ foto_fonte_url: "https://www1.folha.uol.com.br/poder/eleicoes/candidatos/2024/ma
 <h2 class="blk">Fontes</h2>
 <ul class="small">
 <li>Resultado eleitoral de 2024: TSE, via nopolitica.com.br e G1 (links acima).</li>
-<li>Leis, decretos, atos e anúncios: acervo do D1 pinheiro-dados (Diário Oficial do Executivo, edições 0001 a 0163 de 2026; normas; mapa_acoes), consultado em 01/01/2027.</li>
+<li>Leis, decretos, atos e anúncios: Diário Oficial do Executivo (edições 0001 a 0163 de 2026), normas e ações da Prefeitura no acervo do site, consultado em 01/01/2027.</li>
 <li>Estrutura do governo: Diário Oficial nº 0088, de 19/06/2026, p. 38 (PDF oficial); posses posteriores nos Diários nº 0131 e nº 0149.</li>
 </ul>
