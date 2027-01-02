@@ -33,7 +33,7 @@ foto_fonte_url: "https://www.cnnbrasil.com.br/eleicoes/2026/candidatos/ma/deputa
 </div>
 
 <h2 class="blk">Leis sancionadas no acervo</h2>
-<p class="small">O cadastro de normas do D1 tem 16 leis do perÃ­odo (nÃ£o Ã© a lista completa das leis do mandato).</p>
+<p class="small">O cadastro de normas do acervo tem 16 leis do perÃ­odo (nÃ£o Ã© a lista completa das leis do mandato).</p>
 <div class="plist" style="--cols:160px minmax(0,1fr)">
 <div class="plist-head"><span>Lei</span><span>Assunto</span></div>
 <div class="plist-row"><div><strong>2.821/2021</strong> <span class="small">20/07/2021</span></div><div>Lei de Diretrizes OrÃ§amentÃ¡rias (LDO) de 2022.</div></div>
@@ -55,11 +55,6 @@ foto_fonte_url: "https://www.cnnbrasil.com.br/eleicoes/2026/candidatos/ma/deputa
 </div>
 
 <h2 class="blk">O que o acervo nÃ£o tem</h2>
-<p class="small">O DiÃ¡rio Oficial do Executivo no D1 comeÃ§a em 2026; por isso nÃ£o hÃ¡, para 2017â€“2024, decretos, lista de secretÃ¡rios nem anÃºncios de obras ligados ao mandato. O mapa de aÃ§Ãµes tambÃ©m sÃ³ registra 2025â€“2026.</p>
-
-<h2 class="blk">Fontes</h2>
-<ul class="small">
-<li>Resultados eleitorais de 2016 e 2020 e posse em 2021: TSE, via hubpolitico.com.br e G1 (links acima).</li>
-<li>Contas de 2020: Decreto Legislativo nÂº 071/2026 e DiÃ¡rio Oficial nÂº 0062 (links acima); cadastro de normas do D1 pinheiro-dados.</li>
-<li>Leis: cadastro de normas do D1 pinheiro-dados, consultado em 01/01/2027.</li>
-</ul>
+<p class="small">O Diazario Oficial do Executivo do acervo comeÃ§a em 2026; por isso nÃ£o hÃ¡, para 2017â€2024, decretos, lista de secretÃ¡É¥½Ì¹•´…»é¹¥½Ì‘”½‰É…Ì±¥…‘½Ì…¼µ…¹‘…Ñ¼¸<µ…Á„‘”‡ŸÕ•ÌÑ…µ‹¥´ÏÌÉ•¥ÍÑÉ„€ÈÀÈ×ŠLÈÀÈØ¸ğ½Àø((ñ È±…ÍÌô‰‰±¬ˆù½¹Ñ•Ìğ½ Èø(ñÕ°±…ÍÌô‰Íµ…±°ˆø(ñ±¤ùI•ÍÕ±Ñ…‘½Ì•±•¥Ñ½É…¥Ì‘”€ÈÀÄØ”€ÈÀÈÀ”Á½ÍÍ”•´€ÈÀÈÄèQM°Ù¥„¡Õ‰Á½±¥Ñ¥¼¹½´¹‰È”Ä€¡±¥¹­Ì…¥µ„¤¸ğ½±¤ø(ñ±¤ù½¹Ñ…Ì‘”€ÈÀÈÀè•É•Ñ¼1•¥Í±…Ñ¥Ù¼»
+è€ÀÜÄ¼ÈÀÈØ”§…É¥¼=™¥¥…°»
+è€ÀÀØÈ€¡±¥¹­Ì…¥µ„¤ì…‘…ÍÑÉ¼‘”¹½Éµ…Ì‘¼…•ÉÙ¼‘¼Í¥Ñ”¸ğ½±¤ø(ñ±¤ù1•¥Ìè…‘…ÍÑÉ¼‘”¹½Éµ…Ì‘¼…•ÉÙ¼‘¼Í¥Ñ”°½¹ÍÕ±Ñ…‘¼•´€ÀÄ¼ÀÄ¼ÈÀÈÜ¸ğ½±¤ø(ğ½Õ°ø

@@ -9,4 +9,4 @@ Cada cartão é uma votação: a data e a sessão, a matéria votada, o resultad
 
 **Quem não aparece.** A Câmara registra o voto de quem votou. Quem não aparece no cartão não teve voto registrado naquela matéria: o sistema da Câmara não separa quem faltou à sessão de quem estava presente e não votou. Por isso a soma dos votos pode ser menor que o número de presentes.
 
-**De onde vêm os dados.** Tudo é lido na hora do banco `pinheiro-dados`, no Cloudflare D1, pelas APIs públicas do site (`/api/votacoes` e `/api/votacoes/opcoes`). O site é independente e não é órgão oficial: em caso de dúvida, vale a ata e a publicação oficial da Câmara.
+**De onde vêm os dados.** Tudo é lido na hora do acervo do site, o mesmo das páginas de sessões e de vereadores. O site é independente e não é órgão oficial: em caso de dúvida, vale a ata e a publicação oficial da Câmara.

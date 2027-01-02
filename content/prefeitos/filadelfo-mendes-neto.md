@@ -32,11 +32,11 @@ foto_fonte_url: "https://g1.globo.com/ma/maranhao/eleicoes/2012/noticia/2012/10/
 <p class="small">As contas de governo de 2005 foram julgadas regulares com ressalva pelo TCE-MA em sessão de 26/06/2013 (<a href="https://www.tcema.tc.br/ex-prefeitos-tem-contas-julgadas-irregulares-e-sao-condenados-a-restituir-os-cofres-publicos">notícia do TCE-MA</a>).</p>
 
 <h2 class="blk">O que o acervo não tem</h2>
-<p class="small">O cadastro de normas do D1 não tem leis de 2013–2016, e o Diário Oficial do Executivo no D1 começa em 2026; por isso não há, para esse mandato, leis, decretos, lista de secretários nem anúncios de obras ligados ao período.</p>
+<p class="small">O cadastro de normas do acervo não tem leis de 2013–2016, e o Diário Oficial do Executivo do acervo começa em 2026; por isso não há, para esse mandato, leis, decretos, lista de secretários nem anúncios de obras ligados ao período.</p>
 
 <h2 class="blk">Fontes</h2>
 <ul class="small">
 <li>Resultado eleitoral de 2012: TSE, via G1 (link acima).</li>
-<li>Contas de 2016: Decreto Legislativo nº 075/2026 e Diário Oficial nº 0085 (links acima); cadastro de normas do D1 pinheiro-dados.</li>
+<li>Contas de 2016: Decreto Legislativo nº 075/2026 e Diário Oficial nº 0085 (links acima); cadastro de normas do acervo do site.</li>
 <li>Contas de 2005: notícia do TCE-MA de 27/06/2013 (link acima).</li>
 </ul>
