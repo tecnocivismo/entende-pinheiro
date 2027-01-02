@@ -1,4 +1,6 @@
 const RESEND_CONTACTS = "https://api.resend.com/contacts";
+const RESEND_EVENTS = "https://api.resend.com/events/send";
+const WELCOME_EVENT = "newsletter.inscrito";
 const DEFAULT_SEGMENT_ID = "747b5883-0023-471e-83c1-ddd20d4a4a3d";
 const MAX_BODY = 4096;
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
@@ -12,6 +14,25 @@ function json(data, status = 200) {
       "x-content-type-options": "nosniff",
     },
   });
+}
+
+// Dispara o e-mail de boas-vindas (automação no Resend). É cortesia:
+// se falhar, a inscrição continua valendo.
+async function notifyWelcome(key, email) {
+  try {
+    const opts = {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${key}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ event: WELCOME_EVENT, email }),
+    };
+    if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) {
+      opts.signal = AbortSignal.timeout(10000);
+    }
+    await fetch(RESEND_EVENTS, opts);
+  } catch (_) {}
 }
 
 export async function onRequest(context) {
@@ -99,7 +120,10 @@ export async function onRequest(context) {
     );
   }
 
-  if (res.ok) return json({ ok: true });
+  if (res.ok) {
+    await notifyWelcome(key, email);
+    return json({ ok: true });
+  }
 
   let detail = "";
   try {
