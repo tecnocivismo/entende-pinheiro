@@ -1,0 +1,167 @@
+name: patch contexto links
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: contains(github.event.head_commit.message, 'patch contexto')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: |
+          python3 - <<'PYEOF'
+          import io, re, sys, pathlib
+
+          RAIZ = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+
+          def ler(rel):
+              return (RAIZ / rel).read_text(encoding="utf-8")
+
+          def gravar(rel, txt):
+              (RAIZ / rel).write_text(txt, encoding="utf-8")
+
+          p = "scripts/exportar_d1.py"
+          t = ler(p)
+          if '"norma_contexto"' not in t:
+              alvo = 'TABELAS_NORMAS = ["normas", "dispositivos", "dispositivo_partes", "relacoes", "alteracoes", "fontes", "glossario"]'
+              if alvo not in t:
+                  raise SystemExit("exportar_d1.py: linha TABELAS_NORMAS nao encontrada")
+              t = t.replace(alvo, 'TABELAS_NORMAS = ["normas", "dispositivos", "dispositivo_partes", "relacoes", "alteracoes", "fontes", "glossario", "norma_contexto"]')
+              gravar(p, t)
+              print("exportar_d1.py ok")
+
+          p = "scripts/gerar_paginas_d1.py"
+          t = ler(p)
+
+          if '"revogada": "Revogada"' not in t:
+              alvo = '    "vigente": "Em vigor",\n'
+              if alvo not in t:
+                  raise SystemExit("SITUACAO_LABEL nao encontrado")
+              t = t.replace(alvo, alvo + '    "revogada": "Revogada",\n', 1)
+
+          helper = '''
+
+          def indice_contexto(itens):
+              idx = {}
+              for c in itens or []:
+                  num = clean_ws(c.get("numero"))
+                  if "/" in num:
+                      idx[(s(c.get("tipo")), num)] = c
+              return idx
+
+          def contexto_de(destino, idx, contextos):
+              d = s(destino)
+              if d.upper().startswith("EXTERNA:"):
+                  d = d[len("EXTERNA:"):].strip()
+              low = d.lower()
+              for c in contextos:
+                  cid = s(c.get("id"))
+                  if cid == "CF" and "constitui" in low and "1988" in low:
+                      return c
+                  if cid == "CE_MA" and "constitui" in low and ("maranh" in low or "estado" in low):
+                      return c
+              m = re.search(r"(\\d[\\d\\.]*\\d|\\d)\\s*/\\s*(\\d{4})", d)
+              if not m:
+                  return None
+              num = f"{m.group(1)}/{m.group(2)}"
+              if "emenda constitucional" in low:
+                  tipo = "emenda_constitucional"
+              elif "lei complementar" in low:
+                  tipo = "lei_complementar"
+              elif "decreto-lei" in low:
+                  tipo = "decreto_lei"
+              elif "decreto" in low:
+                  tipo = "decreto"
+              elif "lei" in low:
+                  tipo = "lei"
+              else:
+                  return None
+              return idx.get((tipo, num))
+          '''
+
+          if "def contexto_de(" not in t:
+              marca = "def gerar_normas(normas_data, out_root, pdf_base):"
+              if marca not in t:
+                  raise SystemExit("gerar_normas nao encontrado")
+              t = t.replace(marca, helper.strip("\n") + "\n\n\n" + marca, 1)
+
+          if 'contextos = normas_data.get("norma_contexto", [])' not in t:
+              alvo = "    rels_por_norma = defaultdict(list)\n"
+              if alvo not in t:
+                  raise SystemExit("rels_por_norma nao encontrado")
+              t = t.replace(alvo, '    contextos = normas_data.get("norma_contexto", []) or []\n    idx_contexto = indice_contexto(contextos)\n' + alvo, 1)
+
+          if '"destino_url"' not in t:
+              alvo = '''            rels_por_norma[origem].append({
+                          "tipo_label": RELACAO_LABEL.get(r.get("tipo"), s(r.get("tipo"))),
+                          "destino": destino or "",
+                          "destino_norma": alvo,
+                          "observacao": clean_ws(r.get("observacao")),
+                      })'''
+              novo = '''            ctx = None if alvo else contexto_de(destino, idx_contexto, contextos)
+                          rels_por_norma[origem].append({
+                              "tipo_label": RELACAO_LABEL.get(r.get("tipo"), s(r.get("tipo"))),
+                              "destino": destino or "",
+                              "destino_norma": alvo,
+                              "destino_url": s(ctx.get("url_oficial")) if ctx else "",
+                              "destino_titulo": s(ctx.get("titulo")) if ctx else "",
+                              "observacao": clean_ws(r.get("observacao")),
+                          })'''
+              if alvo not in t:
+                  raise SystemExit("bloco rels_por_norma[origem] nao encontrado")
+              t = t.replace(alvo, novo, 1)
+
+          if 'destino_url' in t and 'r.get("destino_url")' not in t:
+              alvo = '''            if alvo:
+                          alvo_txt = f'<a href="/normas/{esc(alvo["slug"])}/">{esc(alvo["rotulo"])}</a>'
+                      else:
+                          alvo_txt = esc(r["destino"])'''
+              novo = '''            if alvo:
+                          alvo_txt = f'<a href="/normas/{esc(alvo["slug"])}/">{esc(alvo["rotulo"])}</a>'
+                      elif r.get("destino_url"):
+                          alvo_txt = f'<a href="{esc(r["destino_url"])}" target="_blank" rel="noopener">{esc(r.get("destino_titulo") or r["destino"])}</a>'
+                      else:
+                          alvo_txt = esc(r["destino"])'''
+              if alvo not in t:
+                  raise SystemExit("bloco alvo_txt nao encontrado")
+              t = t.replace(alvo, novo, 1)
+
+          gravar(p, t)
+          print("gerar_paginas_d1.py ok")
+
+          raiz = pathlib.Path(sys.argv[1])
+          pend = raiz / "docs/PENDENCIAS.md"
+          arq = raiz / "docs/ARQUITETURA.md"
+          bloco_p = """
+
+          ## Diario Oficial completo e normas de contexto (02/01/2027, tarde)
+
+          - **Edital 04/2026 (Fomento a Multilinguagens, DO 0098) e Ata 036/2026 (DO 0101)** gravados por inteiro no D1 (`diario_ato` 435: 131.686 caracteres; `diario_ato` 454: 159.293 caracteres), continuando do ponto em que a extracao anterior parou (item 24.4 do edital; item 14.11 da ata). Observacoes de extracao do edital 04/2026: o PDF publicado nao traz o ANEXO IX (listado no item 28); o ANEXO X (Termo de Execucao Cultural) aparece sem o rotulo; a declaracao de PCD esta rotulada "ANEXO V", repetindo o ANEXO V etnico-racial (pelo item 28 e o ANEXO VI); o ANEXO IV termina no item "2.9." isolado; a assinatura diz 14/07/2026, embora a publicacao seja de 10/07/2026. Entre as paginas 26 e 44 o DO intercala anexos do Edital 03/2026; esses trechos ficaram fora do texto do edital 04/2026.
+          - **Lei 2.995/2026**: texto integral ja no D1 (132.004 caracteres); a Lei 507/1978 (Codigo de Posturas) passou a `situacao = 'revogada'` por ela.
+          - **Normas de contexto (`norma_contexto`, 63 linhas federais/estaduais)**: `exportar_d1.py` passou a exportar a tabela e `gerar_paginas_d1.py` casa cada relacao `EXTERNA:...` (tipo + numero/ano) com a norma de contexto e troca o texto por um link para o `url_oficial`; o que nao casa (ex.: leis municipais 2.555/2010 e 2.910/2023, PEC em tramitacao) continua como texto. As paginas de normas so mostram os links depois de regeneradas com `scripts/build.sh`.
+          - **Proposicoes sem texto (551)**: a listagem do site da Camara tem 119 paginas (1.778 entradas); o detalhe fica em `/atividade-legislativa/proposicoes/materia/<id>` e o PDF em `/docs/proposicoes/<TIPO>_<NNN>_<ANO>.pdf` ou `/materia-legislativa/docs/<id>`. Em 02/01/2027 o site nao respondeu a leitura direta (so o navegador abre as paginas); as 551 continuam sem texto no acervo ate uma coleta pelo navegador. Distribuicao: indicacoes 237, moces 107, PLL 86, PDL 58, PLO 41, requerimentos 10, projetos de resolucao 7, emendas 4, prestacao de contas 1.
+          """
+          bloco_a = """
+
+          ## Normas de contexto e relacoes externas (02/01/2027)
+
+          - `norma_contexto` (63 linhas federais/estaduais, com `url_oficial`) entra no export (`scripts/exportar_d1.py`, dentro de `normas.json`).
+          - `gerar_paginas_d1.py` resolve cada `relacoes.destino` no formato `EXTERNA:...` contra `norma_contexto` (por tipo + numero/ano; Constituicao Federal e Constituicao Estadual pelo nome) e publica o link do texto oficial; sem correspondencia, mostra o texto como veio.
+          - `situacao` de norma: valores usados `vigente`, `revogada`, `prazo_expirado`, `a_verificar` (rotulos em `SITUACAO_LABEL`).
+          """
+          t = pend.read_text(encoding="utf-8")
+          if "Diario Oficial completo e normas de contexto" not in t:
+              pend.write_text(t.rstrip() + bloco_p, encoding="utf-8")
+          t = arq.read_text(encoding="utf-8")
+          if "Normas de contexto e relacoes externas" not in t:
+              arq.write_text(t.rstrip() + bloco_a, encoding="utf-8")
+          print("docs ok")
+          PYEOF
+          git config user.name "pally"
+          git config user.email "pally@sivaldodavi.com.br"
+          git add -A
+          git diff --cached --quiet || git commit -m "scripts: norma_contexto no export e links ao texto oficial; docs 02/01/2027"
+          git push
