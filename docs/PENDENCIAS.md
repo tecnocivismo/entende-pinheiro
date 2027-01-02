@@ -1,7 +1,6 @@
 # Pendências e estado do Entende Pinheiro
 
-> Retrato do site e da base em 01/01/2027, para o projeto não depender da memória da Pally: o que está publicado, o que está em aberto e o que falta, em ordem de utilidade.
-> Os números de dados vêm do export do D1 de 31/12/2026 usado no build; em 01/01 o teto diário de leitura do D1 estourou às 02:26, então o banco não foi relido para escrever este documento.
+> Retrato do site e do acervo em 02/01/2027, para o projeto não depender da memória da Pally: o que está publicado, o que foi fechado e o que falta, em ordem de utilidade.
 > Site: <https://pinheiro.tecnocivismo.com.br> · Repositório: `tecnocivismo/entende-pinheiro`, branch `main` (o Cloudflare Pages publica a cada push). Arquitetura, tabelas, APIs, scripts e como atualizar: [ARQUITETURA.md](ARQUITETURA.md).
 
 ## O que o site tem hoje
@@ -10,53 +9,87 @@
 | --- | --- | --- |
 | Início | `/` | banners das seis seções, contadores e busca |
 | Legislativo | `/camara/` | visão geral; subnavegação Sessões, Proposições, Vereadores, Votações, Estatísticas |
-| Sessões | `/sessoes/` | 249 sessões (2023: 24, 2024: 61, 2025: 83, 2026: 81), com pauta, presença e votações |
-| Proposições | `/proposicoes/` | 1.933 proposições em uma página com filtros na hora (busca por tema, ementa, número ou lugar; tipo, ano, situação e autor), contagem por filtro, chips ativos, querystring (`?q=&tipo=&ano=&situacao=&autor=`), "carregar mais" e cartões de tipo com contagem e estatísticas no topo (indicações 1.520, moções 141, projetos de lei legislativo 87, projetos de lei ordinária 64, projetos de decreto legislativo 55, requerimentos 52, projetos de resolução 9, emendas 4, prestação de contas 1); as antigas páginas por tipo/ano redirecionam para a lista filtrada |
-| Votações | `/votacoes/` | votações nominais por sessão e matéria, resultado e voto de cada vereador, com filtros (lê `/api/votacoes`) |
-| Vereadores | `/vereadores/` | 33 perfis com filtro por legislatura (39ª atual e 38ª anterior), partido, situação de mandato (em exercício, suplente, ex-vereador) e busca, agrupamento por legislatura/partido/situação e votos em projetos do Executivo (a favor, contra, abstenção e percentual); dados derivados em `data/vereadores.json` |
-| Estatísticas | `/estatisticas/` | cruzamentos da Câmara |
-| Quem representa | `/quem-representa/` | 63 parlamentares do Maranhão (3 senadores, 18 federais, 42 estaduais) em fichas com bens, votos em Pinheiro, emendas e leis de contexto; dados em `static/data/quem-representa-{sen,fed,est}.json`; a carga no D1 está na fila de hoje |
+| Sessões | `/sessoes/` | 254 sessões (2023: 24, 2024: 61, 2025: 83, 2026: 86 — 82 ordinárias, 3 extraordinárias e 1 solene), com pauta, presença e votações |
+| Proposições | `/proposicoes/` | 1.975 proposições em página única com filtros na hora, cartões de tipo e estatísticas; as antigas páginas por tipo/ano redirecionam para a lista filtrada |
+| Votações | `/votacoes/` | 437 votações nominais por sessão e matéria, resultado e voto de cada vereador (lê `/api/votacoes`) |
+| Vereadores | `/vereadores/` | 33 perfis com filtro por legislatura, partido, situação de mandato e busca; dados derivados em `data/vereadores.json` |
+| Estatísticas | `/estatisticas/` | cruzamentos da Câmara (contados na hora sobre o acervo) |
+| Quem representa | `/quem-representa/` | 63 parlamentares do Maranhão (3 senadores, 18 federais, 42 estaduais) em fichas com bens, votos em Pinheiro, emendas e leis de contexto; dados em `static/data/quem-representa-{sen,fed,est}.json` e nas 4 tabelas do D1 (carregadas em 01/01/2027) |
 | Executivo | `/prefeitos/` | 3 prefeitos |
-| Ações e anúncios da Prefeitura | `/prefeitos/acoes/` | 31 registros de `data/mapa_acoes.json`; `/problemas/*` redireciona para cá (301) |
-| Leis | `/normas/` | 111 normas em cartões com a faixa da seção (#4B4636) e ícone por tipo (lei ordinária, lei orgânica, decreto legislativo, resolução, portaria, código de posturas, regimento interno), agrupados por ano; cartões de tipo com contagem no topo; filtros na hora (busca, tipo, ano, situação), contagem por filtro, chips ativos e querystring (`?q=&tipo=&ano=&situacao=`); `/normas/ano/` e `/normas/tipo/` são atalhos em cartões que abrem a lista filtrada; busca no texto em `/busca/` |
-| Busca | `/busca/` | lê `/api/busca` |
-| Diário Oficial | `/diario/` | 165 edições de 2026 (161 do Executivo e 4 do Legislativo), com 709 atos e o vínculo ato ↔ norma |
-| Diário da Câmara | `/diario/camara/` | 249 edições de 02/01/2026 a 31/12/2026, lista por mês com o link do PDF oficial (`data/diario_camara.json`) |
-| Contas | `/contas/` | cartões com faixa da seção (#5A6B3A), ícone e número em destaque, agrupados em Orçamento, Gastos e tributos, Contratos e obras, Repasses, Controle e transparência; o cartão inteiro é clicável |
+| Ações e anúncios da Prefeitura | `/prefeitos/acoes/` | 31 registros de `data/mapa_acoes.json` |
+| Leis | `/normas/` | 200 normas em cartões com filtros na hora, busca no texto em `/busca/` e páginas com texto integral e PDF oficial quando há |
+| Diário Oficial | `/diario/` | 165 edições de 2026 (161 do Executivo e 4 do Legislativo), com 709 atos e o vínculo ato ↔ norma (214) |
+| Diário da Câmara | `/diario/camara/` | 249 edições de 2026, lista por mês com o link do PDF oficial (`data/diario_camara.json`) |
+| Contas | `/contas/` | cartões por assunto (Orçamento, Gastos e tributos, Contratos e obras, Repasses, Controle e transparência) |
 | Orçamento 2027 | `/orcamento-2027/` | orçamento e LDO |
 | Quanto eu pago | `/quanto-eu-pago/` | ISS e alvará (`static/data/tributos/*.json`) |
-| Indicadores | `/indicadores/` | indicadores sociais, saúde, educação, renda, ODS e finanças (214 indicadores) |
-| Emendas | `/emendas/` | 4 emendas de 2026 para Pinheiro (3 federais, 1 estadual): R$ 5.977.500,00 previstos e R$ 3.216.157,36 repassados |
-| Contratos | `/contratos/` | 469 contratos de `transparencia_contratos` (R$ 648.139.729,39) |
+| Indicadores | `/indicadores/` | 214 indicadores sociais, saúde, educação, renda, ODS e finanças |
+| Emendas | `/emendas/` | emendas de 2026 para Pinheiro: R$ 5.977.500,00 previstos e R$ 3.216.157,36 repassados |
+| Contratos | `/contratos/` | 469 contratos (R$ 648.139.729,39) |
 | Obras | `/obras/` | 5 obras e 3 declarações de obras paralisadas |
 | TCE | `/tce/` | 123 precedentes do TCE (`data/tce_precedentes.json`) |
-| Transparência | `/transparencia/` | índice do Portal da Transparência (`data/transparencia.json`) em cartões por link, com busca e filtro de seção |
-| Site da Fazenda | `/fazenda/` | guia do portal da Fazenda |
-| Newsletter | `/newsletter/` | inscrição na lista General do Resend |
+| Transparência | `/transparencia/` | índice do Portal da Transparência em cartões por link |
+| Newsletter | `/newsletter/` | assinatura na lista General do Resend (formulário novo em 02/01/2027; inscrição lê `/api/newsletter`) |
 | Sobre | `/sobre/` | propósito e aviso de site não oficial |
 
-O relato de problemas foi retirado em 01/01/2027: não há página, formulário nem endpoint. Tema, marca e rotas antigas estão em [ARQUITETURA.md](ARQUITETURA.md).
+O relato de problemas foi retirado em 01/01/2027: não há página, formulário nem endpoint. As 8 tabelas vazias que restavam (mapa_comentarios, mapa_correcoes, mapa_oficios, mapa_eventos, mapa_fotos, mapa_opinioes, mapa_problema_materia, mapa_planilha_publicacoes) foram confirmadas em 0 linhas e apagadas em 02/01/2027; fica só `mapa_acoes` (31).
 
-## Estado da Câmara (01/01/2027)
+## Estado da Câmara (02/01/2027)
 
 - Recesso até 02/02/2027; a Coleta da Câmara (quinta, 11:00, Fortaleza) grava no D1 o que é novo. O resumo de sexta e o artigo quinzenal estão pausados (voltam em 02/02 e 04/01).
 - PL 019/2026 (taxa REURB-E): aprovado em 22/12, aguardando sanção. PL 020/2026 (Código Tributário) e PL 023/2026 (abono da educação): aprovados em 29/12. Suspensão da Lei 2.960/2025: cautelar do TJMA na ADI 0805906-74.2026.8.10.0000.
+- Sessões de dezembro carregadas em 02/01/2027 pelos relatórios oficiais do site da Câmara (lidos por navegador em `/atividade-legislativa/sessoes-plenarias/relatorio/<n>`): 77ª (01/12, relatório 296), 78ª (02/12, 297), 79ª (08/12, 298) e 80ª (09/12, 299), com presença, mesa, pauta e as votações nominais que os relatórios trazem (PLL 018/2026 em 2ª fase, Moção 066, Moção 067, Projeto de Resolução 002/2026 em 1ª fase). Também entraram as matérias de dezembro que faltavam: indicações 618–644 (não existe a 632 no relatório 298), PLL 020–025, PDL 019–025, moções 064–067 e 068–071 já no acervo.
+- **Bloqueio de fonte:** no R2, `relatorios/relatorio_296.pdf` a `relatorio_300.pdf` são o mesmo modelo em branco (1 página) e `relatorio_301.pdf`, `302.pdf` e `303.pdf` **não existem no bucket**, embora `arquivo_origem` e as sessões 248–250 apontem para eles. As sessões de dezembro foram lidas da página do relatório no site (por navegador); os PDFs oficiais desses relatórios precisam ser baixados/guardados no R2 quando o site permitir de novo.
+- A sessão de 01/10/2026 (2ª extraordinária) está registrada com o número 62 no campo `numero` por causa do número de série do relatório; conferir na fonte quando a Câmara voltar.
 
-## Números do acervo (export de 31/12/2026)
+## Números do acervo (D1, conferidos em 02/01/2027)
 
-- **Leis e normas**: `normas` (111), `dispositivos` (1.503), `dispositivo_partes` (4.956), `relacoes` (14), `alteracoes` (16), `fontes` (49), `glossario` (12; fora do site por decisão do dono).
-- **Câmara**: `sessao` (249), `presenca` (3.247), `cargo_mesa` (995), `pauta_ocorrencia` (2.288), `votacao` (431), `voto` (5.648), `materia` (1.847), `materia_proposicao` (1.841), `materia_destinatario` (987), `destinatario` (52), `vereador` (33), `vereador_autor` (33), `vereador_partido` (17), `pessoas` (32), `mandatos` (46), `autor_mandato` (47), `autores` (34), `comissoes` (5), `comissao_membros` (15), `mesa_diretora` (12), `afastamentos` (7), `subtipos_ato` (12), `proposicao_autor` (2.348), `proposicoes` (1.933), `proposicao_textos` (1.423).
-- **Diário Oficial**: `diario_edicao` (165), `diario_ato` (709), `diario_ato_norma` (121 vínculos). **Diário da Câmara**: `diario_camara_edicao` (249).
-- **Transparência, emendas e documentos**: `transparencia_contratos` (469), `transparencia_obras` (5), `transparencia_obras_paralisadas` (3), `tce_precedentes` (123), `orgao_dirigente` (27), `emendas_parlamentares`, `documentos_origem`, `documentos_pendentes` (252), `arquivo_origem` (249), `sessao_video` (165), `sessao_transcricao` (3: as sessões 81ª, 82ª e 83ª), `triagem`.
-- **Removida em 01/01/2027**: `mapa_problemas` (o DROP está na fila de hoje).
+- **Leis e normas**: `normas` (200), `dispositivos` (1.503), `dispositivo_partes` (4.956), `relacoes` (14), `alteracoes` (16), `fontes` (49). 70 normas sem `texto_integral` (46 portarias, 22 leis ordinárias, 1 resolução, 1 decreto legislativo).
+- **Câmara**: `sessao` (254), `presenca` (3.313), `cargo_mesa` (999), `pauta_ocorrencia` (2.337), `votacao` (437), `voto` (5.723), `materia` (1.889), `materia_proposicao` (1.883), `materia_destinatario` (987), `destinatario` (52), `vereador` (33), `vereador_autor` (33), `vereador_partido` (17), `pessoas` (32), `mandatos` (46), `autor_mandato` (47), `autores` (34), `comissoes` (5), `comissao_membros` (15), `mesa_diretora` (22), `afastamentos` (7), `subtipos_ato` (12), `proposicao_autor` (2.352), `proposicoes` (1.975), `proposicao_textos` (1.424).
+- **Diário Oficial**: `diario_edicao` (165), `diario_ato` (709), `diario_ato_norma` (214). **Diário da Câmara**: `diario_camara_edicao` (249).
+- **Transparência, emendas e documentos**: `transparencia_contratos` (469), `transparencia_obras` (5), `transparencia_obras_paralisadas` (3), `tce_precedentes` (123), `orgao_dirigente` (27), `emendas_parlamentares` (4), `documentos_origem` (4), `documentos_pendentes` (251), `arquivo_origem` (250; 304–307 são os relatórios 296–299 lidos em 02/01/2027), `sessao_video` (165), `sessao_transcricao` (3), `triagem` (4).
+- **Quem representa (carregado em 01/01/2027)**: `parlamentar_ma` (63), `parlamentar_eleicao_ma` (63), `parlamentar_bem_ma` (**179**), `emendas_parlamentares_ma` (2). Os JSON do repositório (`static/data/quem-representa-*.json`) somam 179 bens declarados; o 278 que aparecia como esperado em 01/01 era contagem de outra fonte (inclui candidaturas que não viraram ficha) — o que está no repositório e no banco são os mesmos 179.
+- **LDO 2027 (texto e tabelas do OCR)**: `ldo_2027_*` (programas 49, ações 421, artigos 50, detalhes 49).
+- **Texto do PLO-004/2026** (Código de Posturas novo, aprovado): 128.499 caracteres em `proposicao_textos` (proposicao_id 2250, origem `pdf_oficial`), extraído do PDF oficial do R2 em 02/01/2027, em 4 partes.
 
-## Números de 2026 (produção da Câmara)
+## O que foi fechado em 01–02/01/2027
 
-- Projetos de lei: 23 do Executivo e 30 do Legislativo.
-- Dos 30 aprovados, 12 criam data comemorativa, semana, campanha ou evento; o resto é utilidade pública, denominação, política e afins.
-- 1.520 indicações, que são pedido de obra/serviço, não legislam.
-- Sessões de todo tipo (ver contagem em "Números do acervo").
-- Ideia adiada (o dono não quis agora): comparar com câmaras de porte parecido (Santa Inês, Zé Doca, Viana, Santa Luzia) — "a Câmara que mais pede do que decide".
+- DROP das 8 tabelas vazias do antigo relato de problemas.
+- As 4 tabelas de Quem representa: carregadas e conferidas (63/63/179/2).
+- 89 normas executivas (decretos e portarias do Diário) criadas em `normas` e ligadas aos atos.
+- PPA 2.981/2025 e sessão de 29/12/2026 (3ª extraordinária) gravados.
+- Acentos quebrados por dupla codificação em 7 atos do Diário Oficial (ids 391, 406, 408, 412, 413, 434, 435; edições 91, 94 e 100) corrigidos.
+- Sessões 77ª–80ª de 2026 e matérias de dezembro (ver acima).
+- Texto integral do PLO-004/2026 no D1.
+- Newsletter: a função `/api/newsletter` devolvia 502 porque a chave do Resend configurada no Pages não conseguia criar contato na lista; em 02/01/2027 a chave `RESEND_API_KEY` do Pages foi trocada por uma chave com acesso total (chave "entende-pinheiro newsletter (site)" no Resend). A página `/newsletter/` ganhou layout novo no tema do site e o formulário foi reescrito. O envio de erros agora traz `code` no JSON para diagnóstico.
+- JSON-LD (schema.org) no `<head>`: WebSite na home, Legislation nas páginas de norma, Person nas de vereador (`layouts/partials/jsonld.html`).
+- Linguagem interna tirada do texto visível de Estatísticas, Votações, Emendas e páginas dos prefeitos (sem "D1", "pinheiro-dados", "Cloudflare").
+
+## Lacunas da auditoria (cópia local do D1, 02/01/2027)
+
+- `proposicoes` sem texto e sem PDF: **551 de 1.975** (eram 511 antes das 40 novas de dezembro; só o PLO-004 tinha PDF para extrair). Sem fonte no site/repositório.
+- `normas` sem `texto_integral`: 70 de 200 (as 46 portarias e 22 leis ordinárias sem PDF legível).
+- `sessao` sem pauta: 22; sem registro de presença: 5; `votacao` sem voto nominal (votação em bloco): 3.
+- `proposicao_autor` vazio em 75 proposições; `vereador_partido` sem histórico em 20 dos 33 vereadores; 1 proposição sem ementa.
+- `documentos_pendentes`: 249 relatórios de sessão sem transcrição (há transcrição para 3 sessões: 81ª, 82ª e 83ª), 1 transcrição oculta (Lei 2.467/2008) e 1 OCR pendente (Lei 3.001/2026).
+- Diário Oficial do Executivo para na edição 0163 (18/11/2026): faltam as edições de dezembro e as lacunas já conhecidas (edital 04/2026 truncado em 24.4, ata 036/2026/0101, corpo da Lei 2.995/2026).
+
+## Fila por prioridade
+
+1. **Diário Oficial**: edições do Executivo depois da 0163 e as lacunas (edital 04/2026, ata 036/2026/0101, corpo da Lei 2.995/2026). Fonte: portal da Prefeitura e R2.
+2. **Leis federais e estaduais de contexto** citadas pelas leis municipais (Lei 14.133/2021, Lei 507/78 etc.), ligadas em `relacoes`.
+3. **Sessões sem pauta/presença** (22 e 5) e as 551 proposições sem texto: só quando houver fonte (PDF ou relatório).
+4. **PDFs dos relatórios 296–303 no R2** (hoje em branco ou ausentes), quando o site da Câmara voltar a aceitar leitura direta.
+5. **Template do e-mail** da newsletter no Resend (feito em 02/01/2027, ver abaixo) e retomar os envios pausados usando o template.
+6. **TCE-MA** (pesquisa até 15/01/2027), **MCP público** mcp.tecnocivismo.com.br (depois de 09/01/2027), **NotebookLM** com o acervo (depois de 15/01/2027) — nada disso nesta rodada.
+7. **Decisão do dono**: apagar de fato os repositórios antigos (o token do GitHub não tem `delete_repo`).
+
+## Newsletter (estado em 02/01/2027)
+
+- Lista: segmento "General" no Resend (id 747b5883-0023-471e-83c1-ddd20d4a4a3d); domínio `newsletter.tecnocivismo.com.br` verificado; remetente "Entende Pinheiro <newsletter@newsletter.tecnocivismo.com.br>".
+- Página: `content/newsletter.md` + `layouts/_default/newsletter.html` + `static/css/newsletter.css` (seção em terracota #B5533C; tema claro do site).
+- Função: `functions/api/newsletter.js` (POST JSON `{email, website}`; cria contato no Resend com `segments:[{id}]`; 409/422 de contato existente conta como ok; 429 pede espera).
+- Template de e-mail: "Entende Pinheiro — newsletter" no Resend (id dc78e5e1-4d1f-4bb0-a3d1-6c154da70e47, alias `newsletter-entende-pinheiro`), com as variáveis `ASSUNTO`, `OLHO`, `TITULO`, `CORPO`, `TEXTO`, `RODAPE` e o link de saída `RESEND_UNSUBSCRIBE_URL`. Os envios pausados (Artigo de segunda e Câmara de Pinheiro — resumo de sexta) estão cobertos por uma instrução (rule_01mb9yh0ney3ekjvb1syvftke1) para montar o e-mail nesse template e mandar também o texto puro; a edição direta das duas automações foi recusada nesta sessão e fica para o chat do Sivaldo.
 
 ## Regras de cuidado com a fonte
 
@@ -64,47 +97,3 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - Em tributos, cada número com o artigo da lei.
 - Triagem só interna: nunca levar acusação ao site público.
 - As pérolas da Câmara são pauta interna, fora do site (coleção `perolas` no PocketBase).
-
-## Dados a levar para o banco
-
-- **Pérolas da Câmara (uso interno)**: coleção `perolas` no PocketBase (data), fora do site público — pauta de conteúdo com estranhezas e achados conferidos da base. Campos: `titulo`, `descricao`, `categoria`, `fonte`, `link`, `data_achado` e `status` (novo, usado em conteúdo, descartado), com as mesmas regras de acesso das demais coleções (`social_users`). Criada em 01/01/2027 com 8 achados conferidos; se um dia for ao banco público, é só levar ao D1.
-- **Classificação política dos vereadores**: o site ainda não guarda a posição política de cada vereador. Por enquanto, só Rodrigo Brasil está como oposição; criar um campo ou tabela editável pelo Sivaldo (por exemplo `vereador.posicao_politica` ou uma tabela `vereador_posicao`) para ele manter a classificação direto no banco, sem mexer em código.
-- **Bastante coisa ainda vai para o banco**: hoje muitos dados estão em `data/*.json` e `static/data/*.json` e em páginas geradas no repositório (vereadores, Diário da Câmara, emendas, TCE, indicadores, contratos, quem representa). A ideia é levá-los para o D1 `pinheiro-dados` depois, quando o teto diário de leitura permitir, deixando o banco como fonte única e o repositório só com o gerador e o layout.
-
-## Fila por prioridade
-
-Legenda: **[D1]** precisa ler ou escrever no D1 `pinheiro-dados` — bloqueado até ~21:00 de 01/01/2027, quando zera o teto diário; **[sem D1]** pode ser feito a qualquer hora.
-
-### Hoje, às 21:00 — nesta ordem
-
-1. **[D1] DROP de `mapa_problemas`**: `DROP TABLE IF EXISTS mapa_problemas` (e os índices, se houver). O relato de problemas já saiu do site.
-2. **[D1] Quem representa Pinheiro — criar e carregar as 4 tabelas**: rodar `migrations/0003_quem_representa_ma.sql` (DDL) e depois as 22 instruções de `results/quem-representa-d1-statements.json`, uma instrução por vez pela API do D1. Contagens conferidas no SQLite local: `parlamentar_ma` 63, `parlamentar_eleicao_ma` 63, `parlamentar_bem_ma` 278, `emendas_parlamentares_ma` 2 (R$ 2.992.500,00 em investimento). O gerador é `scripts/quem_representa_para_d1.py`, a partir de `results/quem-representa-dados.json`.
-3. **[D1] Rodar a carga que faltou**: conferir no D1 o que ficou incompleto quando o teto estourou — `transparencia_contratos` (469), `transparencia_obras` (5), `transparencia_obras_paralisadas` (3), `tce_precedentes` (123), `orgao_dirigente` (27), `diario_camara_edicao` (249), os dados derivados dos vereadores — e carregar só o que faltar (`INSERT OR IGNORE`).
-4. **[D1] Conferir `/votacoes/` ao vivo com dados**: abrir a lista e uma votação nominal; conferir resultado e votos (a página lê `/api/votacoes`, que lê o D1).
-5. **[D1] Conferir as contagens do acervo**: normas e proposições sem texto (export de 31/12: 71 de 111 normas e 510 de 1.933 proposições; apontamento de 01/01: 89 e 673) e os vínculos ato ↔ norma (o D1 e os documentos dizem 121; um registro antigo dizia 124 — rodar `scripts/vincular_atos_normas.py` se for o caso e fixar o número).
-6. **[D1] Conferir as tabelas parlamentares do item 2** (contagens acima) e seguir para os itens [D1] da seção abaixo. A coleção `perolas` (PocketBase, 8 achados) já foi conferida e não depende do D1.
-
-### Precisa do D1 — depois de zerar, em ordem de utilidade
-
-1. **Textos integrais que faltam.** No export de 31/12, 71 das 111 normas estão sem texto integral (46 portarias, 23 leis ordinárias, 1 resolução, 1 decreto legislativo; 70 estão sem texto e sem dispositivos) e 510 das 1.933 proposições estão sem texto e sem PDF. O apontamento de 01/01 trazia 89 normas e 673 proposições; o export de 31/12 usado no build dá 71 e 510, e a diferença precisa ser conferida no D1 depois das 21:00. Fontes: `normas` (`texto_integral`, `texto_disponivel`), `proposicoes`, `proposicao_textos`, `documentos_pendentes`. Três normas estão em `documentos_pendentes`: Lei 2.467/2008 (Plano Diretor, transcrição oculta pendente de revisão), PPA 2.981/2025 (só no PDF) e Lei 3.001/2026 (OCR pendente de revisão).
-2. **Sessões que faltam no D1.** As ordinárias 77ª a 80ª de 2026, a 3ª sessão extraordinária de 2026 e a sessão de 29/12 que aprovou o Código Tributário (PL 020/2026) e o abono da educação (PL 023/2026), nenhuma delas no D1, com as pautas e as votações de dezembro. No export de 31/12, 2026 tem 81 sessões: 5 estão sem pauta (1ª Extraordinária de 24/04, 35ª Ordinária de 17/06, 62ª Extraordinária de 01/10, 1ª Solene de 07/10 e 70ª Ordinária de 04/11) e 26 estão sem votação registrada. Fontes: `sessao`, `pauta_ocorrencia`, `votacao`, `presenca`.
-3. **Lacunas do Diário Oficial e do Diário da Câmara.** Edital 04/2026 (a leitura para na cláusula 24.4), ata 036/2026 (0101), corpo da Lei 2.995/2026 e PPA 2.981/2025. Faltam também as edições do Executivo de dezembro: o acervo para na edição 0163, de 18/11/2026. Os 249 relatórios de sessão estão em `documentos_pendentes` com o motivo `relatorio_sem_transcricao` (24 de 2023, 61 de 2024, 83 de 2025, 81 de 2026); transcrição automática só há para as sessões 81ª, 82ª e 83ª. Fontes: `diario_edicao`, `diario_ato`, `diario_camara_edicao`, `documentos_pendentes`, `sessao_transcricao`.
-4. **Normas executivas (decretos e portarias da Prefeitura).** Os atos do Diário têm 18 decretos e 72 portarias do Executivo, mas o acervo de `normas` é da Câmara e nenhum deles tem par lá (ver [DIARIO.md](DIARIO.md)). Criar as normas executivas e ligá-las aos atos.
-5. **Leis federais e estaduais de contexto para o acervo.** Trazer as normas federais e estaduais que as leis municipais citam ou que regulamentam o município (por exemplo, a Lei Federal 14.133/2021 e a Lei 507/78, já citadas nos atos do Diário) e ligá-las aos atos e normas que as citam.
-6. **Fechar a passagem dos dados estáticos para o D1.** Levar para o banco o que hoje está em `data/*.json` e `static/data/*.json` (vereadores, Diário da Câmara, emendas, TCE, indicadores, contratos, quem representa), deixando o D1 como fonte única e o repositório só com gerador e layout. Inclui o campo/tabela da classificação política dos vereadores (ver "Dados a levar para o banco").
-
-### Não precisa do D1 — pode fazer agora
-
-1. **Conferir o build do Cloudflare Pages** depois de cada push: `node --test tests/newsletter.test.cjs` e abrir home, uma norma, uma sessão, uma votação, uma edição do Diário, `/quem-representa/` e `/vereadores/`.
-2. **Corrigir o texto de `/quem-representa/`**: "abrir no site da Senado Federal" → "no site do Senado Federal" (helper `textoPerfil` em `static/js/quem-representa.js`).
-3. **JSON-LD (schema.org)** para Lei, Vereador e Site (o parcial `jsonld.html` do entende-leis não foi trazido).
-4. **TCE-MA** — pesquisa sobre contas e licitações de Pinheiro em andamento até 15/01/2027; `data/tce_precedentes.json` tem 123 precedentes.
-5. **MCP público em mcp.tecnocivismo.com.br** — planejar depois de 09/01/2027.
-6. **NotebookLM com o acervo de Pinheiro** (leis, sessões, Diário) — depois de 15/01/2027.
-7. **Decisão do dono: apagar de fato os repositórios antigos** (o token do GitHub não tem `delete_repo`): entende-leis, entende-contas, mapa-cidadao, evangelismo e cosmogelho estão arquivados; `retrato-cidadao` segue público e ativo.
-
-### Remover ou simplificar
-
-- **D1**: `mapa_problemas` (item 1 de hoje).
-- **GitHub**: repositórios antigos arquivados — a exclusão depende do dono.
-- **Já removido em 01/01/2027**: página, formulário, API e endpoint de relato de problemas; glossário fora do site; coleções temporárias do Diário no PocketBase; Worker `pinheiro-respostas-api`; pacotes `_transfer` e bucket `mapa-cidadao` no R2; tabela `glossario` fora do D1; projetos Cloudflare Pages evangelismo e cosmogelho.

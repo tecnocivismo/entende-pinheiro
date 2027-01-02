@@ -7,8 +7,8 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 | Caminho | Papel |
 | --- | --- |
 | `content/` | Páginas Markdown: normas, sessões, proposições, votações, vereadores, quem representa, Diário, Diário da Câmara, prefeitos, contas, contratos, obras, TCE, transparência, emendas, indicadores, estatísticas, busca, newsletter, sobre, ações da Prefeitura |
-| `layouts/` | Templates Hugo (base, header, subnav, footer, parciais de cartão, páginas) |
-| `static/` | CSS (`css/estilo.css`, `css/polimento.css`), JS, marca (`brand/`), fotos dos vereadores, `data/tributos/`, `data/quem-representa-*.json`, `_redirects` |
+| `layouts/` | Templates Hugo (base, header, subnav, footer, parciais de cartão, páginas; `partials/jsonld.html` gera o JSON-LD schema.org de Site, Lei e Vereador) |
+| `static/` | CSS (`css/estilo.css`, `css/polimento.css`, `css/secoes.css`, `css/newsletter.css`), JS, marca (`brand/`), fotos dos vereadores, `data/tributos/`, `data/quem-representa-*.json`, `_redirects` |
 | `functions/api/` | Pages Functions (API JSON sobre o D1 e proxy da Plataforma Municipal) |
 | `data/` | Dados editoriais/estáticos usados nos templates: `mapa_acoes.json` (31 ações da Prefeitura), `camara_estrutura.json` (mesa e comissões), `diario_camara.json`, `diario_norma.json`, `tce_precedentes.json`, `transparencia.json`, `vereadores.json` e `vereadores_resumo.json` (derivados dos vereadores: legislatura, situação de mandato, mesa e votos em projetos do Executivo, para `/vereadores/`) |
 | `scripts/` | Geradores Python que produzem `content/` a partir do D1 / PocketBase |
@@ -25,7 +25,7 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 - **Diário da Câmara**: `diario_camara_edicao`.
 - **Transparência**: `transparencia_contratos` (469 contratos do CSV oficial), `transparencia_obras`, `transparencia_obras_paralisadas`, `tce_precedentes` (123), `orgao_dirigente` (27).
 - **Emendas**: `emendas_parlamentares`.
-- **Quem representa Pinheiro** (a criar em 01/01/2027, depois das 21:00): `parlamentar_ma`, `parlamentar_eleicao_ma`, `parlamentar_bem_ma`, `emendas_parlamentares_ma` — DDL em `migrations/0003_quem_representa_ma.sql`.
+- **Quem representa Pinheiro** (criadas e carregadas em 01/01/2027): `parlamentar_ma` (63), `parlamentar_eleicao_ma` (63), `parlamentar_bem_ma` (179), `emendas_parlamentares_ma` (2) — DDL em `migrations/0003_quem_representa_ma.sql`.
 - **Removida em 01/01/2027**: `mapa_problemas` (e índices) — o relato de problemas pelo site foi retirado. As ações da Prefeitura continuam em `data/mapa_acoes.json`.
 
 ## API (`functions/api/`)
@@ -95,7 +95,7 @@ Tema claro em papel e verde pinheiro: fundo `#F7F4EC`, superfícies `#FFFFFF`, b
 ## Onde cada dado vive
 
 - Normas, dispositivos, proposições, sessões, presenças, votações, vereadores, Diário, contratos, emendas e Diário da Câmara: **D1 `pinheiro-dados`** (fontes originais citadas em cada página).
-- Quem representa Pinheiro (63 parlamentares do MA, TSE 2026): `static/data/quem-representa-{sen,fed,est}.json` e fichas em `content/quem-representa/`; as 4 tabelas do D1 estão em `migrations/0003_quem_representa_ma.sql` (carga na fila de hoje, ver [PENDENCIAS.md](PENDENCIAS.md)).
+- Quem representa Pinheiro (63 parlamentares do MA, TSE 2026): `static/data/quem-representa-{sen,fed,est}.json` e fichas em `content/quem-representa/`; as 4 tabelas do D1 (`parlamentar_ma`, `parlamentar_eleicao_ma`, `parlamentar_bem_ma`, `emendas_parlamentares_ma`) estão carregadas desde 01/01/2027.
 - Ações e anúncios da Prefeitura: `data/mapa_acoes.json`.
 - Estrutura da Câmara, precedentes do TCE e índice do Portal da Transparência: `data/*.json`.
 - Tributos municipais (ISS e alvará): `static/data/tributos/*.json`.
