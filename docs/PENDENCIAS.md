@@ -12,11 +12,14 @@
 | Sessões | `/sessoes/` | 254 sessões (2023: 24, 2024: 61, 2025: 83, 2026: 86 — 82 ordinárias, 3 extraordinárias e 1 solene), com pauta, presença e votações |
 | Proposições | `/proposicoes/` | 1.975 proposições em página única com filtros na hora, cartões de tipo e estatísticas; as antigas páginas por tipo/ano redirecionam para a lista filtrada |
 | Votações | `/votacoes/` | 437 votações nominais por sessão e matéria, resultado e voto de cada vereador (lê `/api/votacoes`) |
-| Vereadores | `/vereadores/` | 33 perfis com filtro por legislatura, partido, situação de mandato e busca; dados derivados em `data/vereadores.json` |
+| Vereadores | `/vereadores/` | 33 perfis com filtro por legislatura, partido, situação de mandato e busca; dados derivados em `data/vereadores.json`; ficha com Mesa Diretora e comissões (`data/vereadores_orgaos.json`) |
 | Estatísticas | `/estatisticas/` | cruzamentos da Câmara (contados na hora sobre o acervo) |
 | Quem representa | `/quem-representa/` | 63 parlamentares do Maranhão (3 senadores, 18 federais, 42 estaduais) em fichas com bens, votos em Pinheiro, emendas e leis de contexto; dados em `static/data/quem-representa-{sen,fed,est}.json` e nas 4 tabelas do D1 (carregadas em 01/01/2027) |
 | Executivo | `/prefeitos/` | 3 prefeitos |
 | Ações e anúncios da Prefeitura | `/prefeitos/acoes/` | 31 registros de `data/mapa_acoes.json` |
+| Secretarias e contato | `/secretarias/` | 22 secretarias e 5 órgãos do Executivo com titulares (Diário nº 0163, 18/11/2026) e os canais oficiais da Prefeitura, Ouvidoria, e-SIC e Fazenda, com o passo a passo de cada pedido |
+| Estrutura administrativa | `/estrutura-administrativa/` | organograma, hierarquia e a quem recorrer (secretaria → Ouvidoria → Gabinete → Procuradoria/CGM; fora: Câmara, TCE, MP, Justiça) |
+| Canais da cidade | `/canais-da-cidade/` | blogs, TVs, rádios de Pinheiro e canais oficiais (utilidade pública) |
 | Leis | `/normas/` | 200 normas em cartões com filtros na hora, busca no texto em `/busca/` e páginas com texto integral e PDF oficial quando há |
 | Diário Oficial | `/diario/` | 165 edições de 2026 (161 do Executivo e 4 do Legislativo), com 709 atos e o vínculo ato ↔ norma (214) |
 | Diário da Câmara | `/diario/camara/` | 249 edições de 2026, lista por mês com o link do PDF oficial (`data/diario_camara.json`) |
@@ -47,7 +50,7 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - **Leis e normas**: `normas` (200), `dispositivos` (1.503), `dispositivo_partes` (4.956), `relacoes` (14), `alteracoes` (16), `fontes` (49). 70 normas sem `texto_integral` (46 portarias, 22 leis ordinárias, 1 resolução, 1 decreto legislativo).
 - **Câmara**: `sessao` (254), `presenca` (3.313), `cargo_mesa` (999), `pauta_ocorrencia` (2.337), `votacao` (437), `voto` (5.723), `materia` (1.889), `materia_proposicao` (1.883), `materia_destinatario` (987), `destinatario` (52), `vereador` (33), `vereador_autor` (33), `vereador_partido` (17), `pessoas` (32), `mandatos` (46), `autor_mandato` (47), `autores` (34), `comissoes` (5), `comissao_membros` (15), `mesa_diretora` (22), `afastamentos` (7), `subtipos_ato` (12), `proposicao_autor` (2.352), `proposicoes` (1.975), `proposicao_textos` (1.424).
 - **Diário Oficial**: `diario_edicao` (165), `diario_ato` (709), `diario_ato_norma` (214). **Diário da Câmara**: `diario_camara_edicao` (249).
-- **Transparência, emendas e documentos**: `transparencia_contratos` (469), `transparencia_obras` (5), `transparencia_obras_paralisadas` (3), `tce_precedentes` (123), `orgao_dirigente` (27), `emendas_parlamentares` (4), `documentos_origem` (4), `documentos_pendentes` (251), `arquivo_origem` (250; 304–307 são os relatórios 296–299 lidos em 02/01/2027), `sessao_video` (165), `sessao_transcricao` (3), `triagem` (4).
+- **Transparência, emendas e documentos**: `transparencia_contratos` (469), `transparencia_obras` (5), `transparencia_obras_paralisadas` (3), `tce_precedentes` (123), `orgao_dirigente` (27), `emendas_parlamentares` (4), `documentos_origem` (4), `documentos_pendentes` (251), `arquivo_origem` (250; 304–307 são os relatórios 296–299 lidos em 02/01/2027), `sessao_video` (165), `sessao_transcricao` (3), `triagem` (10).
 - **Quem representa (carregado em 01/01/2027)**: `parlamentar_ma` (63), `parlamentar_eleicao_ma` (63), `parlamentar_bem_ma` (**179**), `emendas_parlamentares_ma` (2). Os JSON do repositório (`static/data/quem-representa-*.json`) somam 179 bens declarados; o 278 que aparecia como esperado em 01/01 era contagem de outra fonte (inclui candidaturas que não viraram ficha) — o que está no repositório e no banco são os mesmos 179.
 - **LDO 2027 (texto e tabelas do OCR)**: `ldo_2027_*` (programas 49, ações 421, artigos 50, detalhes 49).
 - **Texto do PLO-004/2026** (Código de Posturas novo, aprovado): 128.499 caracteres em `proposicao_textos` (proposicao_id 2250, origem `pdf_oficial`), extraído do PDF oficial do R2 em 02/01/2027, em 4 partes.
@@ -63,7 +66,12 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - Texto integral do PLO-004/2026 no D1.
 - Newsletter: a função `/api/newsletter` devolvia 502 porque a chave do Resend configurada no Pages não conseguia criar contato na lista; em 02/01/2027 a chave `RESEND_API_KEY` do Pages foi trocada por uma chave com acesso total (chave "entende-pinheiro newsletter (site)" no Resend). A página `/newsletter/` ganhou layout novo no tema do site e o formulário foi reescrito. O envio de erros agora traz `code` no JSON para diagnóstico.
 - JSON-LD (schema.org) no `<head>`: WebSite na home, Legislation nas páginas de norma, Person nas de vereador (`layouts/partials/jsonld.html`).
-- Linguagem interna tirada do texto visível de Estatísticas, Votações, Emendas e páginas dos prefeitos (sem "D1", "pinheiro-dados", "Cloudflare").
+- `/eleicoes/`: a tabela "Câmara atual x eleições" passou a partir de `autores` (um perfil por autor), fechando a duplicação de Zé Filho ("José Maria Naziazeno" e "José Maria Naziazeno Filho") e recuperando o perfil que faltava (Edmilson Silva) — 33 perfis.
+- Página do vereador: seção "Mesa diretora e comissões" com os anos de Mesa e as comissões (cargo e comissão), gerados por `gerar_vereadores_extras.py` a partir de `mesa_diretora`, `comissoes` e `comissao_membros` (elo por `nome_chave`) e gravados em `data/vereadores_orgaos.json`. Redes sociais de vereador não existem no D1 nem no PocketBase (conferido em 02/01/2027).
+- Script `scripts/coletar_eleicoes_tse.py` criado (coletor reproduzível TSE 2024 → SQL de upsert).
+- Páginas novas: `/secretarias/`, `/estrutura-administrativa/`, `/canais-da-cidade/` (a relação dos 27 titulares do Executivo está embutida em `/secretarias/`).
+- Triagem interna (`triagem`): 6 linhas novas (ids 5–10) com normas antigas/caducas — Plano Diretor (Lei 2.467/2008, revisão decenal vencida; Sivaldo informou PL em andamento, não localizado no acervo), Código de Posturas (Lei 507/1978; PLO-004/2026 aprovado), Código Tributário (Lei 989/1993 alterada pela 1.286/2003; PLO-020/2026 aprovado), Código de Obras (1988, sem PL localizado), Estatuto do Servidor (Lei 2.580/2011, sem PL localizado) e Requerimento 009/2025. Nunca vão para página/API pública.
+- Linguagem interna tirada do texto visível de Estatísticas, Votações, Emendas e páginas dos prefeitos (sem "D1", "pinheiro-dados", "Cloudflare"). Conferida de novo em 02/01/2027: nenhuma ocorrência visível; a página 404 está limpa (busca e links de volta).
 
 ## Lacunas da auditoria (cópia local do D1, 02/01/2027)
 
