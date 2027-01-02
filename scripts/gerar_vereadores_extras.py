@@ -5,6 +5,8 @@ Lê tmp/d1/camara.json (export do D1 pinheiro-dados) e grava:
   data/vereadores.json           por slug: legislaturas, situação de mandato,
                                  mesa diretora e alinhamento com o Executivo
   data/vereadores_resumo.json    totais para o resumo e os filtros da página
+  data/vereadores_orgaos.json    por slug: anos de Mesa Diretora e comissões
+                                 (com o cargo em cada uma)
 
 Critérios (explicados em content/vereadores/_index.md):
   - Legislatura em que atuou: presença ou voto em sessão da legislatura (38 ou
@@ -18,6 +20,8 @@ Critérios (explicados em content/vereadores/_index.md):
     (a 39ª, quando atuou nela). Conta votos A Favor, Contra e Abstenção; o
     percentual é a favor dividido pelo total de votos registrados nessas
     votações.
+  - Mesa Diretora e comissões: tabelas mesa_diretora, comissoes e
+    comissao_membros, ligadas à pessoa; o elo com o vereador é o nome_chave.
 
 O script tolera export incompleto: se camara.json faltar, estiver vazio ou vier
 sem alguma tabela, grava o que existe e termina com sucesso (o build.sh roda com
@@ -131,10 +135,34 @@ def calcular(camara):
         if af.get("pessoa_id") is not None:
             afastamentos_por_pessoa[af["pessoa_id"]].append(af)
 
-    mesa_por_pessoa = defaultdict(list)
+    # Mesa diretora e comissões são ligadas à pessoa (tabela pessoas);
+    # o elo com o perfil é o nome_chave, igual ao de vereador.
+    chaves_vereador = {
+        v.get("id"): clean_ws(v.get("nome_chave")).lower()
+        for v in tabela(camara, "vereador")
+        if v.get("id") is not None and clean_ws(v.get("nome_chave"))
+    }
+    chaves_pessoa = {
+        p.get("id"): clean_ws(p.get("nome_chave")).lower()
+        for p in tabela(camara, "pessoas")
+        if p.get("id") is not None and clean_ws(p.get("nome_chave"))
+    }
+    nomes_comissao = {
+        c.get("id"): clean_ws(c.get("nome"))
+        for c in tabela(camara, "comissoes")
+        if c.get("id") is not None
+    }
+    comissoes_por_chave = defaultdict(list)
+    for cm in tabela(camara, "comissao_membros"):
+        chave = chaves_pessoa.get(cm.get("pessoa_id"))
+        nome = nomes_comissao.get(cm.get("comissao_id"))
+        if chave and nome:
+            comissoes_por_chave[chave].append({"comissao": nome, "cargo": clean_ws(cm.get("cargo"))})
+    mesa_por_chave = defaultdict(list)
     for m in tabela(camara, "mesa_diretora"):
-        if m.get("pessoa_id") is not None:
-            mesa_por_pessoa[m["pessoa_id"]].append(m)
+        chave = chaves_pessoa.get(m.get("pessoa_id"))
+        if chave:
+            mesa_por_chave[chave].append(m)
 
     datas_sessao = [data_normalizada(x.get("data")) for x in sessoes if data_normalizada(x.get("data"))]
     mes_recente = max(datas_sessao)[:7] if datas_sessao else ""
@@ -148,6 +176,7 @@ def calcular(camara):
             presentes_recentes.add(r["vereador_id"])
 
     extras = {}
+    orgaos = {}
     for a in autores:
         if clean_ws(a.get("nome")).lower() == "executivo municipal":
             continue
@@ -205,12 +234,21 @@ def calcular(camara):
             situacao, situacao_label = "sem-registro", "Sem registro"
 
         cargos_mesa = defaultdict(list)
+        mesa_hist = []
+        comissoes = []
         for vid in vids:
-            for mm in mesa_por_pessoa.get(vid, []):
+            chave = chaves_vereador.get(vid)
+            if not chave:
+                continue
+            for mm in mesa_por_chave.get(chave, []):
                 ano = mm.get("ano_legislativo")
                 cargo = clean_ws(mm.get("cargo"))
                 if cargo and ano and ano not in cargos_mesa[cargo]:
                     cargos_mesa[cargo].append(ano)
+                    mesa_hist.append({"ano": ano, "cargo": cargo})
+            for cc in comissoes_por_chave.get(chave, []):
+                if cc not in comissoes:
+                    comissoes.append(cc)
         partes_mesa = []
         for cargo, anos in cargos_mesa.items():
             anos = sorted(anos)
@@ -220,6 +258,8 @@ def calcular(camara):
                 faixa = ", ".join(str(x) for x in anos)
             partes_mesa.append(f"{cargo} ({faixa})")
         mesa_label = " · ".join(partes_mesa)
+        mesa_hist.sort(key=lambda x: (-int(x["ano"]), x["cargo"]))
+        comissoes.sort(key=lambda x: (x["comissao"], x["cargo"]))
 
         leg_al = 39 if 39 in legs else (38 if 38 in legs else None)
         votos_exec = {}
@@ -241,6 +281,13 @@ def calcular(camara):
         e_w_contra = round(100 * e_contra / e_total) if e_total else 0
         e_w_abst = max(0, 100 - e_w_favor - e_w_contra) if e_total else 0
         exec_leg_label = f"{leg_al}ª legislatura ({LEG_PERIODO[leg_al]})" if leg_al else ""
+
+        if mesa_hist or comissoes:
+            orgaos[slug] = {}
+            if mesa_hist:
+                orgaos[slug]["mesa_hist"] = mesa_hist
+            if comissoes:
+                orgaos[slug]["comissoes"] = comissoes
 
         extras[slug] = {
             "legislaturas": [str(x) for x in legs_ordem],
@@ -270,7 +317,7 @@ def calcular(camara):
         "em_exercicio": sum(1 for v in extras.values() if v.get("situacao") == "em-exercicio"),
         "por_situacao": dict(Counter(v.get("situacao") for v in extras.values())),
     }
-    return extras, resumo
+    return extras, resumo, orgaos
 
 
 def main() -> int:
@@ -294,7 +341,7 @@ def main() -> int:
     else:
         print(f"aviso: não achei {caminho}; gero data/vereadores.json vazio")
 
-    extras, resumo = calcular(camara)
+    extras, resumo, orgaos = calcular(camara)
 
     destino = os.path.join(args.repo, "data")
     os.makedirs(destino, exist_ok=True)
@@ -302,6 +349,8 @@ def main() -> int:
         json.dump(extras, fh, ensure_ascii=False, indent=1, sort_keys=True)
     with open(os.path.join(destino, "vereadores_resumo.json"), "w", encoding="utf-8") as fh:
         json.dump(resumo, fh, ensure_ascii=False, indent=1, sort_keys=True)
+    with open(os.path.join(destino, "vereadores_orgaos.json"), "w", encoding="utf-8") as fh:
+        json.dump(orgaos, fh, ensure_ascii=False, indent=1, sort_keys=True)
     print(json.dumps(resumo, ensure_ascii=False))
     return 0
 
