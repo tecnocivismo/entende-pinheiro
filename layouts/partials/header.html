@@ -16,6 +16,7 @@
       <a href="/diario/"{{ if hasPrefix $p "/diario/" }} class="on"{{ end }}>Diário Oficial</a>
       <a href="/contas/"{{ if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") (hasPrefix $p "/fazenda/") (hasPrefix $p "/contratos/") (hasPrefix $p "/obras/") (hasPrefix $p "/tce/") (hasPrefix $p "/transparencia/") }} class="on"{{ end }}>Contas</a>
       <a href="/quem-representa/"{{ if hasPrefix $p "/quem-representa/" }} class="on"{{ end }}>Quem representa</a>
+      <a href="/eleicoes/"{{ if hasPrefix $p "/eleicoes/" }} class="on"{{ end }}>Eleições</a>
     </nav>
   </div>
   {{- partial "subnav.html" . -}}
