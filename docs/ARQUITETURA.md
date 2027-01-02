@@ -8,9 +8,9 @@ Site estático em **Hugo** publicado no **Cloudflare Pages** (projeto `entende-p
 | --- | --- |
 | `content/` | Páginas Markdown: normas, sessões, proposições, votações, vereadores, quem representa, Diário, Diário da Câmara, prefeitos, contas, contratos, obras, TCE, transparência, emendas, indicadores, estatísticas, busca, newsletter, sobre, ações da Prefeitura, secretarias, estrutura administrativa e canais da cidade |
 | `layouts/` | Templates Hugo (base, header, subnav, footer, parciais de cartão, páginas; `partials/jsonld.html` gera o JSON-LD schema.org de Site, Lei e Vereador) |
-| `static/` | CSS (`css/estilo.css`, `css/polimento.css`, `css/secoes.css`, `css/newsletter.css`), JS, marca (`brand/`), fotos dos vereadores, `data/tributos/`, `data/quem-representa-*.json`, `_redirects` |
+| `static/` | CSS (`css/estilo.css`, `css/polimento.css`, `css/secoes.css`, `css/newsletter.css`, `css/navegacao.css` — mapa do site, cartões de secretarias e canais, resumo do TCE), JS, marca (`brand/`), fotos dos vereadores, `data/tributos/`, `data/quem-representa-*.json`, `_redirects` |
 | `functions/api/` | Pages Functions (API JSON sobre o D1 e proxy da Plataforma Municipal) |
-| `data/` | Dados editoriais/estáticos usados nos templates: `mapa_acoes.json` (31 ações da Prefeitura), `camara_estrutura.json` (mesa e comissões), `diario_camara.json`, `diario_norma.json`, `tce_precedentes.json`, `transparencia.json`, `vereadores.json`, `vereadores_resumo.json` e `vereadores_orgaos.json` (derivados dos vereadores: legislatura, situação de mandato, mesa, comissões e votos em projetos do Executivo, para `/vereadores/`) |
+| `data/` | Dados editoriais/estáticos usados nos templates: `mapa_acoes.json` (31 ações da Prefeitura), `camara_estrutura.json` (mesa e comissões), `diario_camara.json`, `diario_norma.json`, `tce_precedentes.json`, `transparencia.json`, `secretarias.json` (27 titulares: contato, horário, endereço e o que a pasta faz), `canais.json` (rádios, TVs, blogs e canais oficiais), `vereadores.json`, `vereadores_resumo.json` e `vereadores_orgaos.json` (derivados dos vereadores: legislatura, situação de mandato, mesa, comissões e votos em projetos do Executivo, para `/vereadores/`) |
 | `scripts/` | Geradores Python que produzem `content/` e `data/` a partir do D1 / PocketBase |
 | `migrations/` | SQL das tabelas do D1 (`0001_diario.sql`, `0002_diario_camara.sql`, `0003_quem_representa_ma.sql`; `0002_relato_problemas.sql` é só histórico) |
 | `tests/` | Teste da função da newsletter (`newsletter.test.cjs`) |
@@ -85,6 +85,15 @@ python3 scripts/gerar_paginas_emendas.py --data tmp/d1 --repo .
 
 `static/_redirects` manda `/problemas/` e tudo em `/problemas/*` para `/prefeitos/acoes/` (301) desde 01/01/2027. A página `/prefeitos/acoes/` lê `data/mapa_acoes.json`; a página antiga `/problemas/relatar/` e o endpoint `/api/relato` não existem mais.
 
+
+## Navegação e achabilidade (02/01/2027)
+
+- Menu principal: Legislativo, Executivo, Leis, Diário Oficial, Contas, Quem representa, Eleições.
+- Subnavegação do Executivo: Prefeitos, Secretarias e contato, Estrutura administrativa, Canais da cidade, Ações e anúncios — aparece em `/prefeitos/`, `/secretarias/`, `/estrutura-administrativa/` e `/canais-da-cidade/`.
+- Home: seção "O que tem no site" com cartões em linguagem simples, agrupados em Prefeitura e cidade, Câmara Municipal, Leis e documentos, Dinheiro público, Representação e acompanhe.
+- Rodapé: quatro colunas com Legislativo, Executivo, Contas e documentos, Leis e mais.
+- Regra: toda página nova precisa entrar no menu ou na subnavegação da sua seção, na seção "O que tem no site" da home e no rodapé. Página nova não fica só no rodapé.
+
 ## Tema e marca
 
 Tema claro em papel e verde pinheiro: fundo `#F7F4EC`, superfícies `#FFFFFF`, bordas `#E3DDCF`, texto `#1C1F1D`, secundário `#5C6660`, verde `#1E4D33`, link `#1F6B45`, terracota `#B5533C` (só em aviso/alerta). CSS em `static/css/estilo.css` e `polimento.css`; marca em `static/brand/` (escudo do brasão recortado da foto oficial, favicon e og-card claro 1200×630 com `og:image` no `baseof.html`).
@@ -95,12 +104,13 @@ Tema claro em papel e verde pinheiro: fundo `#F7F4EC`, superfícies `#FFFFFF`, b
 - Número grande em destaque tem que caber no celular sem quebrar.
 - Diário Oficial sem ícone repetido em cada cartão: só o número da edição em destaque.
 - Filtro e estatística na mesma página, sem obrigar a abrir página atrás de página (tipo → ano → estatística).
+- Páginas de dados do TCE e de cruzamentos (TRE, IBGE, CNES etc.): resumo em cartões no topo com números e links para as seções, cada bloco com o que é, período e fonte, e tabela com rolagem no celular; nunca jogar a tabela crua sem explicação.
 
 ## Onde cada dado vive
 
 - Normas, dispositivos, proposições, sessões, presenças, votações, vereadores, Diário, contratos, emendas e Diário da Câmara: **D1 `pinheiro-dados`** (fontes originais citadas em cada página).
 - Quem representa Pinheiro (63 parlamentares do MA, TSE 2026): `static/data/quem-representa-{sen,fed,est}.json` e fichas em `content/quem-representa/`; as 4 tabelas do D1 (`parlamentar_ma`, `parlamentar_eleicao_ma`, `parlamentar_bem_ma`, `emendas_parlamentares_ma`) estão carregadas desde 01/01/2027.
-- Secretarias, estrutura administrativa e canais da cidade: `content/secretarias.md`, `content/estrutura-administrativa.md`, `content/canais-da-cidade.md` (titulares do DO nº 0163 e contatos oficiais conferidos em 02/01/2027).
+- Secretarias, estrutura administrativa e canais da cidade: `content/secretarias.md` + `data/secretarias.json` + `layouts/secretarias/single.html` + `layouts/partials/secretaria-card.html` (cartões por pessoa; foto em `static/img/secretarias/<slug>.jpg` só entra depois da aprovação do Sivaldo), `content/estrutura-administrativa.md`, `content/canais-da-cidade.md` + `data/canais.json` + `layouts/canais-da-cidade/single.html` (titulares do DO nº 0163 e contatos oficiais conferidos em 02/01/2027).
 - Ações e anúncios da Prefeitura: `data/mapa_acoes.json`.
 - Estrutura da Câmara, precedentes do TCE e índice do Portal da Transparência: `data/*.json`.
 - Tributos municipais (ISS e alvará): `static/data/tributos/*.json`.
