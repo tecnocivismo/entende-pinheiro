@@ -3,50 +3,11 @@ title: "Secretarias e como falar com a Prefeitura"
 eyebrow: "Executivo · Prefeitura Municipal"
 lead: "Quem são os secretários e os canais oficiais para pedir, reclamar, tirar dúvida ou pedir informação pública — com o passo a passo de cada pedido."
 description: "Secretarias e secretários de Pinheiro (MA), canais de atendimento da Prefeitura, Ouvidoria, e-SIC e Fazenda, e como pedir cada coisa."
+type: "secretarias"
+nota: 'Titulares conforme a Estrutura do Governo Municipal publicada no Diário Oficial de Pinheiro nº 0163, de 18/11/2026 (confira a <a href="https://administracaopublica.com.br/downloads?n=06200745000180&amp;a=dr-a_c8df6bdd-4ed4-424d-82b4-089451c083e4.pdf" target="_blank" rel="noopener">publicação oficial</a>). Os contatos abaixo foram conferidos no site da Prefeitura e no site da Secretaria da Fazenda em 02/01/2027. O que cada pasta faz está descrito pelo nome e pelas atribuições típicas da pasta na estrutura municipal.'
 ---
 
-<span class="small">Titulares conforme a Estrutura do Governo Municipal publicada no Diário Oficial de Pinheiro nº 0163, de 18/11/2026 (confira a publicação oficial). Os contatos abaixo foram conferidos no site da Prefeitura e no site da Secretaria da Fazenda em 02/01/2027.</span>
-
-## Secretarias municipais
-
-<div class="est-tw" tabindex="0" role="region" aria-label="Secretarias e secretários"><table class="est-t">
-<thead><tr><th scope="col">Secretaria</th><th scope="col">Secretário(a)</th></tr></thead><tbody>
-<tr><td>Secretaria Municipal de Governo</td><td>Carlos Antônio Ramalho Ferreira</td></tr>
-<tr><td>Secretaria Municipal de Infraestrutura</td><td>Rodrigo Monteiro Costa</td></tr>
-<tr><td>Secretaria Municipal de Administração, Planejamento e Finanças</td><td>Carlos Alberto Costa da Luz</td></tr>
-<tr><td>Secretaria Municipal de Agricultura e Abastecimento</td><td>José Marques Soares Pinho</td></tr>
-<tr><td>Secretaria Municipal de Segurança, Trânsito e Transporte</td><td>Jorgivaldo dos Santos Mendes</td></tr>
-<tr><td>Secretaria Municipal de Esporte e Lazer</td><td>José Ribamar Brito</td></tr>
-<tr><td>Secretaria Municipal de Assistência e Desenvolvimento Social</td><td>Thalia Costa Liam</td></tr>
-<tr><td>Secretaria Municipal de Saúde</td><td>José Eduardo Pires Sarmento de Sá</td></tr>
-<tr><td>Secretaria Municipal de Meio Ambiente</td><td>Neuraci Colares Martins</td></tr>
-<tr><td>Secretaria Municipal de Educação</td><td>José Arlindo Silva Sousa</td></tr>
-<tr><td>Secretaria Municipal de Direitos Humanos, Família e Mulher</td><td>Tereza de Jesus Sarges Moreira</td></tr>
-<tr><td>Secretaria Municipal de Comunicação</td><td>Daniel dos Santos Pereira Costa</td></tr>
-<tr><td>Secretaria Municipal de Juventude</td><td>Josenilson de Jesus Silva Braga</td></tr>
-<tr><td>Secretaria Municipal de Indústria, Comércio e Energia</td><td>Cleia Ivania Silva</td></tr>
-<tr><td>Secretaria Municipal de Cultura</td><td>Sandro Henrique Lima</td></tr>
-<tr><td>Secretaria Municipal de Urbanismo e Habitação</td><td>Sinval Soares Marques</td></tr>
-<tr><td>Secretaria Municipal de Pesca</td><td>Márcia Mirella Silva Mello</td></tr>
-<tr><td>Secretaria Municipal de Promoção e Igualdade Racial</td><td>Raimundo Jobiel Ramalho Nunes</td></tr>
-<tr><td>Secretaria Municipal de Articulação Política</td><td>Madson Renan Cardoso</td></tr>
-<tr><td>Secretaria Municipal da Fazenda</td><td>Eliete de Fatima Soares Lopes</td></tr>
-<tr><td>Secretaria Municipal das Comunidades</td><td>Wanielle Serrão Vale</td></tr>
-<tr><td>Secretaria Municipal de Turismo</td><td>Leonardo Ferreira Lobato</td></tr>
-</tbody></table></div>
-
-## Gabinete, Procuradoria, Ouvidoria e Prefeitura
-
-<div class="est-tw" tabindex="0" role="region" aria-label="Gabinete, Procuradoria, Ouvidoria e Prefeito"><table class="est-t">
-<thead><tr><th scope="col">Órgão</th><th scope="col">Titular</th><th scope="col">Cargo</th></tr></thead><tbody>
-<tr><td>Prefeitura Municipal</td><td>André Leão Costa Silva</td><td>Prefeito Municipal</td></tr>
-<tr><td>Prefeitura Municipal</td><td>Paulo Emilio Dias Lobato</td><td>Vice-Prefeito Municipal</td></tr>
-<tr><td>Gabinete do Prefeito</td><td>Alexsandra Soares Costa</td><td>Chefe de Gabinete</td></tr>
-<tr><td>Procuradoria Geral do Município</td><td>Alam Xavier Silva</td><td>Procurador Geral do Município</td></tr>
-<tr><td>Ouvidoria Geral do Município</td><td>Luana Laimara Pinheiro Gomes</td><td>Ouvidora Geral do Município</td></tr>
-</tbody></table></div>
-
-<p class="small">O site oficial da Prefeitura também lista a Controladoria-Geral do Município e outros nomes de pasta; a relação acima é a do Diário Oficial nº 0163. Para ver a lista atualizada no portal oficial: <a href="https://pinheiro.ma.gov.br/">pinheiro.ma.gov.br</a>.</p>
+O site oficial da Prefeitura também lista a Controladoria-Geral do Município e outros nomes de pasta; a relação de titulares acima é a do Diário Oficial nº 0163. Na página oficial, a Secretaria de Pesca aparece com Paulo Emilio Dias Lobato (Vice-Prefeito) como titular; prevalece a lista do Diário Oficial. Para ver o portal oficial: <a href="https://pinheiro.ma.gov.br/">pinheiro.ma.gov.br</a>.
 
 ## Canais oficiais de atendimento
 

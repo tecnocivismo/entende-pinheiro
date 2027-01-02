@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- $d := site.Data.secretarias -}}
+<div class="wrap page">
+  <header class="pagehead">
+    {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Params.nota }}<p class="small">{{ . | safeHTML }}</p>{{ end }}
+
+  <section class="section" id="secretarias" style="padding-top:18px">
+    <div class="sec-head">
+      <h2>Secretarias municipais</h2>
+      <span class="small">{{ len (where $d.itens "grupo" "secretarias") }} pastas</span>
+    </div>
+    <div class="secards">
+      {{- range where $d.itens "grupo" "secretarias" }}
+      {{ partial "secretaria-card.html" (dict "item" . "padrao" $d.padrao) }}
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section" id="governo">
+    <div class="sec-head">
+      <h2>Gabinete, Procuradoria, Ouvidoria e Prefeitura</h2>
+      <span class="small">{{ len (where $d.itens "grupo" "governo") }} cargos</span>
+    </div>
+    <div class="secards">
+      {{- range where $d.itens "grupo" "governo" }}
+      {{ partial "secretaria-card.html" (dict "item" . "padrao" $d.padrao) }}
+      {{- end }}
+    </div>
+  </section>
+
+  {{- with .Content }}
+  <section class="section sec-conteudo">
+    <div class="prose">{{ . }}</div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}
