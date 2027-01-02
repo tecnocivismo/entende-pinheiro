@@ -31,8 +31,10 @@ Objetivo: expor o acervo de Pinheiro (o mesmo do D1 `pinheiro-dados`) a qualquer
 | `contratos` | contratos por ano, fornecedor e valor | `ano`, `fornecedor`, `limite` | `transparencia_contratos` |
 | `emendas` | emendas ao município (federais e especiais) | `ano`, `parlamentar`, `limite` | `emendas_parlamentares`, `emendas_parlamentares_ma` |
 | `julgamentos_externos` | julgamentos do TCE-MA por pessoa, processo e resultado | `orgao`, `tipo`, `pessoa`, `resultado`, `limite` | `julgamento_externo` |
+| `secretarias` | secretarias e órgãos do Executivo: competência, contato, endereço, horário, site e titulares | `q`, `tipo`, `limite` | `orgao`, `orgao_titular` |
+| `citacoes_orgao` | proposições e normas que citam uma secretaria/órgão, com trecho da evidência | `orgao`, `alvo_tipo`, `limite` | `orgao_vinculo`, `orgao`, `proposicoes`, `normas` |
 
-Fora da v1: busca livre em texto integral (`busca`), dados de pessoas físicas, relato de problemas (retirado do site), secretarias e canais da cidade (estão em `data/*.json`, não no D1).
+Fora da v1: busca livre em texto integral (`busca`), dados de pessoas físicas, relato de problemas (retirado do site) e canais da cidade (`data/canais.json`, fora do D1).
 
 ## Arquitetura
 
@@ -46,10 +48,10 @@ Fora da v1: busca livre em texto integral (`busca`), dados de pessoas físicas, 
 
 - **Endpoint:** <https://mcp.tecnocivismo.com.br/mcp> (Streamable HTTP, POST JSON-RPC; `initialize`, `tools/list`, `tools/call`, `ping`; sem estado e sem autenticação).
 - **Descoberta:** <https://mcp.tecnocivismo.com.br/.well-known/mcp.json>; contrato em <https://mcp.tecnocivismo.com.br/.well-known/mcp-tools.json> e [mcp/tools.json](mcp/tools.json).
-- **Saúde:** <https://mcp.tecnocivismo.com.br/health?full=1> — em 02/01/2027: `ok: true`, `db: ok`, `normas: 200`, `tools: 16`, `selftest_ok: true` (16/16 ferramentas com consulta de amostra OK).
-- **16 ferramentas** no ar (as 14 do plano + `listar_votacoes` e `julgamentos_externos`).
+- **Saúde:** <https://mcp.tecnocivismo.com.br/health?full=1> — em 02/01/2027: `ok: true`, `db: ok`, `normas: 201`, `tools: 18`, `selftest_ok: true` (18/18 ferramentas com consulta de amostra OK), servidor 1.1.0.
+- **18 ferramentas** no ar (as 14 do plano + `listar_votacoes`, `julgamentos_externos`, `secretarias` e `citacoes_orgao`), servidor 1.1.0.
 - **Domínio:** rota de Worker `mcp.tecnocivismo.com.br/*` + registro `AAAA mcp 100::` com proxy (a API de *custom domains* recusou o método com o token atual, código 10405; a rota + DNS resolveu). Workers.dev também está ligado (`mcp-tecnocivismo.tecnocivismo.workers.dev`).
 - **Rate limit:** no Worker (60/min e 10.000/dia por IP, `429` com `Retry-After`) e regra de zona `http_ratelimit` (10 requisições a cada 10 s, bloqueio de 10 s — limites do plano gratuito).
 - **Código:** `workers/mcp-tecnocivismo/worker.js` e `workers/mcp-tecnocivismo/wrangler.toml`; guia e exemplos em [mcp/README.md](mcp/README.md).
-- **Testes feitos:** todas as 16 ferramentas consultadas contra o D1 pelo `/health?full=1`; JSON-RPC (`initialize`, `tools/list`, `tools/call`, notificação, descoberta) testado localmente contra o mesmo código; links das páginas do site conferidos (sessão, norma, Diário).
-- **Ainda sem:** SSE/streaming (`GET /mcp` devolve 405), escrita, busca livre, secretarias/canais (fora do D1), métrica agregada de uso.
+- **Testes feitos:** todas as 18 ferramentas consultadas contra o D1 pelo `/health?full=1`; JSON-RPC (`initialize`, `tools/list`, `tools/call`, notificação, descoberta) testado localmente contra o mesmo código; links das páginas do site conferidos (sessão, norma, Diário).
+- **Ainda sem:** SSE/streaming (`GET /mcp` devolve 405), escrita, busca livre, canais da cidade (fora do D1) e métrica agregada de uso.
