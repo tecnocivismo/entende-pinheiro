@@ -1,0 +1,26 @@
+name: regenerar normas
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  regen:
+    if: contains(github.event.head_commit.message, 'regenerar normas')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar export e gerar páginas de normas
+        run: |
+          mkdir -p tmp/d1
+          curl -fsSL https://pub-3eda2201bb394590866d3cf4542e982c.r2.dev/dados/normas.json.gz -o tmp/d1/normas.json.gz
+          python3 -c "import gzip; open('tmp/d1/normas.json','wb').write(gzip.decompress(open('tmp/d1/normas.json.gz','rb').read()))"
+          python3 scripts/gerar_paginas_d1.py --data tmp/d1 --repo .
+      - name: Commit
+        run: |
+          git config user.name "pally"
+          git config user.email "pally@sivaldodavi.com.br"
+          git add content/normas content/normas-por-ano.md content/normas-por-tipo.md
+          git diff --cached --quiet || git commit -m "content: normas regeneradas — Lei 507 revogada e links de contexto (02/01/2027)"
+          git pull --rebase
+          git push
