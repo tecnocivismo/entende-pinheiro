@@ -8,16 +8,16 @@ a.mapalink:hover{border-color:var(--green-m)}
 a.mapalink b{font-size:14px;font-weight:700;color:var(--text);line-height:1.25}
 a.mapalink span{font-size:12.5px;color:var(--muted);line-height:1.4}
 
-/* secretarias e órgãos em cartões por pessoa */
-.secards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-article.secard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;overflow:hidden}
-.secard-foto{display:flex;justify-content:center;padding:18px 0 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
-.secard-foto img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid #BBD3C4;background:var(--surface)}
-.secard-corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.secargo{margin:0;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);line-height:1.35}
-.secnome{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--text);margin:0}
+/* secretarias e órgãos em cartões por pessoa: a foto sozinha no topo do cartão */
+.secards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+article.secard{display:flex;flex-direction:column;height:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;overflow:hidden}
+.secard-foto{overflow:hidden;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.secard-foto img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 18%;background:var(--surface-2)}
+.secard-corpo{flex:1;padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.secargo{margin:0;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);line-height:1.35;overflow-wrap:break-word;text-wrap:pretty}
+.secnome{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--text);margin:0;overflow-wrap:break-word;text-wrap:balance}
 .secargo-nome{font-size:12.5px;font-weight:600;color:var(--green);margin:0}
-.sefaz{font-size:13.5px;line-height:1.5;color:var(--text-2);margin:2px 0 0}
+.sefaz{font-size:13.5px;line-height:1.5;color:var(--text-2);margin:2px 0 0;text-wrap:pretty}
 .secard-info{display:flex;flex-direction:column;gap:6px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--text-2)}
 .secard-info div{display:grid;grid-template-columns:66px minmax(0,1fr);gap:6px}
 .secard-info dt{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:1px}
@@ -39,7 +39,7 @@ article.canalcard:hover{border-color:var(--green-m)}
 .canalcard .clink .semlink{color:var(--muted);font-weight:600}
 
 /* TCE: resumo e cartões de seção */
-.tce-resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.tce-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 a.tce-card{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;padding:13px 15px;transition:border-color .15s}
 a.tce-card:hover{border-color:var(--green-m)}
 a.tce-card .tce-num{font-family:var(--sans);font-size:22px;font-weight:800;line-height:1.1;color:var(--green)}
