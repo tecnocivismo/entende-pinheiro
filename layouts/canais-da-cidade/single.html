@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $d := site.Data.canais -}}
+<div class="wrap page">
+  <header class="pagehead">
+    {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Params.nota }}<p class="small">{{ . | safeHTML }}</p>{{ end }}
+
+  {{- range $d.grupos }}
+  <section class="canais-grupo" id="{{ .slug }}">
+    <div class="sec-head">
+      <h2>{{ .titulo }}</h2>
+      <span class="small">{{ .desc }}</span>
+    </div>
+    <div class="canais-grid">
+      {{- range .itens }}
+      <article class="canalcard">
+        <span class="ctipo">{{ .tipo }}</span>
+        <h3>{{ .nome }}</h3>
+        {{- with .canal }}<p class="ccanal">{{ . }}</p>{{ end }}
+        <p class="coferece">{{ .oferece }}</p>
+        <p class="clink">
+          {{- if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .url_label | default "Abrir" }} ↗</a>{{ end }}
+          {{- if .extra_url }} · <a href="{{ .extra_url }}" target="_blank" rel="noopener">{{ .extra_label | default "Abrir" }} ↗</a>{{ end }}
+          {{- if not .url }}<span class="semlink">Sem site informado</span>{{ end }}
+        </p>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</div>
+{{ end }}

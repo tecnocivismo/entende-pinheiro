@@ -1,0 +1,196 @@
+{
+  "grupos": [
+    {
+      "slug": "radios",
+      "titulo": "Rádios",
+      "desc": "Emissoras de rádio de Pinheiro e da região",
+      "itens": [
+        {
+          "nome": "Pericumã FM",
+          "tipo": "Rádio FM",
+          "canal": "105,1 FM · Sistema Pericumã",
+          "oferece": "Música, notícias e programas locais.",
+          "url": "https://www.sistemapericuma.com.br/",
+          "url_label": "sistemapericuma.com.br"
+        },
+        {
+          "nome": "Clube FM",
+          "tipo": "Rádio FM",
+          "canal": "90,9 FM · Sistema Pericumã",
+          "oferece": "Música, notícias e programas locais.",
+          "url": "https://www.sistemapericuma.com.br/",
+          "url_label": "sistemapericuma.com.br"
+        },
+        {
+          "nome": "Rádio Cultura",
+          "tipo": "Rádio FM",
+          "canal": "105,9 FM",
+          "oferece": "Música, notícias e programas locais.",
+          "url": "https://radioculturafm105.com/",
+          "url_label": "radioculturafm105.com"
+        },
+        {
+          "nome": "Pinheiro FM",
+          "tipo": "Rádio FM",
+          "canal": "103,3 FM",
+          "oferece": "Música, notícias e programas locais.",
+          "url": "https://radiopinheirofm.com.br/",
+          "url_label": "radiopinheirofm.com.br"
+        },
+        {
+          "nome": "Rádio comunitária",
+          "tipo": "Rádio comunitária",
+          "canal": "107,9 FM",
+          "oferece": "Rádio comunitária de Pinheiro.",
+          "url": "",
+          "url_label": ""
+        }
+      ]
+    },
+    {
+      "slug": "tv",
+      "titulo": "TV",
+      "desc": "Emissoras de televisão que cobrem Pinheiro",
+      "itens": [
+        {
+          "nome": "TV Pericumã",
+          "tipo": "TV aberta",
+          "canal": "Canal 9.1 · afiliada à Record",
+          "oferece": "Telejornalismo e programação local e regional.",
+          "url": "https://pericuma.com.br/",
+          "url_label": "pericuma.com.br",
+          "extra_url": "https://youtube.com/user/tvpericuma/videos",
+          "extra_label": "YouTube"
+        },
+        {
+          "nome": "TV Pinheiro",
+          "tipo": "TV aberta",
+          "canal": "Canal 16.1 · afiliada à Band",
+          "oferece": "Programação local de Pinheiro.",
+          "url": "https://youtube.com/@tvpinheirohd11.1",
+          "url_label": "YouTube @tvpinheirohd11.1"
+        },
+        {
+          "nome": "TV Difusora",
+          "tipo": "TV aberta",
+          "canal": "Canal 3.1 · SBT",
+          "oferece": "Notícias e programação do Maranhão.",
+          "url": "https://idifusora.com/",
+          "url_label": "idifusora.com"
+        },
+        {
+          "nome": "TV Mirante Cocais",
+          "tipo": "TV aberta",
+          "canal": "Canal 19.1 · Globo",
+          "oferece": "Notícias do Maranhão e da região dos Cocais.",
+          "url": "https://redeglobo.globo.com/ma/tvmirante/index.html",
+          "url_label": "tvmirante (Globo)"
+        }
+      ]
+    },
+    {
+      "slug": "blogs",
+      "titulo": "Blogs e sites de notícia",
+      "desc": "Veículos locais que acompanham Pinheiro",
+      "itens": [
+        {
+          "nome": "Blog do Gustavo Lopes",
+          "tipo": "Blog",
+          "canal": "Site",
+          "oferece": "Notícias e opinião sobre Pinheiro.",
+          "url": "https://gustavo45.blogspot.com/",
+          "url_label": "gustavo45.blogspot.com"
+        },
+        {
+          "nome": "Blog do Paulinho Castro",
+          "tipo": "Blog",
+          "canal": "Site",
+          "oferece": "Notícias e opinião sobre Pinheiro.",
+          "url": "https://paulinhocastro.blogspot.com/",
+          "url_label": "paulinhocastro.blogspot.com"
+        },
+        {
+          "nome": "Blog do Wellington Sérgio",
+          "tipo": "Blog",
+          "canal": "Site",
+          "oferece": "Notícias e opinião sobre Pinheiro.",
+          "url": "https://blogdowellingtonsergio.com.br/",
+          "url_label": "blogdowellingtonsergio.com.br"
+        },
+        {
+          "nome": "Blog do Vandoval Rodrigues",
+          "tipo": "Blog",
+          "canal": "Site",
+          "oferece": "Notícias e opinião sobre Pinheiro.",
+          "url": "https://vandovalrodrigues.com/",
+          "url_label": "vandovalrodrigues.com"
+        },
+        {
+          "nome": "Blog O Municipalista",
+          "tipo": "Blog",
+          "canal": "Site",
+          "oferece": "Notícias e opinião sobre gestão pública e municípios.",
+          "url": "https://omunicipalista.com/",
+          "url_label": "omunicipalista.com"
+        },
+        {
+          "nome": "iMirante — Pinheiro",
+          "tipo": "Portal de notícias",
+          "canal": "Site",
+          "oferece": "Notícias do Maranhão e de Pinheiro.",
+          "url": "https://imirante.com/pinheiro",
+          "url_label": "imirante.com/pinheiro"
+        }
+      ]
+    },
+    {
+      "slug": "oficiais",
+      "titulo": "Canais oficiais do município",
+      "desc": "Órgãos públicos de Pinheiro",
+      "itens": [
+        {
+          "nome": "Prefeitura de Pinheiro",
+          "tipo": "Canal oficial",
+          "canal": "Site oficial",
+          "oferece": "Notícias, serviços e o Fale Conosco da Prefeitura.",
+          "url": "https://pinheiro.ma.gov.br/",
+          "url_label": "pinheiro.ma.gov.br",
+          "extra_url": "https://pinheiro.ma.gov.br/fale-conosco",
+          "extra_label": "Fale conosco"
+        },
+        {
+          "nome": "Câmara Municipal de Pinheiro",
+          "tipo": "Canal oficial",
+          "canal": "Site oficial",
+          "oferece": "Sessões, leis e o trabalho dos vereadores.",
+          "url": "https://pinheiro.ma.leg.br/",
+          "url_label": "pinheiro.ma.leg.br"
+        },
+        {
+          "nome": "Portal da Transparência",
+          "tipo": "Canal oficial",
+          "canal": "Site oficial",
+          "oferece": "Contas, contratos, servidores, diário e pedidos de informação.",
+          "url": "https://transparencia.pinheiro.ma.gov.br/",
+          "url_label": "transparencia.pinheiro.ma.gov.br"
+        },
+        {
+          "nome": "Diário Oficial",
+          "tipo": "Canal oficial",
+          "canal": "Edições no portal",
+          "oferece": "Edições do Diário Oficial do Município.",
+          "url": "https://transparencia.pinheiro.ma.gov.br/index.php?class=diario_home",
+          "url_label": "edições no portal"
+        },
+        {
+          "nome": "Secretaria da Fazenda",
+          "tipo": "Canal oficial",
+          "canal": "Site próprio",
+          "oferece": "IPTU, ISS, alvará, NFS-e e certidões.",
+          "url": "https://fazenda.pinheiro.ma.gov.br/",
+          "url_label": "fazenda.pinheiro.ma.gov.br"
+        }
+      ]
+    }
+  ]
+}
