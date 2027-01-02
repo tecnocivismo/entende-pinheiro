@@ -20,6 +20,5 @@ Site estático em **Hugo** no **Cloudflare Pages**, lendo o banco D1 `pinheiro-d
 
 - [ARQUITETURA.md](docs/ARQUITETURA.md) — como o site é feito: pastas, tabelas do D1, APIs, scripts, tema e marca, como atualizar e publicar
 - [PENDENCIAS.md](docs/PENDENCIAS.md) — o que o site tem hoje, o que está em aberto e o que adicionar depois, em ordem de utilidade
-- [CARDS.md](docs/CARDS.md) — cards para redes (Story/Status 9:16 e X 16:9): JSON, gerador em `scripts/gerar_cards.py` e página `/cards/`
 - [DIARIO.md](docs/DIARIO.md) — Diário Oficial no D1: tabelas, scripts e vínculo ato ↔ norma
 - [MIGRACAO-SITES-ANTIGOS.md](docs/MIGRACAO-SITES-ANTIGOS.md) — o que cada repositório antigo tinha, para onde foi e o que ficou de fora
