@@ -1,0 +1,39 @@
+{{- if .IsHome -}}
+<script type="application/ld+json">{{ (dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" "Entende Pinheiro"
+  "alternateName" "Entende Pinheiro — leis, Câmara e Diário Oficial de Pinheiro (MA)"
+  "url" .Site.BaseURL
+  "inLanguage" "pt-BR"
+  "description" (.Site.Params.description | default "Leis, Câmara, Executivo e contas públicas de Pinheiro (MA), explicado em linguagem simples.")
+  "publisher" (dict "@type" "Organization" "name" "Entende Pinheiro" "url" .Site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("/brand/og-card.png" | absURL)))
+  "potentialAction" (dict "@type" "SearchAction" "target" (printf "%sbusca/?q={search_term_string}" .Site.BaseURL) "query-input" "required name=search_term_string")
+) | jsonify | safeJS }}</script>
+{{- else if and (eq .Section "normas") .Params.norma_id -}}
+{{- $n := dict
+  "@context" "https://schema.org"
+  "@type" "Legislation"
+  "name" (partial "nome-norma.html" .)
+  "legislationIdentifier" (.Params.numero | default .Params.norma_id)
+  "legislationType" (.Params.tipo_label | default "Norma municipal")
+  "description" (.Params.ementa | default .Title)
+  "inLanguage" "pt-BR"
+  "url" .Permalink
+  "legislativeBody" (dict "@type" "GovernmentOrganization" "name" "Câmara Municipal de Pinheiro" "address" (dict "@type" "PostalAddress" "addressLocality" "Pinheiro" "addressRegion" "MA" "addressCountry" "BR"))
+-}}
+{{- with .Params.data_iso -}}{{- $n = merge $n (dict "datePublished" .) -}}{{- else -}}{{- with $.Params.data -}}{{- $n = merge $n (dict "datePublished" .) -}}{{- end -}}{{- end -}}
+{{- with .Params.pdf_url -}}{{- $n = merge $n (dict "sameAs" .) -}}{{- end -}}
+<script type="application/ld+json">{{ $n | jsonify | safeJS }}</script>
+{{- else if and (eq .Section "vereadores") (eq .Params.tipo_pagina "vereador") -}}
+{{- $p := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" .Title
+  "jobTitle" "Vereador(a)"
+  "url" .Permalink
+  "memberOf" (dict "@type" "GovernmentOrganization" "name" "Câmara Municipal de Pinheiro")
+-}}
+{{- with .Params.partido -}}{{- $p = merge $p (dict "affiliation" (dict "@type" "Organization" "name" .)) -}}{{- end -}}
+<script type="application/ld+json">{{ $p | jsonify | safeJS }}</script>
+{{- end -}}

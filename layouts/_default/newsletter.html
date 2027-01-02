@@ -1,63 +1,78 @@
 {{ define "main" }}
-<div class="wrap page">
+<div class="wrap page nl-page">
   <header class="pagehead">
     <p class="eyebrow">Newsletter</p>
-    <h1>{{ .Title }}</h1>
-    <p class="lead">O que a Câmara de Pinheiro decidiu na semana e um artigo a cada duas semanas — direto no seu e-mail, de graça.</p>
+    <h1>O que Pinheiro decide, explicado no seu e-mail</h1>
+    <p class="lead">Toda sexta-feira, o resumo da Câmara Municipal de Pinheiro, e um artigo a cada duas semanas, em linguagem simples. É grátis e você sai quando quiser.</p>
   </header>
 
-  <div class="ncards">
-    <article class="card">
-      <span class="date">Toda sexta-feira</span>
-      <h3>Câmara de Pinheiro — resumo da semana</h3>
-      <p>O que os vereadores decidiram, como cada um votou e o que muda na prática para quem mora em Pinheiro. Texto direto, com link para a lei e para a sessão.</p>
-    </article>
-    <article class="card">
-      <span class="date">A cada duas semanas, na segunda</span>
-      <h3>Artigo</h3>
-      <p>Um artigo para ler com calma, sobre direito, política e cultura digital, em linguagem clara.</p>
-    </article>
-  </div>
-
-  <div class="searchbox" style="max-width:780px">
-    <h2 style="font-size:22px">Assine</h2>
-    <p class="hint" style="margin-bottom:16px">Coloque seu e-mail. É grátis e pode sair quando quiser, pelo link que vem no fim de cada e-mail.</p>
-    <form id="newsletter-form" class="nform">
+  <section class="nl-hero" aria-labelledby="nl-assine">
+    <div class="nl-hero-txt">
+      <h2 id="nl-assine">Assine em uma linha</h2>
+      <p>Digite seu e-mail. Não pedimos mais nada.</p>
+      <ul class="nl-promessas">
+        <li>No máximo um e-mail por semana.</li>
+        <li>Cada item com o link da lei e da sessão.</li>
+        <li>Sair é um clique, pelo link no fim do e-mail.</li>
+      </ul>
+    </div>
+    <form id="newsletter-form" class="nl-form" novalidate>
       <label for="newsletter-email">Seu e-mail</label>
-      <input id="newsletter-email" name="email" type="email" required maxlength="320" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com">
+      <div class="nl-campo">
+        <input id="newsletter-email" name="email" type="email" required maxlength="320" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com">
+        <button type="submit" class="nl-btn">Quero receber</button>
+      </div>
       <div class="hp" aria-hidden="true">
         <label for="newsletter-website">Não preencha este campo</label>
         <input id="newsletter-website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
-      <button type="submit" class="btn">Quero receber</button>
+      <p id="newsletter-status" class="nl-status" role="status" aria-live="polite"></p>
+      <p class="nl-fine">O endereço fica só para enviar a newsletter. Nada de propaganda nem de terceiros.</p>
     </form>
-    <p id="newsletter-status" class="nstatus" role="status" aria-live="polite"></p>
-  </div>
+  </section>
 
-  <p style="margin:22px 0 0;font-size:14px;color:var(--muted)">Para conferir o que já foi decidido, veja as <a href="/sessoes/" style="color:var(--accent)">sessões</a> e as <a href="/normas/" style="color:var(--accent)">leis</a> no site.</p>
+  <section class="nl-edicoes" aria-label="O que você recebe">
+    <article class="nl-card">
+      <span class="nl-tag">Sexta-feira</span>
+      <h3>Câmara de Pinheiro — o resumo da semana</h3>
+      <p>O que os vereadores decidiram na semana, como cada um votou e o que muda na prática para quem mora em Pinheiro. Cada item com o link da lei e da sessão.</p>
+    </article>
+    <article class="nl-card">
+      <span class="nl-tag">A cada duas semanas, na segunda</span>
+      <h3>Artigo</h3>
+      <p>Um texto para ler com calma sobre direito, política e cultura digital, em linguagem clara, com as fontes citadas.</p>
+    </article>
+  </section>
+
+  <section class="nl-exemplo">
+    <h2>Como é um e-mail</h2>
+    <p>Texto limpo, sem imagem pesada e sem propaganda: título, os pontos em blocos curtos, o voto de cada vereador quando a votação é nominal e os links para conferir no site.</p>
+    <p class="nl-links">Quer ver antes? Os assuntos são os mesmos das páginas de <a href="/sessoes/">sessões</a>, <a href="/votacoes/">votações</a> e <a href="/normas/">leis</a>.</p>
+  </section>
 </div>
 
 <script>
 (function () {
   var form = document.getElementById('newsletter-form');
   if (!form) return;
+  var campo = document.getElementById('newsletter-email');
+  var isca = document.getElementById('newsletter-website');
   var status = document.getElementById('newsletter-status');
   var button = form.querySelector('button[type="submit"]');
-  function show(text, ok) {
+  function show(text, kind) {
     status.textContent = text;
-    status.style.color = ok ? '#1F6B45' : '#9C3F2A';
+    status.className = 'nl-status' + (kind ? ' ' + kind : '');
   }
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    var email = form.email.value.trim();
-    var website = form.website ? form.website.value : '';
-    if (!email) { show('Digite seu e-mail.', false); return; }
+    var email = campo.value.trim();
+    if (!email || campo.checkValidity() === false) { show('Confira o e-mail e tente de novo.', 'erro'); campo.focus(); return; }
     button.disabled = true;
-    show('Enviando...', true);
+    show('Enviando...', '');
     fetch('/api/newsletter', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, website: website })
+      body: JSON.stringify({ email: email, website: isca ? isca.value : '' })
     }).then(function (response) {
       return response.json().catch(function () { return {}; }).then(function (data) {
         return { ok: response.ok && data && data.ok, error: data && data.error };
@@ -65,12 +80,12 @@
     }).then(function (result) {
       if (result.ok) {
         form.reset();
-        show('Pronto. Seu e-mail entrou na lista.', true);
+        show('Pronto. Seu e-mail entrou na lista.', 'ok');
       } else {
-        show(typeof result.error === 'string' && result.error ? result.error : 'Não deu para inscrever agora. Tente de novo daqui a pouco.', false);
+        show(typeof result.error === 'string' && result.error ? result.error : 'Não deu para inscrever agora. Tente de novo daqui a pouco.', 'erro');
       }
     }).catch(function () {
-      show('Não deu para inscrever agora. Confira a conexão e tente de novo.', false);
+      show('Não deu para inscrever agora. Confira a conexão e tente de novo.', 'erro');
     }).then(function () {
       button.disabled = false;
     });

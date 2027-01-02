@@ -76,7 +76,7 @@ export async function onRequest(context) {
 
   let res;
   try {
-    res = await fetch(RESEND_CONTACTS, {
+    const opts = {
       method: "POST",
       headers: {
         authorization: `Bearer ${key}`,
@@ -87,10 +87,14 @@ export async function onRequest(context) {
         unsubscribed: false,
         segments: [{ id: segmentId }],
       }),
-    });
+    };
+    if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) {
+      opts.signal = AbortSignal.timeout(10000);
+    }
+    res = await fetch(RESEND_CONTACTS, opts);
   } catch (_) {
     return json(
-      { ok: false, error: "A inscrição está fora do ar agora. Tente de novo daqui a pouco." },
+      { ok: false, error: "A inscrição está fora do ar agora. Tente de novo daqui a pouco.", code: "network" },
       502
     );
   }
@@ -102,7 +106,7 @@ export async function onRequest(context) {
     detail = await res.text();
   } catch (_) {}
 
-  if (res.status === 409 || /already[\s_-]?exists/i.test(detail)) {
+  if (res.status === 409 || ((res.status === 400 || res.status === 422) && /already[\s_-]?exists|contact already/i.test(detail))) {
     return json({ ok: true });
   }
   if (res.status === 429) {
@@ -112,7 +116,7 @@ export async function onRequest(context) {
     );
   }
   return json(
-    { ok: false, error: "A inscrição está fora do ar agora. Tente de novo daqui a pouco." },
+    { ok: false, error: "A inscrição está fora do ar agora. Tente de novo daqui a pouco.", code: res.status },
     502
   );
 }

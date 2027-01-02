@@ -1,0 +1,33 @@
+/* Newsletter — página de assinatura (seção em terracota sobre o papel e o verde do site) */
+.nl-page{--nl:#B5533C;--nl-dark:#8A4A34;--nl-soft:#F8E7E1;max-width:980px}
+.nl-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-md);margin:6px 0 26px}
+.nl-hero-txt{background:var(--nl);color:#FBF7EF;padding:28px 30px;display:flex;flex-direction:column;gap:10px}
+.nl-hero-txt h2{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.15;font-weight:900}
+.nl-hero-txt p{font-size:15px;line-height:1.55;color:rgba(251,247,239,.94)}
+.nl-promessas{list-style:none;display:grid;gap:7px;margin:6px 0 0;padding:0;font-size:14.5px}
+.nl-promessas li{position:relative;padding-left:22px;line-height:1.45}
+.nl-promessas li:before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%;background:#FBF7EF;opacity:.85}
+.nl-form{padding:28px 30px;display:flex;flex-direction:column;gap:10px}
+.nl-form label{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nl-campo{display:flex;gap:10px;flex-wrap:wrap}
+.nl-campo input{flex:1 1 200px;min-width:0;padding:14px 15px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:inherit}
+.nl-campo input:focus-visible{border-color:var(--nl);outline:2px solid var(--nl);outline-offset:1px}
+.nl-campo input::placeholder{color:#8A938D}
+.nl-btn{background:var(--green);color:var(--accent-ink);font-weight:700;font-size:15px;padding:14px 22px;border-radius:12px;border:0;cursor:pointer;white-space:nowrap}
+.nl-btn:hover{background:var(--green-d)}
+.nl-btn[disabled]{opacity:.65;cursor:wait}
+.nl-status{margin:4px 0 0;min-height:1.4em;font-size:15px;font-weight:600;line-height:1.4}
+.nl-status.ok{color:var(--accent)}
+.nl-status.erro{color:var(--red-l)}
+.nl-fine{font-size:12.5px;color:var(--muted);line-height:1.5}
+.nl-edicoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 26px}
+.nl-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--nl);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.nl-card .nl-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nl-dark);background:var(--nl-soft);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.nl-card h3{font-family:var(--serif);font-size:20px;line-height:1.25;margin:0 0 8px}
+.nl-card p{font-size:14.5px;color:var(--text-2);line-height:1.55}
+.nl-exemplo{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.nl-exemplo h2{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.nl-exemplo p{font-size:15px;color:var(--text-2);line-height:1.55;max-width:70ch}
+.nl-links{margin-top:10px}
+.nl-links a{color:var(--accent);font-weight:600}
+@media (max-width:760px){.nl-hero{grid-template-columns:1fr}.nl-edicoes{grid-template-columns:1fr}.nl-hero-txt,.nl-form{padding:22px 20px}}
