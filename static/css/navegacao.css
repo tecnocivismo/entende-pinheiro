@@ -39,7 +39,7 @@ article.canalcard:hover{border-color:var(--green-m)}
 .canalcard .clink .semlink{color:var(--muted);font-weight:600}
 
 /* TCE: resumo e cartões de seção */
-.tce-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.tce-resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
 a.tce-card{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;padding:13px 15px;transition:border-color .15s}
 a.tce-card:hover{border-color:var(--green-m)}
 a.tce-card .tce-num{font-family:var(--sans);font-size:22px;font-weight:800;line-height:1.1;color:var(--green)}
