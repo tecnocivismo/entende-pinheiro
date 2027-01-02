@@ -21,15 +21,19 @@
   <a href="/vereadores/"{{ if hasPrefix $p "/vereadores/" }} class="on"{{ end }}>Vereadores<span class="cnt">{{ $nv }}</span></a>
   <a href="/estatisticas/"{{ if hasPrefix $p "/estatisticas/" }} class="on"{{ end }}>Estatísticas</a>
 </div></div>
-{{- else if hasPrefix $p "/prefeitos/" -}}
+{{- else if or (hasPrefix $p "/prefeitos/") (hasPrefix $p "/secretarias/") (hasPrefix $p "/estrutura-administrativa/") (hasPrefix $p "/canais-da-cidade/") -}}
 <div class="subnav"><div class="wrap">
   <span class="snav-label">Executivo</span>
-  <a href="/prefeitos/"{{ if eq $p "/prefeitos/" }} class="on"{{ end }}>Prefeitos</a>
+  <a href="/prefeitos/"{{ if and (hasPrefix $p "/prefeitos/") (not (hasPrefix $p "/prefeitos/acoes/")) }} class="on"{{ end }}>Prefeitos</a>
+  <a href="/secretarias/"{{ if hasPrefix $p "/secretarias/" }} class="on"{{ end }}>Secretarias e contato</a>
+  <a href="/estrutura-administrativa/"{{ if hasPrefix $p "/estrutura-administrativa/" }} class="on"{{ end }}>Estrutura administrativa</a>
+  <a href="/canais-da-cidade/"{{ if hasPrefix $p "/canais-da-cidade/" }} class="on"{{ end }}>Canais da cidade</a>
   <a href="/prefeitos/acoes/"{{ if hasPrefix $p "/prefeitos/acoes/" }} class="on"{{ end }}>Ações e anúncios</a>
 </div></div>
-{{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") (hasPrefix $p "/fazenda/") (hasPrefix $p "/contratos/") (hasPrefix $p "/obras/") (hasPrefix $p "/tce/") (hasPrefix $p "/transparencia/") -}}
+{{- else if or (hasPrefix $p "/contas/") (hasPrefix $p "/orcamento-2027/") (hasPrefix $p "/quanto-eu-pago/") (hasPrefix $p "/emendas/") (hasPrefix $p "/fazenda/") (hasPrefix $p "/contratos/") (hasPrefix $p "/obras/") (hasPrefix $p "/tce/") (hasPrefix $p "/transparencia/") (hasPrefix $p "/indicadores/") -}}
 <div class="subnav"><div class="wrap">
   <span class="snav-label">Contas</span>
+  <a href="/contas/"{{ if eq $p "/contas/" }} class="on"{{ end }}>Visão geral</a>
   <a href="/orcamento-2027/"{{ if hasPrefix $p "/orcamento-2027/" }} class="on"{{ end }}>Orçamento 2027</a>
   <a href="/quanto-eu-pago/"{{ if hasPrefix $p "/quanto-eu-pago/" }} class="on"{{ end }}>Quanto eu pago</a>
   <a href="/indicadores/"{{ if hasPrefix $p "/indicadores/" }} class="on"{{ end }}>Indicadores</a>
