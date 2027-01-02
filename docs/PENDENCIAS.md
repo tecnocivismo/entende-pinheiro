@@ -7,7 +7,7 @@
 
 | Seção | Caminho | O que mostra |
 | --- | --- | --- |
-| Início | `/` | banners das seis seções, contadores e busca |
+| Início | `/` | banners das seis seções, seção "O que tem no site" com cartões por grupo, contadores e busca |
 | Legislativo | `/camara/` | visão geral; subnavegação Sessões, Proposições, Vereadores, Votações, Estatísticas |
 | Sessões | `/sessoes/` | 254 sessões (2023: 24, 2024: 61, 2025: 83, 2026: 86 — 82 ordinárias, 3 extraordinárias e 1 solene), com pauta, presença e votações |
 | Proposições | `/proposicoes/` | 1.975 proposições em página única com filtros na hora, cartões de tipo e estatísticas; as antigas páginas por tipo/ano redirecionam para a lista filtrada |
@@ -17,9 +17,9 @@
 | Quem representa | `/quem-representa/` | 63 parlamentares do Maranhão (3 senadores, 18 federais, 42 estaduais) em fichas com bens, votos em Pinheiro, emendas e leis de contexto; dados em `static/data/quem-representa-{sen,fed,est}.json` e nas 4 tabelas do D1 (carregadas em 01/01/2027) |
 | Executivo | `/prefeitos/` | 3 prefeitos |
 | Ações e anúncios da Prefeitura | `/prefeitos/acoes/` | 31 registros de `data/mapa_acoes.json` |
-| Secretarias e contato | `/secretarias/` | 22 secretarias e 5 órgãos do Executivo com titulares (Diário nº 0163, 18/11/2026) e os canais oficiais da Prefeitura, Ouvidoria, e-SIC e Fazenda, com o passo a passo de cada pedido |
+| Secretarias e contato | `/secretarias/` | 22 secretarias e 6 órgãos do Executivo (inclui a Controladoria-Geral, listada no site da Prefeitura) em cartões por pessoa (nome, pasta, o que a pasta faz, contato, horário e endereço; titulares do Diário nº 0163, 18/11/2026), mais os canais oficiais, Ouvidoria, e-SIC e Fazenda com o passo a passo de cada pedido. Fotos ainda não publicadas (regra: só depois do sim do Sivaldo) |
 | Estrutura administrativa | `/estrutura-administrativa/` | organograma, hierarquia e a quem recorrer (secretaria → Ouvidoria → Gabinete → Procuradoria/CGM; fora: Câmara, TCE, MP, Justiça) |
-| Canais da cidade | `/canais-da-cidade/` | blogs, TVs, rádios de Pinheiro e canais oficiais (utilidade pública) |
+| Canais da cidade | `/canais-da-cidade/` | cartões agrupados por rádio, TV, blogs e canais oficiais, com nome, tipo, frequência/canal, o que oferece e link (`data/canais.json`) |
 | Leis | `/normas/` | 200 normas em cartões com filtros na hora, busca no texto em `/busca/` e páginas com texto integral e PDF oficial quando há |
 | Diário Oficial | `/diario/` | 165 edições de 2026 (161 do Executivo e 4 do Legislativo), com 709 atos e o vínculo ato ↔ norma (214) |
 | Diário da Câmara | `/diario/camara/` | 249 edições de 2026, lista por mês com o link do PDF oficial (`data/diario_camara.json`) |
@@ -69,8 +69,9 @@ O relato de problemas foi retirado em 01/01/2027: não há página, formulário 
 - `/eleicoes/`: a tabela "Câmara atual x eleições" passou a partir de `autores` (um perfil por autor), fechando a duplicação de Zé Filho ("José Maria Naziazeno" e "José Maria Naziazeno Filho") e recuperando o perfil que faltava (Edmilson Silva) — 33 perfis.
 - Página do vereador: seção "Mesa diretora e comissões" com os anos de Mesa e as comissões (cargo e comissão), gerados por `gerar_vereadores_extras.py` a partir de `mesa_diretora`, `comissoes` e `comissao_membros` (elo por `nome_chave`) e gravados em `data/vereadores_orgaos.json`. Redes sociais de vereador não existem no D1 nem no PocketBase (conferido em 02/01/2027).
 - Script `scripts/coletar_eleicoes_tse.py` criado (coletor reproduzível TSE 2024 → SQL de upsert).
-- Páginas novas: `/secretarias/`, `/estrutura-administrativa/`, `/canais-da-cidade/` (a relação dos 27 titulares do Executivo está embutida em `/secretarias/`).
+- Páginas novas: `/secretarias/`, `/estrutura-administrativa/`, `/canais-da-cidade/` (a relação dos titulares do Executivo está na base de `/secretarias/`).
 - Triagem interna (`triagem`): 6 linhas novas (ids 5–10) com normas antigas/caducas — Plano Diretor (Lei 2.467/2008, revisão decenal vencida; Sivaldo informou PL em andamento, não localizado no acervo), Código de Posturas (Lei 507/1978; PLO-004/2026 aprovado), Código Tributário (Lei 989/1993 alterada pela 1.286/2003; PLO-020/2026 aprovado), Código de Obras (1988, sem PL localizado), Estatuto do Servidor (Lei 2.580/2011, sem PL localizado) e Requerimento 009/2025. Nunca vão para página/API pública.
+- Navegação e achabilidade (02/01/2027): menu Executivo ganhou subnavegação com Secretarias, Estrutura administrativa e Canais da cidade; home ganhou a seção "O que tem no site" com cartões por grupo; rodapé reorganizado em quatro colunas; `/secretarias/` e `/canais-da-cidade/` refeitas em cartões; regra visual para páginas de TCE e de cruzamentos (TRE, IBGE, CNES etc.) registrada em ARQUITETURA. Página nova segue a regra de entrar no menu/subnavegação, na home e no rodapé.
 - Linguagem interna tirada do texto visível de Estatísticas, Votações, Emendas e páginas dos prefeitos (sem "D1", "pinheiro-dados", "Cloudflare"). Conferida de novo em 02/01/2027: nenhuma ocorrência visível; a página 404 está limpa (busca e links de volta).
 
 ## Lacunas da auditoria (cópia local do D1, 02/01/2027)
