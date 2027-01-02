@@ -7,6 +7,7 @@
 <title>{{ if .IsHome }}Entende Pinheiro — leis, Câmara e Diário Oficial de Pinheiro (MA){{ else }}{{ .Title }} · Entende Pinheiro{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta name="theme-color" content="#F7F4EC">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/brand/escudo.svg" type="image/svg+xml">
@@ -32,6 +33,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Entende Pinheiro · Pinheiro (MA)">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ if .IsHome }}Entende Pinheiro — o que Pinheiro decide, explicado{{ else }}{{ .Title }} · Entende Pinheiro{{ end }}">
+<meta name="twitter:description" content="{{ $desc }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
@@ -40,6 +43,7 @@
 <link rel="stylesheet" href="/css/doclinks.css">
 <link rel="stylesheet" href="/css/secoes.css">
 <link rel="stylesheet" href="/css/newsletter.css">
+<link rel="stylesheet" href="/css/melhorias.css">
 {{ partial "jsonld.html" . }}
 </head>
 <body>
