@@ -1,0 +1,39 @@
+/* Arquivo de newsletters: lista (/newsletters/) e edição de cada e-mail (/newsletters/<slug>/) */
+.nl-arq{max-width:920px}
+.nl-arq-cta{margin:14px 0 0}
+.nl-arq-list{display:grid;gap:16px}
+.nl-arq-item{background:var(--surface);border:1px solid var(--line);border-left:4px solid #B5533C;border-radius:14px;padding:20px 22px;box-shadow:var(--shadow-sm);transition:border-color .18s,transform .18s,box-shadow .18s}
+.nl-arq-item:hover{border-color:#BCD2C2;border-left-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.nl-arq-meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nl-arq-data{font-variant-numeric:tabular-nums}
+.nl-arq-kicker{color:#8A4A34;font-weight:800}
+.nl-arq-item h2{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.25;margin:0 0 6px}
+.nl-arq-item h2 a{color:var(--text)}
+.nl-arq-item h2 a:hover{color:var(--accent)}
+.nl-arq-item p:not(.nl-arq-meta){font-size:15px;color:var(--text-2);line-height:1.55;max-width:66ch;margin:0}
+.nl-arq-go{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--accent)}
+.nl-arq-go:hover{text-decoration:underline}
+
+/* edição: a cara do e-mail no tema do site */
+.nl-ed{max-width:780px}
+.nl-ed-head{background:var(--green);color:#FBF7EF;border-radius:18px 18px 0 0;padding:24px 28px}
+.nl-ed-head .nl-ed-brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#DCEBE2;font-weight:700;margin:0}
+.nl-ed-head h1{font-family:var(--serif);font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:900;letter-spacing:-.01em;color:#FFFFFF;margin:8px 0 0;max-width:26ch}
+.nl-ed-olho{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0;padding:20px 28px 0;background:var(--surface);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B5533C}
+.nl-ed-olho .nl-ed-data{color:var(--muted);font-weight:700;letter-spacing:.06em;font-size:11.5px}
+.nl-ed-body{background:var(--surface);border:1px solid var(--line);border-top:0;padding:12px 28px 24px;font-size:16.5px;line-height:1.68;color:var(--text-2)}
+.nl-ed-body p{margin:0 0 14px}
+.nl-ed-body h3{font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px}
+.nl-ed-body ul{margin:0 0 16px 20px;padding:0}
+.nl-ed-body li{margin:0 0 10px}
+.nl-ed-body strong{color:var(--text)}
+.nl-ed-body a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nl-ed-foot{background:#FBF9F3;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:18px 28px 22px;font-size:13px;line-height:1.6;color:var(--muted)}
+.nl-ed-foot p{margin:0 0 8px}
+.nl-ed-foot strong{color:var(--text-2)}
+.nl-ed-foot a{color:var(--accent);font-weight:600}
+.nl-ed-foot .nl-ed-cta{margin:12px 0 0}
+@media (max-width:620px){
+  .nl-ed-head,.nl-ed-olho,.nl-ed-body,.nl-ed-foot{padding-left:18px;padding-right:18px}
+  .nl-ed-body{font-size:16px}
+}

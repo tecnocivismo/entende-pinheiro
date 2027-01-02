@@ -1,0 +1,19 @@
+{{ define "main" }}
+<link rel="stylesheet" href="/css/newsletters.css">
+<article class="wrap page nl-arq nl-ed">
+  <header class="nl-ed-head">
+    <p class="nl-ed-brand">Entende Pinheiro · Pinheiro (MA)</p>
+    <h1>{{ .Params.titulo | default .Title }}</h1>
+  </header>
+  <p class="nl-ed-olho">{{ with .Params.kicker }}<span>{{ . }}</span>{{ end }}<time class="nl-ed-data" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time></p>
+  <div class="nl-ed-body">
+    {{ .Content }}
+  </div>
+  <footer class="nl-ed-foot">
+    <p><strong>{{ .Title }}</strong>{{ with .Params.nota }}<br>{{ . }}{{ end }}</p>
+    <p>{{ with .Params.relatorio }}<a href="{{ . }}">{{ $.Params.relatorio_rotulo | default "Relatório oficial" }}</a> · {{ end }}<a href="/sessoes/">Sessões</a> · <a href="/quanto-eu-pago/">Quanto eu pago</a></p>
+    <p>Site: <a href="/">pinheiro.tecnocivismo.com.br</a> · O Entende Pinheiro é um site independente, feito por tecnocivismo, e não é órgão oficial.</p>
+    <p class="nl-ed-cta">Receba a próxima por e-mail: <a href="/newsletter/">assinar a newsletter</a> · <a href="/newsletters/">todas as edições</a></p>
+  </footer>
+</article>
+{{ end }}

@@ -1,0 +1,27 @@
+{{ define "main" }}
+<link rel="stylesheet" href="/css/newsletters.css">
+{{- $eds := .Pages.ByDate.Reverse }}
+<div class="wrap page nl-arq">
+  <header class="pagehead">
+    <p class="eyebrow">Newsletter</p>
+    <h1>As newsletters do Entende Pinheiro</h1>
+    <p class="lead">Todas as edições enviadas por e-mail, com o mesmo texto. Cada uma tem link próprio, para mandar a quem quiser ler.</p>
+    <p class="nl-arq-cta"><a class="btn" href="/newsletter/">Receber por e-mail →</a></p>
+  </header>
+  {{- if $eds }}
+  <div class="nl-arq-list">
+    {{- range $eds }}
+    {{- $titulo := .Params.titulo | default .Title }}
+    <article class="nl-arq-item">
+      <p class="nl-arq-meta"><span class="nl-arq-data"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time></span>{{ with .Params.kicker }}<span class="nl-arq-kicker">{{ . }}</span>{{ end }}</p>
+      <h2><a href="{{ .RelPermalink }}">{{ $titulo }}</a></h2>
+      {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+      <a class="nl-arq-go" href="{{ .RelPermalink }}">Ler a edição →</a>
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="vazio">Ainda não há edição publicada aqui.</div>
+  {{- end }}
+</div>
+{{ end }}
