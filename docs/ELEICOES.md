@@ -20,10 +20,12 @@ Página `/eleicoes/` e API `/api/eleicoes`, com os resultados oficiais de 2024 e
 - prefeito 2024 x vereadores (quem teve mais votos);
 - eleito por média com menos votos x suplente com mais votos (ex.: Rodrigo Brasil, 649, eleito por média; Evilson Santos, 880, suplente);
 - senador mais votado em Pinheiro em 2026 (Fufuca, 20.040) x prefeito eleito em 2024 (18.392);
-- os 33 perfis de `/vereadores/` com votos de 2020 e 2024 (via `vereador_autor` → `autor_mandato`);
+- os 33 perfis de `/vereadores/` com votos de 2020 e 2024;
 - top 5 por cargo em Pinheiro em 2026 (`parlamentar_ma`);
 - emendas especiais (Transferegov), IBGE (população 2022, PIB 2021/2022) e CNES (20 estabelecimentos, 14 SUS).
 
 ## Atualizar
 
-Reexecutar `scripts/coletar_eleicoes_tse.py` (lê os dois JSON do TSE e gera SQL de upsert) quando houver pleito novo ou correção; para 2024 os dados já estão no D1. A API é somente leitura e cacheia 5 minutos.
+O coletor é `scripts/coletar_eleicoes_tse.py`: lê os dois JSON oficiais do TSE (por padrão os de 2024), percorre `carg[].agr[].par[].cand[]` (vap, pvap, st, e, sqcand, vs) e os totais (`e`, `v`, `s`) e gera SQL `INSERT ... ON CONFLICT DO UPDATE` para `eleicao_candidato` e `eleicao_totais` (além de `--entrada` para JSONs baixados e `--sqlite` para testar numa cópia local). Para 2024 os dados já estão no D1. A API é somente leitura e cacheia 5 minutos; a tabela "Câmara atual x eleições" parte de `autores` (um perfil por autor), sem a duplicação antiga de Zé Filho.
+
+Teste do coletor em 02/01/2027: compilou e gerou SQL a partir de JSON sintético com o mesmo formato do TSE; a execução contra o TSE depende de rede (o bash do ambiente não tem internet).
