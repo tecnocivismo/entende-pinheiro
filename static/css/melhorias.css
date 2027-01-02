@@ -1,0 +1,53 @@
+/* Melhorias de acessibilidade, leitura no celular, página Eleições e página do vereador. */
+.skip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+.prose p,.prose li{max-width:72ch}
+.prose h2,.prose h3{scroll-margin-top:84px}
+.est-tw{position:relative;-webkit-overflow-scrolling:touch}
+.est-tw:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.est-t caption.est-cap{caption-side:top;text-align:left;font-size:12px;color:var(--muted);padding:8px 12px 0}
+.est-t td{white-space:normal;min-width:72px}
+@media (max-width:560px){.est-t th,.est-t td{padding:7px 9px;font-size:12.5px}.est-t th{font-size:10px}}
+.ele-cruz{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ele-cruz-card{background:var(--surface);border:1px solid var(--line-soft);border-left:4px solid var(--green);border-radius:12px;padding:14px 16px;margin:0}
+.ele-cruz-card p{margin:6px 0 0;font-size:14px;color:var(--text-2);line-height:1.5}
+.ele-h3{font-family:var(--serif);font-size:16px;font-weight:700;margin:16px 0 8px;color:var(--text)}
+.ele-split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:860px){.ele-split{grid-template-columns:1fr;gap:8px}}
+.vpage h2.blk{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:10px 14px;margin:26px 0 0;border-radius:12px 12px 0 0;background:var(--green);color:#F7F4EC;font-family:var(--serif);font-size:17px}
+.vpage h2.blk .cnt{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 8px}
+.vpage .plist{border:1px solid var(--line-soft);border-top:0;border-radius:0 0 12px 12px;background:var(--surface);overflow:hidden;margin-top:0}
+.vpage .plist-row{transition:background .15s}
+.vpage .plist-row:hover{background:var(--surface-2)}
+.vpage .plist-id{font-weight:700;color:var(--link)}
+.vpage .small{margin:8px 2px}
+.vpage > p:first-child{margin-top:18px}
+@media (max-width:640px){
+.vpage h2.blk{font-size:16px;padding:9px 12px}
+.vpage .plist{--cols:1fr !important;border-radius:0 0 12px 12px}
+.vpage .plist-head{display:none}
+.vpage .plist-row{display:block;padding:11px 13px;border-top:1px solid var(--line-soft)}
+.vpage .plist-row > div{padding:2px 0}
+.vpage .plist-row > div:first-child{font-weight:700;color:var(--text)}
+}
+@media (max-width:560px){.vstats .stat .n{font-size:22px}}
+.vhero .pmeta{gap:6px}
+.vhero h1{font-size:clamp(26px,7vw,38px);line-height:1.1}
+.vhero-grid{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.v-link-eleicoes{margin:10px 0 0;font-size:13.5px}
+.vexec-card{border:1px solid var(--line-soft);border-top:0;border-radius:0 0 12px 12px;background:var(--surface);padding:14px 16px}
+.vexec-frase{font-size:15px;color:var(--text-2);margin:0 0 12px;line-height:1.55}
+.vexec-frase b{color:var(--green)}
+.vexec-barra{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin:0 0 10px}
+.vexec-barra span{display:block;height:100%}
+.vexec-barra .vf-favor{background:var(--green)}
+.vexec-barra .vf-contra{background:var(--red)}
+.vexec-barra .vf-abst{background:var(--warn-ink)}
+.vexec-legenda{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0 0 12px;padding:0;font-size:13.5px;color:var(--text-2)}
+.vexec-legenda li{display:inline-flex;align-items:center;gap:6px}
+.vexec-legenda .dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.vexec-legenda .dot.favor{background:var(--green)}
+.vexec-legenda .dot.contra{background:var(--red)}
+.vexec-legenda .dot.abst{background:var(--warn-ink)}
+.vexec-legenda b{color:var(--text)}
+@media print{.aviso,.site header,.site footer,.totop,.nletter,.skip{display:none!important}body{background:#fff;color:#000}a{color:#000;text-decoration:underline}.est-tw,.plist{overflow:visible!important}}
