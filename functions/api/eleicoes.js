@@ -1,8 +1,8 @@
 import { json, erro } from "./_lib.js";
 
 // Resultados eleitorais de Pinheiro (TSE/TRE-MA) e cruzamentos com o acervo.
-// Somente leitura; tudo sai do D1 (eleicao_candidato, eleicao_totais, vereador,
-// autor_mandato, mandatos, parlamentar_ma, municipio_indicador, saude_cnes,
+// Somente leitura; tudo sai do D1 (eleicao_candidato, eleicao_totais, autores,
+// autor_mandato, parlamentar_ma, municipio_indicador, saude_cnes,
 // emendas_parlamentares_ma).
 
 export async function onRequestGet({ env }) {
@@ -16,7 +16,10 @@ export async function onRequestGet({ env }) {
       q("SELECT sq_candidato, numero, nome, nome_urna, partido, coligacao, situacao, eleito, votos, pct_validos, vice_nome, vice_partido FROM eleicao_candidato WHERE ano = 2024 AND cargo = 'prefeito' ORDER BY votos DESC"),
       q("SELECT sq_candidato, numero, nome, nome_urna, partido, situacao, eleito, votos, pct_validos FROM eleicao_candidato WHERE ano = 2024 AND cargo = 'vereador' ORDER BY votos DESC"),
       q("SELECT partido, SUM(votos) AS votos, SUM(eleito) AS eleitos, COUNT(*) AS candidatos FROM eleicao_candidato WHERE ano = 2024 AND cargo = 'vereador' GROUP BY partido ORDER BY votos DESC"),
-      q(`SELECT v.id, v.nome, v.nome_chave, va.autor_id,
+      // Um perfil por autor do site (a tabela vereador tem um nome duplicado
+      // apontando para o mesmo autor — Zé Filho). Parte de autores para manter
+      // os 33 perfis de /vereadores/ e não repetir ninguém.
+      q(`SELECT a.id AS autor_id, a.nome,
            MAX(CASE WHEN am.ano_eleicao = 2024 THEN am.nome_urna END) AS nome_urna,
            MAX(CASE WHEN am.ano_eleicao = 2024 THEN am.partido END) AS partido_2024,
            MAX(CASE WHEN am.ano_eleicao = 2024 THEN am.votos END) AS votos_2024,
@@ -24,11 +27,11 @@ export async function onRequestGet({ env }) {
            MAX(CASE WHEN am.ano_eleicao = 2020 THEN am.partido END) AS partido_2020,
            MAX(CASE WHEN am.ano_eleicao = 2020 THEN am.votos END) AS votos_2020,
            MAX(CASE WHEN am.ano_eleicao = 2020 THEN am.situacao_tse END) AS situacao_2020
-         FROM vereador v
-         LEFT JOIN vereador_autor va ON va.vereador_id = v.id
-         LEFT JOIN autor_mandato am ON am.autor_id = va.autor_id AND am.cargo = 'Vereador' AND am.ano_eleicao IN (2020, 2024)
-         GROUP BY v.id, v.nome, v.nome_chave, va.autor_id
-         ORDER BY votos_2024 DESC, v.nome`),
+         FROM autores a
+         LEFT JOIN autor_mandato am ON am.autor_id = a.id AND am.cargo = 'Vereador' AND am.ano_eleicao IN (2020, 2024)
+         WHERE a.nome <> 'Executivo Municipal'
+         GROUP BY a.id, a.nome
+         ORDER BY votos_2024 DESC, a.nome`),
       q("SELECT casa, slug, nome, partido, votos_pinheiro, pct_pinheiro, posicao_pinheiro, ano_eleicao FROM parlamentar_ma WHERE votos_pinheiro IS NOT NULL ORDER BY casa, votos_pinheiro DESC"),
       q("SELECT ano, parlamentar_nome, numero, categoria, objeto, valor_investimento, valor_custeio, situacao, data_aceite, fonte FROM emendas_parlamentares_ma ORDER BY ano DESC, valor_investimento DESC"),
       q("SELECT fonte, indicador, ano, valor, unidade, fonte_url FROM municipio_indicador ORDER BY indicador, ano DESC"),
